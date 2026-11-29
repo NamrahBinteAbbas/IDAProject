@@ -33,6 +33,8 @@ DATA_DIR = "/opt/airflow/data"
 INCOMING_DIR = f"{DATA_DIR}/incoming"
 PROCESSED_DIR = f"{DATA_DIR}/processed"
 FAILED_DIR = f"{DATA_DIR}/failed"
+DWH_FILE = f"{DATA_DIR}/dwh.duckdb"
+TRANSFORM_SQL = "/opt/airflow/sql/phase1_sdi_duckdb.sql"
 
 
 def _files_for(source_name):
@@ -78,6 +80,23 @@ def record_storage(**context):
         conn.close()
 
 
+def transform_to_duckdb():
+    import time
+    import duckdb
+
+    sql = open(TRANSFORM_SQL, encoding="utf-8").read()
+    start = time.time()
+    con = duckdb.connect(DWH_FILE)
+    try:
+        con.execute(sql)
+        for table in ["DimMedicine", "Fact_Sales", "Fact_Hospital_Demand"]:
+            rows = con.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+            print(f"[transform] {table}: {rows:,} rows")
+    finally:
+        con.close()
+    print(f"[transform] finished in {round(time.time() - start, 1)} seconds")
+
+
 default_args = {"retries": 1, "retry_delay": timedelta(minutes=1)}
 
 with DAG(
@@ -106,6 +125,7 @@ with DAG(
                               op_kwargs={"source_name": "hospital_demand"})
     storage = PythonOperator(task_id="record_storage_metrics", python_callable=record_storage)
     ready = EmptyOperator(task_id="staging_ready")
+    transform = PythonOperator(task_id="transform_to_duckdb",
+                               python_callable=transform_to_duckdb)
 
-    # >>> Transformation (DuckDB star schema) and query-layer tasks go after `ready`
-    watch >> master >> [sales, hospital] >> storage >> ready
+    watch >> master >> [sales, hospital] >> storage >> ready >> transform
