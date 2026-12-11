@@ -1,9 +1,38 @@
-# Intelligent Data Architectures (IDA) — Fall 2026
-## Phase 1: Sales & Demand Intelligence (SDI) Data Mart
-**Repository:** [https://github.com/aafiafarooq/IDA-PROJECT](https://github.com/aafiafarooq/IDA-PROJECT)  
-**Milestone 1 Deliverable:** Implementation through Transformation, Dimensional Modeling & Analytical Query Layer
+# IDA Project, Fall 2026: Pharma Cold Chain DWH + BI Pipeline
+
+Course project for Intelligent Data Architectures (IBA Karachi).
+We build an automated data warehouse and BI pipeline for a pharmaceutical cold supply chain, using Apache Airflow, PostgreSQL, DuckDB and Power BI.
+
+## Group members
+
+| Name | ERP | GitHub |
+|---|---|---|
+| Raviha Ahmed | 29116 | [raviha699](https://github.com/raviha699) |
+| Aafia Farooq | 28595 | [aafiafarooq](https://github.com/aafiafarooq) |
+| Namrah Binte Abbas | 27896 | [NamrahBinteAbbas](https://github.com/NamrahBinteAbbas) |
+
+## Milestones
+
+| Milestone | Phase | What is in it | Where |
+|---|---|---|---|
+| 1 | Sales and Demand Intelligence (SDI) mart, up to the query layer | Report, Excel, demo video, Airflow pipeline, oversampled data | Root folder (see Milestone 1 details below) |
+| 2 | SDI mart with BI dashboard and refreshes | Power BI dashboard, demo video, screenshots | `Milestone2/` |
+| 3 | Inventory, Expiry and Replenishment (IER) mart | Report, Excel files, star schemas, pipeline, dashboard, demo video | `Milestone3/` |
+
+## How to run the Phase 1 pipeline
+
+See `ida-sdi-pipeline/README.md`. In short:
+
+1. Install Docker Desktop.
+2. Put `01_master_data.csv`, `05_pharmacy_sales_data.csv` and `06_hospital_demand_data.csv` in `ida-sdi-pipeline/data/source/`.
+3. From `ida-sdi-pipeline`, run `docker compose up -d`.
+4. Open Airflow at http://localhost:8080 (user `airflow`, password `airflow`) and Grafana at http://localhost:3000.
+
+The raw source files are not in the repo because the sales file is over GitHub's 100 MB limit.
 
 ---
+
+## Milestone 1 details
 
 ### 1. Project Overview & Architecture
 This repository implements the **Sales & Demand Intelligence (SDI) Data Mart** for an enterprise-level Pharmaceutical Supply Chain using **DuckDB** and **Kimball Dimensional Modeling**.
@@ -52,23 +81,27 @@ The platform unifies 3 siloed operational systems:
 
 ### 2. Core Deliverables & Repository Structure
 
-| File | Type | Description | Rubric |
-| :--- | :--- | :--- | :---: |
-| **`DWH_Template_Part_1_filled_v3.xlsx`** | Excel Workbook | Official multi-sheet planning document (8 tabs: `ReadMe`, `Business.Req.XRay`, `OLTP.XRay`, `Transform.OLTP`, `Dim.Tables`, `Fact.Table`, `Star.Schema`, `Bus.Matrix`). | 2.5% |
-| **`phase1_sdi_duckdb.sql`** | SQL Script | Complete DDL, SCD Type 1 & 2 upsert logic, sequences, validation rules, fact loading, and analytical views. | 2.5% |
-| **`run_etl.py`** | Python Script | Automated pipeline runner that builds the DuckDB data mart (`dwh.duckdb`). Supports `--rebuild`. | Pipeline |
-| **`check_etl.py`** | Python Script | Verification test suite: validates financial reconciliation, foreign key integrity, executes 3 dimensional queries, and logs latency metrics. | 2.0% |
-| **`test_queries/`** | Directory | Standalone executables for the 3 dimensional queries (`test_query1.py`, `test_query2.py`, `test_query3.py`). | Query Layer |
-| **`screenshots/`** | Directory | Terminal execution screenshots proving live query execution in DuckDB. | Evidence |
-| **`.gitignore`** | Config | Excludes the 218 MB raw sales CSV to comply with GitHub's 100 MB file limit. | Protection |
+| File | Type | Description |
+| :--- | :--- | :--- |
+| **`Milestone.1.SDI.DWH.Report.pdf`** | Report | Project report for Milestone 1. |
+| **`Milestone.1.SDI.DWH.Excel.xlsx`** | Excel Workbook | DWH planning template (`ReadMe`, `Business.Req.XRay`, `OLTP.XRay`, `Transform.OLTP`, `Dim.Tables`, `Fact.Table`, `Star.Schema`, `Bus.Matrix`). |
+| **`Milestone.1.SDI.DWH.Video.mp4`** | Video | Demo of the Milestone 1 work. |
+| **`ida-sdi-pipeline/`** | Airflow pipeline | Data generator, file watcher, ingestion API, Postgres staging, DuckDB star schema and Grafana dashboards. Also used in Milestone 2. |
+| **`oversampled_data/`** | Data | Generated data for refresh 1 and 2, with `data_dictionary.md`. |
+| **`phase1_sdi_duckdb.sql`** | SQL Script | Complete DDL, SCD Type 1 & 2 upsert logic, sequences, validation rules, fact loading, and analytical views. |
+| **`run_etl.py`** | Python Script | Runs the SQL script and builds the DuckDB data mart (`dwh.duckdb`). Supports `--rebuild`. |
+| **`check_etl.py`** | Python Script | Checks financial reconciliation and foreign key integrity, runs the 3 dimensional queries and logs their timing. |
+| **`test_queries/`** | Directory | Standalone scripts for the 3 dimensional queries (`test_query1.py`, `test_query2.py`, `test_query3.py`). |
+| **`screenshots/`** | Directory | Terminal screenshots of the 3 queries running in DuckDB. |
+| **`.gitignore`** | Config | Leaves out the 218 MB raw sales CSV, which is over GitHub's 100 MB file limit. |
 
 ---
 
 ### 3. Key Pipeline Achievements & Integrity Checks
 
 * **Data Reconciliation:**
-  * Raw Sales: **500,000** $\rightarrow$ Loaded in `Fact_Sales`: **500,000** (0 rejects).
-  * Raw Demand: **27,216** $\rightarrow$ Loaded in `Fact_Hospital_Demand`: **27,216** (0 rejects).
+  * Raw Sales: **500,000** → Loaded in `Fact_Sales`: **500,000** (0 rejects).
+  * Raw Demand: **27,216** → Loaded in `Fact_Hospital_Demand`: **27,216** (0 rejects).
 * **Financial Reconciliation:**
   * Raw CSV Gross Sales: **\$6,038,281.59**
   * Fact Table Gross Sales: **\$6,038,281.59**
@@ -85,31 +118,31 @@ All 3 core queries execute with sub-second latency in DuckDB:
 
 | Query ID | Dashboard Name | Analytical Purpose | Execution Latency | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| **`Q1_SDI`** | Channel Performance & MoM Growth | Evaluates revenue split, gross margin %, discount leakage, and MoM growth across Retail, Hospital, and E-commerce. | **~92 ms** | Passed |
-| **`Q2_SDI`** | Hospital Forecast vs Consumed | Evaluates forecast accuracy (MAPE %, bias) and ranks hospitals by unfulfilled demand packs. | **~53 ms** | Passed |
-| **`Q3_SDI`** | Fast vs Slow Moving Cold Chain | Multi-fact drill-across combining pharmacy sales and hospital consumption to rank fast/slow movers. | **~16 ms** | Passed |
+| **`Q1_SDI`** | Channel Performance & MoM Growth | Evaluates revenue split, gross margin %, discount leakage, and MoM growth across Retail, Hospital, and E-commerce. | **46.80 ms** | Passed |
+| **`Q2_SDI`** | Hospital Forecast vs Consumed | Evaluates forecast accuracy (MAPE %, bias) and ranks hospitals by unfulfilled demand packs. | **49.98 ms** | Passed |
+| **`Q3_SDI`** | Fast vs Slow Moving Cold Chain | Multi-fact drill-across combining pharmacy sales and hospital consumption to rank fast/slow movers. | **17.33 ms** | Passed |
 
 #### Live Execution Screenshots:
 
-* **Query 1 (`test_queries/test_query1.py`) — Channel Revenue Split & MoM Growth:**
+* **Query 1 (`test_queries/test_query1.py`): Channel Revenue Split & MoM Growth:**
   ![Query 1](screenshots/query1_channel_performance.jpg)
 
-* **Query 2 (`test_queries/test_query2.py`) — Hospital Forecast vs. Consumption & Shortages:**
+* **Query 2 (`test_queries/test_query2.py`): Hospital Forecast vs. Consumption & Shortages:**
   ![Query 2](screenshots/query2_hospital_shortages.jpg)
 
-* **Query 3 (`test_queries/test_query3.py`) — Multi-Fact Drill-Across Fast vs. Slow Movers:**
+* **Query 3 (`test_queries/test_query3.py`): Multi-Fact Drill-Across Fast vs. Slow Movers:**
   ![Query 3](screenshots/query3_cold_chain_fast_movers.png)
 
 ---
 
-### 5. How to Run the Pipeline
+### 5. How to Run the First Version (outside Airflow)
 
 1. **Install Prerequisites:**
    ```bash
    pip install duckdb openpyxl
    ```
 
-2. **Execute the ETL Pipeline:**
+2. **Put the 3 source CSV files in a `data/` folder next to `run_etl.py`, then run the ETL:**
    ```bash
    python run_etl.py --rebuild
    ```
