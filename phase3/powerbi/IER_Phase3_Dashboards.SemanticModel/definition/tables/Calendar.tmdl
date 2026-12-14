@@ -1,0 +1,74 @@
+table Calendar
+	lineageTag: Calendar
+
+	column Date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: Calendar-Date
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		lineageTag: Calendar-Year
+		summarizeBy: none
+		sourceColumn: Year
+
+	column YearQuarter
+		dataType: string
+		lineageTag: Calendar-YearQuarter
+		summarizeBy: none
+		sourceColumn: YearQuarter
+
+	column YearMonth
+		dataType: string
+		lineageTag: Calendar-YearMonth
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Month
+		dataType: string
+		lineageTag: Calendar-Month
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthKey
+
+	column MonthStart
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: Calendar-MonthStart
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+	column MonthKey
+		dataType: int64
+		isHidden
+		lineageTag: Calendar-MonthKey
+		summarizeBy: none
+		sourceColumn: MonthKey
+
+	column DataLoad
+		dataType: string
+		lineageTag: Calendar-DataLoad
+		summarizeBy: none
+		sourceColumn: DataLoad
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    StartDate = #date(2023, 1, 1),
+				    EndDate = #date(2026, 12, 31),
+				    Dates = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
+				    T = Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}),
+				    Typed = Table.TransformColumnTypes(T, {{"Date", type date}}),
+				    AddYear = Table.AddColumn(Typed, "Year", each Text.From(Date.Year([Date])), type text),
+				    AddQuarter = Table.AddColumn(AddYear, "YearQuarter", each Text.From(Date.Year([Date])) & " Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    AddYM = Table.AddColumn(AddQuarter, "YearMonth", each Date.ToText([Date], "yyyy-MM", "en-US"), type text),
+				    AddMonthName = Table.AddColumn(AddYM, "Month", each Date.ToText([Date], "MMM yy", "en-US"), type text),
+				    AddMS = Table.AddColumn(AddMonthName, "MonthStart", each Date.StartOfMonth([Date]), type date),
+				    AddMonthNo = Table.AddColumn(AddMS, "MonthKey", each Date.Year([Date]) * 100 + Date.Month([Date]), Int64.Type),
+				    AddRefresh = Table.AddColumn(AddMonthNo, "DataLoad", each if [Date] < #date(2026, 1, 1) then "R0 Original (2023-25)" else if [Date] < #date(2026, 4, 1) then "R1 Jan-Mar 2026" else if [Date] < #date(2026, 7, 1) then "R2 Apr-Jun 2026" else if [Date] < #date(2026, 10, 1) then "R3 Jul-Sep 2026" else "R4 Oct-Dec 2026", type text)
+				in
+				    AddRefresh
+

@@ -1,0 +1,449 @@
+table Shipments
+	lineageTag: Shipments
+
+	measure Shipments = COUNTROWS ( Shipments ) + 0
+		formatString: #,0
+		displayFolder: OTIF
+		lineageTag: m-Shipments-Shipments
+
+	measure 'OTIF %' = DIVIDE ( SUM ( Shipments[OTIF] ), COUNTROWS ( Shipments ) )
+		formatString: 0.0%
+		displayFolder: OTIF
+		lineageTag: m-Shipments-OTIF %
+
+	measure 'On-time %' = DIVIDE ( SUM ( Shipments[OnTime] ), COUNTROWS ( Shipments ) )
+		formatString: 0.0%
+		displayFolder: OTIF
+		lineageTag: m-Shipments-On-time %
+
+	measure 'In-full %' = DIVIDE ( SUM ( Shipments[InFull] ), COUNTROWS ( Shipments ) )
+		formatString: 0.0%
+		displayFolder: OTIF
+		lineageTag: m-Shipments-In-full %
+
+	measure 'Late Shipments' = CALCULATE ( COUNTROWS ( Shipments ), Shipments[OnTime] = 0 ) + 0
+		formatString: #,0
+		displayFolder: OTIF
+		lineageTag: m-Shipments-Late Shipments
+
+	measure 'Avg Delay (days)' = AVERAGE ( Shipments[DeliveryDelayDays] )
+		formatString: 0.00
+		displayFolder: OTIF
+		lineageTag: m-Shipments-Avg Delay (days)
+
+	measure 'Freight Cost (USD)' = SUM ( Shipments[FreightCostUSD] ) + 0
+		formatString: $#,0
+		displayFolder: Freight
+		lineageTag: m-Shipments-Freight Cost (USD)
+
+	measure 'Freight per Pack (USD)' = DIVIDE ( SUM ( Shipments[FreightCostUSD] ), SUM ( Shipments[ShippedPacks] ) )
+		formatString: $#,0.000
+		displayFolder: Freight
+		lineageTag: m-Shipments-Freight per Pack (USD)
+
+	measure 'Freight per Mile (USD)' = DIVIDE ( SUM ( Shipments[FreightCostUSD] ), SUM ( Shipments[DistanceMiles] ) )
+		formatString: $#,0.00
+		displayFolder: Freight
+		lineageTag: m-Shipments-Freight per Mile (USD)
+
+	measure 'Cost per 1000 Pack-Miles (USD)' = DIVIDE ( SUM ( Shipments[FreightCostUSD] ) * 1000, SUM ( Shipments[PackMiles] ) )
+		formatString: $#,0.000
+		displayFolder: Freight
+		lineageTag: m-Shipments-Cost per 1000 Pack-Miles (USD)
+
+	measure 'Packs Shipped' = SUM ( Shipments[ShippedPacks] ) + 0
+		formatString: #,0
+		displayFolder: Freight
+		lineageTag: m-Shipments-Packs Shipped
+
+	measure 'Damaged Packs' = SUM ( Shipments[DamagedPacks] ) + 0
+		formatString: #,0
+		displayFolder: OTIF
+		lineageTag: m-Shipments-Damaged Packs
+
+	measure 'Shock Events' = SUM ( Shipments[ShockEvents] ) + 0
+		formatString: #,0
+		displayFolder: Cold chain
+		lineageTag: m-Shipments-Shock Events
+
+	measure 'Shocks per 100 Shipments' = DIVIDE ( SUM ( Shipments[ShockEvents] ) * 100, COUNTROWS ( Shipments ) )
+		formatString: 0.0
+		displayFolder: Cold chain
+		lineageTag: m-Shipments-Shocks per 100 Shipments
+
+	measure 'Shipments Needing Review' = CALCULATE ( COUNTROWS ( Shipments ), Shipments[ColdChainStatus] <> "Intact" ) + 0
+		formatString: #,0
+		displayFolder: Cold chain
+		lineageTag: m-Shipments-Shipments Needing Review
+
+	measure 'Avg Transit MKT (C)' = AVERAGE ( Shipments[TransitMKTC] )
+		formatString: 0.00
+		displayFolder: Cold chain
+		lineageTag: m-Shipments-Avg Transit MKT (C)
+
+	measure 'Cargo Value (USD)' = SUM ( Shipments[CargoValueUSD] ) + 0
+		formatString: $#,0
+		displayFolder: Cold chain
+		lineageTag: m-Shipments-Cargo Value (USD)
+
+	measure 'OTIF Target' = 0.95
+		formatString: 0.0%
+		displayFolder: OTIF
+		lineageTag: m-Shipments-OTIF Target
+
+	measure 'OTIF Colour' = VAR p = [OTIF %] RETURN IF ( ISBLANK ( p ), BLANK (), SWITCH ( TRUE (), p >= 0.95, "#BFE8C6", p >= 0.9, "#E4F4E6", p >= 0.8, "#FDECC0", p >= 0.7, "#FBD3B5", "#F8C9CF" ) )
+		displayFolder: OTIF
+		lineageTag: m-Shipments-OTIF Colour
+
+	column ShipmentID
+		dataType: string
+		lineageTag: Shipments-ShipmentID
+		summarizeBy: none
+		sourceColumn: ShipmentID
+
+	column SSCC18
+		dataType: string
+		lineageTag: Shipments-SSCC18
+		summarizeBy: none
+		sourceColumn: SSCC18
+
+	column CarrierID
+		dataType: string
+		lineageTag: Shipments-CarrierID
+		summarizeBy: none
+		sourceColumn: CarrierID
+
+	column CarrierName
+		dataType: string
+		lineageTag: Shipments-CarrierName
+		summarizeBy: none
+		sourceColumn: CarrierName
+
+	column TransportMode
+		dataType: string
+		lineageTag: Shipments-TransportMode
+		summarizeBy: none
+		sourceColumn: TransportMode
+
+	column PlantID
+		dataType: string
+		lineageTag: Shipments-PlantID
+		summarizeBy: none
+		sourceColumn: PlantID
+
+	column PlantName
+		dataType: string
+		lineageTag: Shipments-PlantName
+		summarizeBy: none
+		sourceColumn: PlantName
+
+	column WarehouseID
+		dataType: string
+		lineageTag: Shipments-WarehouseID
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+	column WarehouseName
+		dataType: string
+		lineageTag: Shipments-WarehouseName
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+	column Region
+		dataType: string
+		lineageTag: Shipments-Region
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Lane
+		dataType: string
+		lineageTag: Shipments-Lane
+		summarizeBy: none
+		sourceColumn: Lane
+
+	column DispatchDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: Shipments-DispatchDate
+		summarizeBy: none
+		sourceColumn: DispatchDate
+
+	column PromisedDeliveryDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: Shipments-PromisedDeliveryDate
+		summarizeBy: none
+		sourceColumn: PromisedDeliveryDate
+
+	column ActualDeliveryDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: Shipments-ActualDeliveryDate
+		summarizeBy: none
+		sourceColumn: ActualDeliveryDate
+
+	column DispatchMonth
+		dataType: string
+		lineageTag: Shipments-DispatchMonth
+		summarizeBy: none
+		sourceColumn: DispatchMonth
+
+	column Lines
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-Lines
+		summarizeBy: none
+		sourceColumn: Lines
+
+	column ShippedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-ShippedPacks
+		summarizeBy: none
+		sourceColumn: ShippedPacks
+
+	column ReceivedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-ReceivedPacks
+		summarizeBy: none
+		sourceColumn: ReceivedPacks
+
+	column DamagedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-DamagedPacks
+		summarizeBy: none
+		sourceColumn: DamagedPacks
+
+	column ShortPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-ShortPacks
+		summarizeBy: none
+		sourceColumn: ShortPacks
+
+	column DistanceMiles
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-DistanceMiles
+		summarizeBy: none
+		sourceColumn: DistanceMiles
+
+	column TransitHours
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-TransitHours
+		summarizeBy: none
+		sourceColumn: TransitHours
+
+	column FreightCostUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Shipments-FreightCostUSD
+		summarizeBy: none
+		sourceColumn: FreightCostUSD
+
+	column FreightCostPerPackUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Shipments-FreightCostPerPackUSD
+		summarizeBy: none
+		sourceColumn: FreightCostPerPackUSD
+
+	column FreightCostPerMileUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Shipments-FreightCostPerMileUSD
+		summarizeBy: none
+		sourceColumn: FreightCostPerMileUSD
+
+	column DeliveryDelayDays
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-DeliveryDelayDays
+		summarizeBy: none
+		sourceColumn: DeliveryDelayDays
+
+	column OnTime
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-OnTime
+		summarizeBy: none
+		sourceColumn: OnTime
+
+	column InFull
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-InFull
+		summarizeBy: none
+		sourceColumn: InFull
+
+	column OTIF
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-OTIF
+		summarizeBy: none
+		sourceColumn: OTIF
+
+	column ColdChainRequired
+		dataType: string
+		lineageTag: Shipments-ColdChainRequired
+		summarizeBy: none
+		sourceColumn: ColdChainRequired
+
+	column ExceptionReasons
+		dataType: string
+		lineageTag: Shipments-ExceptionReasons
+		summarizeBy: none
+		sourceColumn: ExceptionReasons
+
+	column LoggerData
+		dataType: string
+		lineageTag: Shipments-LoggerData
+		summarizeBy: none
+		sourceColumn: LoggerData
+
+	column TransitReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-TransitReadings
+		summarizeBy: none
+		sourceColumn: TransitReadings
+
+	column TransitMinTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Shipments-TransitMinTempC
+		summarizeBy: none
+		sourceColumn: TransitMinTempC
+
+	column TransitMaxTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Shipments-TransitMaxTempC
+		summarizeBy: none
+		sourceColumn: TransitMaxTempC
+
+	column TransitMKTC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Shipments-TransitMKTC
+		summarizeBy: none
+		sourceColumn: TransitMKTC
+
+	column MinutesOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Shipments-MinutesOutOfRange
+		summarizeBy: none
+		sourceColumn: MinutesOutOfRange
+
+	column MinutesHumidityOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Shipments-MinutesHumidityOutOfRange
+		summarizeBy: none
+		sourceColumn: MinutesHumidityOutOfRange
+
+	column MaxShockG
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Shipments-MaxShockG
+		summarizeBy: none
+		sourceColumn: MaxShockG
+
+	column ShockAlerts
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-ShockAlerts
+		summarizeBy: none
+		sourceColumn: ShockAlerts
+
+	column Excursions
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-Excursions
+		summarizeBy: none
+		sourceColumn: Excursions
+
+	column TempExcursions
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-TempExcursions
+		summarizeBy: none
+		sourceColumn: TempExcursions
+
+	column ShockEvents
+		dataType: int64
+		formatString: #,0
+		lineageTag: Shipments-ShockEvents
+		summarizeBy: none
+		sourceColumn: ShockEvents
+
+	column WorstShockSeverity
+		dataType: string
+		lineageTag: Shipments-WorstShockSeverity
+		summarizeBy: none
+		sourceColumn: WorstShockSeverity
+
+	column WorstSeverity
+		dataType: string
+		lineageTag: Shipments-WorstSeverity
+		summarizeBy: none
+		sourceColumn: WorstSeverity
+
+	column ColdChainStatus
+		dataType: string
+		lineageTag: Shipments-ColdChainStatus
+		summarizeBy: none
+		sourceColumn: ColdChainStatus
+
+	column CargoValueUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Shipments-CargoValueUSD
+		summarizeBy: none
+		sourceColumn: CargoValueUSD
+
+	column PackMiles
+		dataType: double
+		formatString: #,0
+		lineageTag: Shipments-PackMiles
+		summarizeBy: none
+		sourceColumn: PackMiles
+
+	column OTIFResult
+		dataType: string
+		lineageTag: Shipments-OTIFResult
+		summarizeBy: none
+		sourceColumn: OTIFResult
+
+	column ColdChainCargo
+		dataType: string
+		lineageTag: Shipments-ColdChainCargo
+		summarizeBy: none
+		sourceColumn: ColdChainCargo
+
+	column MainException
+		dataType: string
+		lineageTag: Shipments-MainException
+		summarizeBy: none
+		sourceColumn: MainException
+
+	partition Shipments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "bi_shipment_cold_chain.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"ShipmentID", type text}, {"SSCC18", type text}, {"CarrierID", type text}, {"CarrierName", type text}, {"TransportMode", type text}, {"PlantID", type text}, {"PlantName", type text}, {"WarehouseID", type text}, {"WarehouseName", type text}, {"Region", type text}, {"Lane", type text}, {"DispatchDate", type date}, {"PromisedDeliveryDate", type date}, {"ActualDeliveryDate", type date}, {"DispatchMonth", type text}, {"Lines", Int64.Type}, {"ShippedPacks", Int64.Type}, {"ReceivedPacks", Int64.Type}, {"DamagedPacks", Int64.Type}, {"ShortPacks", Int64.Type}, {"DistanceMiles", Int64.Type}, {"TransitHours", Int64.Type}, {"FreightCostUSD", type number}, {"FreightCostPerPackUSD", type number}, {"FreightCostPerMileUSD", type number}, {"DeliveryDelayDays", Int64.Type}, {"OnTime", Int64.Type}, {"InFull", Int64.Type}, {"OTIF", Int64.Type}, {"ColdChainRequired", type text}, {"ExceptionReasons", type text}, {"LoggerData", type text}, {"TransitReadings", Int64.Type}, {"TransitMinTempC", type number}, {"TransitMaxTempC", type number}, {"TransitMKTC", type number}, {"MinutesOutOfRange", type number}, {"MinutesHumidityOutOfRange", type number}, {"MaxShockG", type number}, {"ShockAlerts", Int64.Type}, {"Excursions", Int64.Type}, {"TempExcursions", Int64.Type}, {"ShockEvents", Int64.Type}, {"WorstShockSeverity", type text}, {"WorstSeverity", type text}, {"ColdChainStatus", type text}, {"CargoValueUSD", type number}}, "en-US"),
+				    AddPackMiles = Table.AddColumn(Typed, "PackMiles", each [ShippedPacks] * [DistanceMiles], type number),
+				    AddOtif = Table.AddColumn(AddPackMiles, "OTIFResult", each if [OTIF] = 1 then "OTIF" else if [OnTime] = 0 and [InFull] = 0 then "Late and short" else if [OnTime] = 0 then "Late" else "Not in full", type text),
+				    AddCold = Table.AddColumn(AddOtif, "ColdChainCargo", each if [ColdChainRequired] = "Y" then "2-8 C cargo" else "Ambient cargo", type text),
+				    AddReason = Table.AddColumn(AddCold, "MainException", each if [ExceptionReasons] = null then "No exception" else Text.Trim(Text.BeforeDelimiter([ExceptionReasons], ",")), type text),
+				    Final = AddReason
+				in
+				    Final
+

@@ -1,0 +1,290 @@
+table ZoneDaily
+	lineageTag: ZoneDaily
+
+	measure 'Zone Minutes Monitored' = SUM ( ZoneDaily[MinutesMonitored] )
+		formatString: #,0
+		displayFolder: Zone
+		lineageTag: m-ZoneDaily-Zone Minutes Monitored
+
+	measure 'Zone % Time Out of Range' = DIVIDE ( SUM ( ZoneDaily[MinutesOutOfRange] ), SUM ( ZoneDaily[MinutesMonitored] ) )
+		formatString: 0.00%
+		displayFolder: Zone
+		lineageTag: m-ZoneDaily-Zone % Time Out of Range
+
+	measure 'Zone % Humidity Out of Range' = DIVIDE ( SUM ( ZoneDaily[MinutesHumidityOutOfRange] ), SUM ( ZoneDaily[MinutesMonitored] ) )
+		formatString: 0.00%
+		displayFolder: Zone
+		lineageTag: m-ZoneDaily-Zone % Humidity Out of Range
+
+	measure 'Zone Hours Out of Range' = DIVIDE ( SUM ( ZoneDaily[MinutesOutOfRange] ), 60 ) + 0
+		formatString: #,0.0
+		displayFolder: Zone
+		lineageTag: m-ZoneDaily-Zone Hours Out of Range
+
+	measure 'Zone Humidity Hours Out of Range' = DIVIDE ( SUM ( ZoneDaily[MinutesHumidityOutOfRange] ), 60 ) + 0
+		formatString: #,0.0
+		displayFolder: Zone
+		lineageTag: m-ZoneDaily-Zone Humidity Hours Out of Range
+
+	measure 'Zone Degree-Minutes' = SUM ( ZoneDaily[DegreeMinutesOutOfRange] ) + 0
+		formatString: #,0
+		displayFolder: Zone
+		lineageTag: m-ZoneDaily-Zone Degree-Minutes
+
+	measure 'Zone MKT (C)' = VAR s = SUM ( ZoneDaily[MKTSumExp] ) VAR n = SUM ( ZoneDaily[MinutesMonitored] ) RETURN IF ( s > 0 && n > 0, 10000 / - LN ( DIVIDE ( s, n ) ) - 273.15 )
+		formatString: 0.00
+		displayFolder: Zone
+		lineageTag: m-ZoneDaily-Zone MKT (C)
+
+	measure 'Zone Avg Temp (C)' = AVERAGE ( ZoneDaily[AvgTempC] )
+		formatString: 0.00
+		displayFolder: Zone
+		lineageTag: m-ZoneDaily-Zone Avg Temp (C)
+
+	measure 'Zones Monitored' = DISTINCTCOUNT ( ZoneDaily[StorageZoneID] )
+		formatString: #,0
+		displayFolder: Zone
+		lineageTag: m-ZoneDaily-Zones Monitored
+
+	measure 'Zone Excursion Days' = CALCULATE ( COUNTROWS ( ZoneDaily ), ZoneDaily[MinutesOutOfRange] > 0 ) + 0
+		formatString: #,0
+		displayFolder: Zone
+		lineageTag: m-ZoneDaily-Zone Excursion Days
+
+	measure 'Zone Heat Value' = IF ( SELECTEDVALUE ( HeatMetric[Metric], "Temperature" ) = "Humidity", [Zone % Humidity Out of Range], [Zone % Time Out of Range] )
+		formatString: 0.0%
+		displayFolder: Zone
+		lineageTag: m-ZoneDaily-Zone Heat Value
+
+	measure 'Zone Heat Colour' = VAR v = [Zone Heat Value] RETURN IF ( ISBLANK ( v ), BLANK (), SWITCH ( TRUE (), v <= 0, "#DFF3E4", v < 0.005, "#FFF4C2", v < 0.02, "#FDD49E", v < 0.05, "#FC8D59", v < 0.15, "#E34A33", "#B30000" ) )
+		displayFolder: Zone
+		lineageTag: m-ZoneDaily-Zone Heat Colour
+
+	measure 'Heat Metric Label' = "Showing: % of monitored time out of the " & IF ( SELECTEDVALUE ( HeatMetric[Metric], "Temperature" ) = "Humidity", "humidity limit", "temperature range" )
+		displayFolder: Zone
+		lineageTag: m-ZoneDaily-Heat Metric Label
+
+	column EventDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: ZoneDaily-EventDate
+		summarizeBy: none
+		sourceColumn: EventDate
+
+	column YearMonth
+		dataType: string
+		lineageTag: ZoneDaily-YearMonth
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Year
+		dataType: string
+		lineageTag: ZoneDaily-Year
+		summarizeBy: none
+		sourceColumn: Year
+
+	column MonthName
+		dataType: string
+		lineageTag: ZoneDaily-MonthName
+		summarizeBy: none
+		sourceColumn: MonthName
+
+	column DayName
+		dataType: string
+		lineageTag: ZoneDaily-DayName
+		summarizeBy: none
+		sourceColumn: DayName
+
+	column Region
+		dataType: string
+		lineageTag: ZoneDaily-Region
+		summarizeBy: none
+		sourceColumn: Region
+
+	column WarehouseID
+		dataType: string
+		lineageTag: ZoneDaily-WarehouseID
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+	column WarehouseName
+		dataType: string
+		lineageTag: ZoneDaily-WarehouseName
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+	column StorageZoneID
+		dataType: string
+		lineageTag: ZoneDaily-StorageZoneID
+		summarizeBy: none
+		sourceColumn: StorageZoneID
+
+	column ZoneType
+		dataType: string
+		lineageTag: ZoneDaily-ZoneType
+		summarizeBy: none
+		sourceColumn: ZoneType
+
+	column StorageCondition
+		dataType: string
+		lineageTag: ZoneDaily-StorageCondition
+		summarizeBy: none
+		sourceColumn: StorageCondition
+
+	column ZoneLabel
+		dataType: string
+		lineageTag: ZoneDaily-ZoneLabel
+		summarizeBy: none
+		sourceColumn: ZoneLabel
+
+	column DeviceID
+		dataType: string
+		lineageTag: ZoneDaily-DeviceID
+		summarizeBy: none
+		sourceColumn: DeviceID
+
+	column Readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: ZoneDaily-Readings
+		summarizeBy: none
+		sourceColumn: Readings
+
+	column AvgTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneDaily-AvgTempC
+		summarizeBy: none
+		sourceColumn: AvgTempC
+
+	column MinTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneDaily-MinTempC
+		summarizeBy: none
+		sourceColumn: MinTempC
+
+	column MaxTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneDaily-MaxTempC
+		summarizeBy: none
+		sourceColumn: MaxTempC
+
+	column AvgHumidityPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneDaily-AvgHumidityPct
+		summarizeBy: none
+		sourceColumn: AvgHumidityPct
+
+	column MaxHumidityPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneDaily-MaxHumidityPct
+		summarizeBy: none
+		sourceColumn: MaxHumidityPct
+
+	column AllowedMinTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneDaily-AllowedMinTempC
+		summarizeBy: none
+		sourceColumn: AllowedMinTempC
+
+	column AllowedMaxTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneDaily-AllowedMaxTempC
+		summarizeBy: none
+		sourceColumn: AllowedMaxTempC
+
+	column MinutesMonitored
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneDaily-MinutesMonitored
+		summarizeBy: none
+		sourceColumn: MinutesMonitored
+
+	column MinutesOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneDaily-MinutesOutOfRange
+		summarizeBy: none
+		sourceColumn: MinutesOutOfRange
+
+	column MinutesHumidityOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneDaily-MinutesHumidityOutOfRange
+		summarizeBy: none
+		sourceColumn: MinutesHumidityOutOfRange
+
+	column PctTimeOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneDaily-PctTimeOutOfRange
+		summarizeBy: none
+		sourceColumn: PctTimeOutOfRange
+
+	column DegreeMinutesOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneDaily-DegreeMinutesOutOfRange
+		summarizeBy: none
+		sourceColumn: DegreeMinutesOutOfRange
+
+	column MaxTempDeviationC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneDaily-MaxTempDeviationC
+		summarizeBy: none
+		sourceColumn: MaxTempDeviationC
+
+	column DoorOpenReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: ZoneDaily-DoorOpenReadings
+		summarizeBy: none
+		sourceColumn: DoorOpenReadings
+
+	column MKTSumExp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneDaily-MKTSumExp
+		summarizeBy: none
+		sourceColumn: MKTSumExp
+
+	column MKTC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneDaily-MKTC
+		summarizeBy: none
+		sourceColumn: MKTC
+
+	column WorstStatusSort
+		dataType: int64
+		formatString: #,0
+		lineageTag: ZoneDaily-WorstStatusSort
+		summarizeBy: none
+		sourceColumn: WorstStatusSort
+
+	column WorstStatus
+		dataType: string
+		lineageTag: ZoneDaily-WorstStatus
+		summarizeBy: none
+		sourceColumn: WorstStatus
+		sortByColumn: WorstStatusSort
+
+	partition ZoneDaily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "bi_zone_heatmap_daily.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"EventDate", type date}, {"YearMonth", type text}, {"Year", type text}, {"MonthName", type text}, {"DayName", type text}, {"Region", type text}, {"WarehouseID", type text}, {"WarehouseName", type text}, {"StorageZoneID", type text}, {"ZoneType", type text}, {"StorageCondition", type text}, {"ZoneLabel", type text}, {"DeviceID", type text}, {"Readings", Int64.Type}, {"AvgTempC", type number}, {"MinTempC", type number}, {"MaxTempC", type number}, {"AvgHumidityPct", type number}, {"MaxHumidityPct", type number}, {"AllowedMinTempC", type number}, {"AllowedMaxTempC", type number}, {"MinutesMonitored", type number}, {"MinutesOutOfRange", type number}, {"MinutesHumidityOutOfRange", type number}, {"PctTimeOutOfRange", type number}, {"DegreeMinutesOutOfRange", type number}, {"MaxTempDeviationC", type number}, {"DoorOpenReadings", Int64.Type}, {"MKTSumExp", type number}, {"MKTC", type number}, {"WorstStatusSort", Int64.Type}, {"WorstStatus", type text}}, "en-US"),
+				    Final = Typed
+				in
+				    Final
+

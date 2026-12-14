@@ -1,0 +1,1018 @@
+check_id,batch_id,checked_at,check_name,expected,actual,passed,severity
+1,backfill_run,2026-12-11 13:40:39.785851+00,Sensor readings: staging rows = mart rows + mart rejects,293425,293425,t,ERROR
+2,backfill_run,2026-12-11 13:40:39.785851+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+3,backfill_run,2026-12-11 13:40:39.785851+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+4,backfill_run,2026-12-11 13:40:39.785851+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+5,backfill_run,2026-12-11 13:40:39.785851+00,Readings not yet judged against their limits,0,0,t,ERROR
+6,backfill_run,2026-12-11 13:40:39.785851+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+7,backfill_run,2026-12-11 13:40:39.785851+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+8,backfill_run,2026-12-11 13:40:39.785851+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+9,backfill_run,2026-12-11 13:40:39.785851+00,Out-of-range readings = readings inside temperature excursions,780,780,t,ERROR
+10,backfill_run,2026-12-11 13:40:39.785851+00,Duplicate excursion IDs,0,0,t,ERROR
+11,backfill_run,2026-12-11 13:40:39.785851+00,Readings judged on logger limits while stock / delivery data is on its way,info,293425,t,WARN
+12,backfill_run,2026-12-11 13:40:39.785851+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+13,backfill_run,2026-12-11 13:40:39.785851+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+14,backfill_run,2026-12-11 13:40:39.785851+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+15,backfill_run,2026-12-11 13:40:39.785851+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+16,batch_r0,2026-12-11 13:40:57.212736+00,Sensor readings: staging rows = mart rows + mart rejects,293425,293425,t,ERROR
+17,batch_r0,2026-12-11 13:40:57.212736+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+18,batch_r0,2026-12-11 13:40:57.212736+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+19,batch_r0,2026-12-11 13:40:57.212736+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+20,batch_r0,2026-12-11 13:40:57.212736+00,Readings not yet judged against their limits,0,0,t,ERROR
+21,batch_r0,2026-12-11 13:40:57.212736+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+22,batch_r0,2026-12-11 13:40:57.212736+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+23,batch_r0,2026-12-11 13:40:57.212736+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+24,batch_r0,2026-12-11 13:40:57.212736+00,Out-of-range readings = readings inside temperature excursions,780,780,t,ERROR
+25,batch_r0,2026-12-11 13:40:57.212736+00,Duplicate excursion IDs,0,0,t,ERROR
+26,batch_r0,2026-12-11 13:40:57.212736+00,Readings judged on logger limits while stock / delivery data is on its way,info,0,t,WARN
+27,batch_r0,2026-12-11 13:40:57.212736+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+28,batch_r0,2026-12-11 13:40:57.212736+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+29,batch_r0,2026-12-11 13:40:57.212736+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+30,batch_r0,2026-12-11 13:40:57.212736+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+31,batch_r0,2026-12-11 13:40:57.212736+00,Lot snapshots: staging rows = mart rows + mart rejects,112184,112184,t,ERROR
+32,batch_r0,2026-12-11 13:40:57.212736+00,Shipment lines: staging rows = mart rows + mart rejects,999,999,t,ERROR
+33,batch_r0,2026-12-11 13:40:57.212736+00,Shipment lines with a missing dimension row,0,0,t,ERROR
+34,batch_r0,2026-12-11 13:40:57.212736+00,Lot snapshots with a missing dimension row,0,0,t,ERROR
+35,batch_r0,2026-12-11 13:40:57.212736+00,Lot snapshots with negative stock,0,0,t,ERROR
+36,batch_r0,2026-12-11 13:40:57.212736+00,Lots in stock history = lots in the traceability fact,964,964,t,ERROR
+37,batch_r0,2026-12-11 13:40:57.212736+00,Duplicate lots in the traceability fact,0,0,t,ERROR
+38,batch_r0,2026-12-11 13:40:57.212736+00,Duplicate rows in the zone stock / truck cargo tables,0,0,t,ERROR
+39,batch_r0,2026-12-11 13:40:57.212736+00,Lots whose inbound shipment line was rejected (see etl_rejects),info,0,t,WARN
+40,batch_r0,2026-12-11 13:40:57.212736+00,Shipments with loaded lines but no cargo limits,0,0,t,ERROR
+41,batch_r0,2026-12-11 13:40:57.212736+00,Shipments whose lines were all rejected (see etl_rejects),info,0,t,WARN
+42,batch_r0,2026-12-11 13:40:57.212736+00,Warehouses without exactly one current version,0,0,t,ERROR
+43,batch_r0,2026-12-11 13:40:57.212736+00,Overlapping warehouse versions,0,0,t,ERROR
+44,batch_r0,2026-12-11 13:40:57.212736+00,Trucks reporting whose delivery record has not arrived yet (inferred shipments),info,0,t,WARN
+45,stream_tick_0,2026-12-11 13:41:15.261634+00,Sensor readings: staging rows = mart rows + mart rejects,294292,294292,t,ERROR
+46,stream_tick_0,2026-12-11 13:41:15.261634+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+47,stream_tick_0,2026-12-11 13:41:15.261634+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+48,stream_tick_0,2026-12-11 13:41:15.261634+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+49,stream_tick_0,2026-12-11 13:41:15.261634+00,Readings not yet judged against their limits,0,0,t,ERROR
+50,stream_tick_0,2026-12-11 13:41:15.261634+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+51,stream_tick_0,2026-12-11 13:41:15.261634+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+52,stream_tick_0,2026-12-11 13:41:15.261634+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+53,stream_tick_0,2026-12-11 13:41:15.261634+00,Out-of-range readings = readings inside temperature excursions,783,783,t,ERROR
+54,stream_tick_0,2026-12-11 13:41:15.261634+00,Duplicate excursion IDs,0,0,t,ERROR
+55,stream_tick_0,2026-12-11 13:41:15.261634+00,Readings judged on logger limits while stock / delivery data is on its way,info,576,t,WARN
+56,stream_tick_0,2026-12-11 13:41:15.261634+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+57,stream_tick_0,2026-12-11 13:41:15.261634+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+58,stream_tick_0,2026-12-11 13:41:15.261634+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+59,stream_tick_0,2026-12-11 13:41:15.261634+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+60,stream_tick_1,2026-12-11 13:41:18.232084+00,Sensor readings: staging rows = mart rows + mart rejects,295471,295471,t,ERROR
+61,stream_tick_1,2026-12-11 13:41:18.232084+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+62,stream_tick_1,2026-12-11 13:41:18.232084+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+63,stream_tick_1,2026-12-11 13:41:18.232084+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+64,stream_tick_1,2026-12-11 13:41:18.232084+00,Readings not yet judged against their limits,0,0,t,ERROR
+65,stream_tick_1,2026-12-11 13:41:18.232084+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+66,stream_tick_1,2026-12-11 13:41:18.232084+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+67,stream_tick_1,2026-12-11 13:41:18.232084+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+68,stream_tick_1,2026-12-11 13:41:18.232084+00,Out-of-range readings = readings inside temperature excursions,791,791,t,ERROR
+69,stream_tick_1,2026-12-11 13:41:18.232084+00,Duplicate excursion IDs,0,0,t,ERROR
+70,stream_tick_1,2026-12-11 13:41:18.232084+00,Readings judged on logger limits while stock / delivery data is on its way,info,1151,t,WARN
+71,stream_tick_1,2026-12-11 13:41:18.232084+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+72,stream_tick_1,2026-12-11 13:41:18.232084+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+73,stream_tick_1,2026-12-11 13:41:18.232084+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+74,stream_tick_1,2026-12-11 13:41:18.232084+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+75,stream_tick_2,2026-12-11 13:41:21.553798+00,Sensor readings: staging rows = mart rows + mart rejects,296554,296554,t,ERROR
+76,stream_tick_2,2026-12-11 13:41:21.553798+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+77,stream_tick_2,2026-12-11 13:41:21.553798+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+78,stream_tick_2,2026-12-11 13:41:21.553798+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+79,stream_tick_2,2026-12-11 13:41:21.553798+00,Readings not yet judged against their limits,0,0,t,ERROR
+80,stream_tick_2,2026-12-11 13:41:21.553798+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+81,stream_tick_2,2026-12-11 13:41:21.553798+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+82,stream_tick_2,2026-12-11 13:41:21.553798+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+83,stream_tick_2,2026-12-11 13:41:21.553798+00,Out-of-range readings = readings inside temperature excursions,791,791,t,ERROR
+84,stream_tick_2,2026-12-11 13:41:21.553798+00,Duplicate excursion IDs,0,0,t,ERROR
+85,stream_tick_2,2026-12-11 13:41:21.553798+00,Readings judged on logger limits while stock / delivery data is on its way,info,1725,t,WARN
+86,stream_tick_2,2026-12-11 13:41:21.553798+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+87,stream_tick_2,2026-12-11 13:41:21.553798+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+88,stream_tick_2,2026-12-11 13:41:21.553798+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+89,stream_tick_2,2026-12-11 13:41:21.553798+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+90,stream_tick_3,2026-12-11 13:41:24.627189+00,Sensor readings: staging rows = mart rows + mart rejects,297588,297588,t,ERROR
+91,stream_tick_3,2026-12-11 13:41:24.627189+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+92,stream_tick_3,2026-12-11 13:41:24.627189+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+93,stream_tick_3,2026-12-11 13:41:24.627189+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+94,stream_tick_3,2026-12-11 13:41:24.627189+00,Readings not yet judged against their limits,0,0,t,ERROR
+95,stream_tick_3,2026-12-11 13:41:24.627189+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+96,stream_tick_3,2026-12-11 13:41:24.627189+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+97,stream_tick_3,2026-12-11 13:41:24.627189+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+98,stream_tick_3,2026-12-11 13:41:24.627189+00,Out-of-range readings = readings inside temperature excursions,793,793,t,ERROR
+99,stream_tick_3,2026-12-11 13:41:24.627189+00,Duplicate excursion IDs,0,0,t,ERROR
+100,stream_tick_3,2026-12-11 13:41:24.627189+00,Readings judged on logger limits while stock / delivery data is on its way,info,2300,t,WARN
+101,stream_tick_3,2026-12-11 13:41:24.627189+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+102,stream_tick_3,2026-12-11 13:41:24.627189+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+103,stream_tick_3,2026-12-11 13:41:24.627189+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+104,stream_tick_3,2026-12-11 13:41:24.627189+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+105,stream_tick_4,2026-12-11 13:41:27.801716+00,Sensor readings: staging rows = mart rows + mart rejects,298673,298673,t,ERROR
+106,stream_tick_4,2026-12-11 13:41:27.801716+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+107,stream_tick_4,2026-12-11 13:41:27.801716+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+108,stream_tick_4,2026-12-11 13:41:27.801716+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+109,stream_tick_4,2026-12-11 13:41:27.801716+00,Readings not yet judged against their limits,0,0,t,ERROR
+110,stream_tick_4,2026-12-11 13:41:27.801716+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+111,stream_tick_4,2026-12-11 13:41:27.801716+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+112,stream_tick_4,2026-12-11 13:41:27.801716+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+113,stream_tick_4,2026-12-11 13:41:27.801716+00,Out-of-range readings = readings inside temperature excursions,794,794,t,ERROR
+114,stream_tick_4,2026-12-11 13:41:27.801716+00,Duplicate excursion IDs,0,0,t,ERROR
+115,stream_tick_4,2026-12-11 13:41:27.801716+00,Readings judged on logger limits while stock / delivery data is on its way,info,2876,t,WARN
+116,stream_tick_4,2026-12-11 13:41:27.801716+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+117,stream_tick_4,2026-12-11 13:41:27.801716+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+118,stream_tick_4,2026-12-11 13:41:27.801716+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+119,stream_tick_4,2026-12-11 13:41:27.801716+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+120,stream_tick_5,2026-12-11 13:41:30.860482+00,Sensor readings: staging rows = mart rows + mart rejects,299632,299632,t,ERROR
+121,stream_tick_5,2026-12-11 13:41:30.860482+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+122,stream_tick_5,2026-12-11 13:41:30.860482+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+123,stream_tick_5,2026-12-11 13:41:30.860482+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+124,stream_tick_5,2026-12-11 13:41:30.860482+00,Readings not yet judged against their limits,0,0,t,ERROR
+125,stream_tick_5,2026-12-11 13:41:30.860482+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+126,stream_tick_5,2026-12-11 13:41:30.860482+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+127,stream_tick_5,2026-12-11 13:41:30.860482+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+128,stream_tick_5,2026-12-11 13:41:30.860482+00,Out-of-range readings = readings inside temperature excursions,794,794,t,ERROR
+129,stream_tick_5,2026-12-11 13:41:30.860482+00,Duplicate excursion IDs,0,0,t,ERROR
+130,stream_tick_5,2026-12-11 13:41:30.860482+00,Readings judged on logger limits while stock / delivery data is on its way,info,3450,t,WARN
+131,stream_tick_5,2026-12-11 13:41:30.860482+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+132,stream_tick_5,2026-12-11 13:41:30.860482+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+133,stream_tick_5,2026-12-11 13:41:30.860482+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+134,stream_tick_5,2026-12-11 13:41:30.860482+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+135,stream_tick_6,2026-12-11 13:41:33.811043+00,Sensor readings: staging rows = mart rows + mart rejects,300282,300282,t,ERROR
+136,stream_tick_6,2026-12-11 13:41:33.811043+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+137,stream_tick_6,2026-12-11 13:41:33.811043+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+138,stream_tick_6,2026-12-11 13:41:33.811043+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+139,stream_tick_6,2026-12-11 13:41:33.811043+00,Readings not yet judged against their limits,0,0,t,ERROR
+140,stream_tick_6,2026-12-11 13:41:33.811043+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+141,stream_tick_6,2026-12-11 13:41:33.811043+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+142,stream_tick_6,2026-12-11 13:41:33.811043+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+143,stream_tick_6,2026-12-11 13:41:33.811043+00,Out-of-range readings = readings inside temperature excursions,798,798,t,ERROR
+144,stream_tick_6,2026-12-11 13:41:33.811043+00,Duplicate excursion IDs,0,0,t,ERROR
+145,stream_tick_6,2026-12-11 13:41:33.811043+00,Readings judged on logger limits while stock / delivery data is on its way,info,4024,t,WARN
+146,stream_tick_6,2026-12-11 13:41:33.811043+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+147,stream_tick_6,2026-12-11 13:41:33.811043+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+148,stream_tick_6,2026-12-11 13:41:33.811043+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+149,stream_tick_6,2026-12-11 13:41:33.811043+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+150,stream_tick_7,2026-12-11 13:41:36.85316+00,Sensor readings: staging rows = mart rows + mart rejects,300979,300979,t,ERROR
+151,stream_tick_7,2026-12-11 13:41:36.85316+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+152,stream_tick_7,2026-12-11 13:41:36.85316+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+153,stream_tick_7,2026-12-11 13:41:36.85316+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+154,stream_tick_7,2026-12-11 13:41:36.85316+00,Readings not yet judged against their limits,0,0,t,ERROR
+155,stream_tick_7,2026-12-11 13:41:36.85316+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+156,stream_tick_7,2026-12-11 13:41:36.85316+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+157,stream_tick_7,2026-12-11 13:41:36.85316+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+158,stream_tick_7,2026-12-11 13:41:36.85316+00,Out-of-range readings = readings inside temperature excursions,800,800,t,ERROR
+159,stream_tick_7,2026-12-11 13:41:36.85316+00,Duplicate excursion IDs,0,0,t,ERROR
+160,stream_tick_7,2026-12-11 13:41:36.85316+00,Readings judged on logger limits while stock / delivery data is on its way,info,4648,t,WARN
+161,stream_tick_7,2026-12-11 13:41:36.85316+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+162,stream_tick_7,2026-12-11 13:41:36.85316+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+163,stream_tick_7,2026-12-11 13:41:36.85316+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+164,stream_tick_7,2026-12-11 13:41:36.85316+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+165,stream_tick_8,2026-12-11 13:41:42.821683+00,Sensor readings: staging rows = mart rows + mart rejects,301892,301892,t,ERROR
+166,stream_tick_8,2026-12-11 13:41:42.821683+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+167,stream_tick_8,2026-12-11 13:41:42.821683+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+168,stream_tick_8,2026-12-11 13:41:42.821683+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+169,stream_tick_8,2026-12-11 13:41:42.821683+00,Readings not yet judged against their limits,0,0,t,ERROR
+170,stream_tick_8,2026-12-11 13:41:42.821683+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+171,stream_tick_8,2026-12-11 13:41:42.821683+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+172,stream_tick_8,2026-12-11 13:41:42.821683+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+173,stream_tick_8,2026-12-11 13:41:42.821683+00,Out-of-range readings = readings inside temperature excursions,805,805,t,ERROR
+174,stream_tick_8,2026-12-11 13:41:42.821683+00,Duplicate excursion IDs,0,0,t,ERROR
+175,stream_tick_8,2026-12-11 13:41:42.821683+00,Readings judged on logger limits while stock / delivery data is on its way,info,5464,t,WARN
+176,stream_tick_8,2026-12-11 13:41:42.821683+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+177,stream_tick_8,2026-12-11 13:41:42.821683+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+178,stream_tick_8,2026-12-11 13:41:42.821683+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+179,stream_tick_8,2026-12-11 13:41:42.821683+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+180,stream_tick_9,2026-12-11 13:41:45.811647+00,Sensor readings: staging rows = mart rows + mart rejects,302588,302588,t,ERROR
+181,stream_tick_9,2026-12-11 13:41:45.811647+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+182,stream_tick_9,2026-12-11 13:41:45.811647+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+183,stream_tick_9,2026-12-11 13:41:45.811647+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+184,stream_tick_9,2026-12-11 13:41:45.811647+00,Readings not yet judged against their limits,0,0,t,ERROR
+185,stream_tick_9,2026-12-11 13:41:45.811647+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+186,stream_tick_9,2026-12-11 13:41:45.811647+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+187,stream_tick_9,2026-12-11 13:41:45.811647+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+188,stream_tick_9,2026-12-11 13:41:45.811647+00,Out-of-range readings = readings inside temperature excursions,806,806,t,ERROR
+189,stream_tick_9,2026-12-11 13:41:45.811647+00,Duplicate excursion IDs,0,0,t,ERROR
+190,stream_tick_9,2026-12-11 13:41:45.811647+00,Readings judged on logger limits while stock / delivery data is on its way,info,6160,t,WARN
+191,stream_tick_9,2026-12-11 13:41:45.811647+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+192,stream_tick_9,2026-12-11 13:41:45.811647+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+193,stream_tick_9,2026-12-11 13:41:45.811647+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+194,stream_tick_9,2026-12-11 13:41:45.811647+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+195,stream_tick_10,2026-12-11 13:41:48.976872+00,Sensor readings: staging rows = mart rows + mart rejects,303236,303236,t,ERROR
+196,stream_tick_10,2026-12-11 13:41:48.976872+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+197,stream_tick_10,2026-12-11 13:41:48.976872+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+198,stream_tick_10,2026-12-11 13:41:48.976872+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+199,stream_tick_10,2026-12-11 13:41:48.976872+00,Readings not yet judged against their limits,0,0,t,ERROR
+200,stream_tick_10,2026-12-11 13:41:48.976872+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+201,stream_tick_10,2026-12-11 13:41:48.976872+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+202,stream_tick_10,2026-12-11 13:41:48.976872+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+203,stream_tick_10,2026-12-11 13:41:48.976872+00,Out-of-range readings = readings inside temperature excursions,808,808,t,ERROR
+204,stream_tick_10,2026-12-11 13:41:48.976872+00,Duplicate excursion IDs,0,0,t,ERROR
+205,stream_tick_10,2026-12-11 13:41:48.976872+00,Readings judged on logger limits while stock / delivery data is on its way,info,6808,t,WARN
+206,stream_tick_10,2026-12-11 13:41:48.976872+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+207,stream_tick_10,2026-12-11 13:41:48.976872+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+208,stream_tick_10,2026-12-11 13:41:48.976872+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+209,stream_tick_10,2026-12-11 13:41:48.976872+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+210,stream_tick_11,2026-12-11 13:41:52.234498+00,Sensor readings: staging rows = mart rows + mart rejects,304265,304265,t,ERROR
+211,stream_tick_11,2026-12-11 13:41:52.234498+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+212,stream_tick_11,2026-12-11 13:41:52.234498+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+213,stream_tick_11,2026-12-11 13:41:52.234498+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+214,stream_tick_11,2026-12-11 13:41:52.234498+00,Readings not yet judged against their limits,0,0,t,ERROR
+215,stream_tick_11,2026-12-11 13:41:52.234498+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+216,stream_tick_11,2026-12-11 13:41:52.234498+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+217,stream_tick_11,2026-12-11 13:41:52.234498+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+218,stream_tick_11,2026-12-11 13:41:52.234498+00,Out-of-range readings = readings inside temperature excursions,810,810,t,ERROR
+219,stream_tick_11,2026-12-11 13:41:52.234498+00,Duplicate excursion IDs,0,0,t,ERROR
+220,stream_tick_11,2026-12-11 13:41:52.234498+00,Readings judged on logger limits while stock / delivery data is on its way,info,7837,t,WARN
+221,stream_tick_11,2026-12-11 13:41:52.234498+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+222,stream_tick_11,2026-12-11 13:41:52.234498+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+223,stream_tick_11,2026-12-11 13:41:52.234498+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+224,stream_tick_11,2026-12-11 13:41:52.234498+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+225,stream_tick_12,2026-12-11 13:41:55.823856+00,Sensor readings: staging rows = mart rows + mart rejects,305348,305348,t,ERROR
+226,stream_tick_12,2026-12-11 13:41:55.823856+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+227,stream_tick_12,2026-12-11 13:41:55.823856+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+228,stream_tick_12,2026-12-11 13:41:55.823856+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+229,stream_tick_12,2026-12-11 13:41:55.823856+00,Readings not yet judged against their limits,0,0,t,ERROR
+230,stream_tick_12,2026-12-11 13:41:55.823856+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+231,stream_tick_12,2026-12-11 13:41:55.823856+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+232,stream_tick_12,2026-12-11 13:41:55.823856+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+233,stream_tick_12,2026-12-11 13:41:55.823856+00,Out-of-range readings = readings inside temperature excursions,812,812,t,ERROR
+234,stream_tick_12,2026-12-11 13:41:55.823856+00,Duplicate excursion IDs,0,0,t,ERROR
+235,stream_tick_12,2026-12-11 13:41:55.823856+00,Readings judged on logger limits while stock / delivery data is on its way,info,8920,t,WARN
+236,stream_tick_12,2026-12-11 13:41:55.823856+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+237,stream_tick_12,2026-12-11 13:41:55.823856+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+238,stream_tick_12,2026-12-11 13:41:55.823856+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+239,stream_tick_12,2026-12-11 13:41:55.823856+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+240,stream_tick_13,2026-12-11 13:41:58.945394+00,Sensor readings: staging rows = mart rows + mart rejects,306409,306409,t,ERROR
+241,stream_tick_13,2026-12-11 13:41:58.945394+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+242,stream_tick_13,2026-12-11 13:41:58.945394+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+243,stream_tick_13,2026-12-11 13:41:58.945394+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+244,stream_tick_13,2026-12-11 13:41:58.945394+00,Readings not yet judged against their limits,0,0,t,ERROR
+245,stream_tick_13,2026-12-11 13:41:58.945394+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+246,stream_tick_13,2026-12-11 13:41:58.945394+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+247,stream_tick_13,2026-12-11 13:41:58.945394+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+248,stream_tick_13,2026-12-11 13:41:58.945394+00,Out-of-range readings = readings inside temperature excursions,812,812,t,ERROR
+249,stream_tick_13,2026-12-11 13:41:58.945394+00,Duplicate excursion IDs,0,0,t,ERROR
+250,stream_tick_13,2026-12-11 13:41:58.945394+00,Readings judged on logger limits while stock / delivery data is on its way,info,9981,t,WARN
+251,stream_tick_13,2026-12-11 13:41:58.945394+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+252,stream_tick_13,2026-12-11 13:41:58.945394+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+253,stream_tick_13,2026-12-11 13:41:58.945394+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+254,stream_tick_13,2026-12-11 13:41:58.945394+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+255,stream_tick_14,2026-12-11 13:42:02.548358+00,Sensor readings: staging rows = mart rows + mart rejects,307420,307420,t,ERROR
+256,stream_tick_14,2026-12-11 13:42:02.548358+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+257,stream_tick_14,2026-12-11 13:42:02.548358+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+258,stream_tick_14,2026-12-11 13:42:02.548358+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+259,stream_tick_14,2026-12-11 13:42:02.548358+00,Readings not yet judged against their limits,0,0,t,ERROR
+260,stream_tick_14,2026-12-11 13:42:02.548358+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+261,stream_tick_14,2026-12-11 13:42:02.548358+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+262,stream_tick_14,2026-12-11 13:42:02.548358+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+263,stream_tick_14,2026-12-11 13:42:02.548358+00,Out-of-range readings = readings inside temperature excursions,815,815,t,ERROR
+264,stream_tick_14,2026-12-11 13:42:02.548358+00,Duplicate excursion IDs,0,0,t,ERROR
+265,stream_tick_14,2026-12-11 13:42:02.548358+00,Readings judged on logger limits while stock / delivery data is on its way,info,10992,t,WARN
+266,stream_tick_14,2026-12-11 13:42:02.548358+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+267,stream_tick_14,2026-12-11 13:42:02.548358+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+268,stream_tick_14,2026-12-11 13:42:02.548358+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+269,stream_tick_14,2026-12-11 13:42:02.548358+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+270,stream_tick_15,2026-12-11 13:42:05.698071+00,Sensor readings: staging rows = mart rows + mart rejects,308432,308432,t,ERROR
+271,stream_tick_15,2026-12-11 13:42:05.698071+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+272,stream_tick_15,2026-12-11 13:42:05.698071+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+273,stream_tick_15,2026-12-11 13:42:05.698071+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+274,stream_tick_15,2026-12-11 13:42:05.698071+00,Readings not yet judged against their limits,0,0,t,ERROR
+275,stream_tick_15,2026-12-11 13:42:05.698071+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+276,stream_tick_15,2026-12-11 13:42:05.698071+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+277,stream_tick_15,2026-12-11 13:42:05.698071+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+278,stream_tick_15,2026-12-11 13:42:05.698071+00,Out-of-range readings = readings inside temperature excursions,820,820,t,ERROR
+279,stream_tick_15,2026-12-11 13:42:05.698071+00,Duplicate excursion IDs,0,0,t,ERROR
+280,stream_tick_15,2026-12-11 13:42:05.698071+00,Readings judged on logger limits while stock / delivery data is on its way,info,12004,t,WARN
+281,stream_tick_15,2026-12-11 13:42:05.698071+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+282,stream_tick_15,2026-12-11 13:42:05.698071+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+283,stream_tick_15,2026-12-11 13:42:05.698071+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+284,stream_tick_15,2026-12-11 13:42:05.698071+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+285,stream_tick_16,2026-12-11 13:42:09.289836+00,Sensor readings: staging rows = mart rows + mart rejects,309488,309488,t,ERROR
+286,stream_tick_16,2026-12-11 13:42:09.289836+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+287,stream_tick_16,2026-12-11 13:42:09.289836+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+288,stream_tick_16,2026-12-11 13:42:09.289836+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+289,stream_tick_16,2026-12-11 13:42:09.289836+00,Readings not yet judged against their limits,0,0,t,ERROR
+290,stream_tick_16,2026-12-11 13:42:09.289836+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+291,stream_tick_16,2026-12-11 13:42:09.289836+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+292,stream_tick_16,2026-12-11 13:42:09.289836+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+293,stream_tick_16,2026-12-11 13:42:09.289836+00,Out-of-range readings = readings inside temperature excursions,822,822,t,ERROR
+294,stream_tick_16,2026-12-11 13:42:09.289836+00,Duplicate excursion IDs,0,0,t,ERROR
+295,stream_tick_16,2026-12-11 13:42:09.289836+00,Readings judged on logger limits while stock / delivery data is on its way,info,13060,t,WARN
+296,stream_tick_16,2026-12-11 13:42:09.289836+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+297,stream_tick_16,2026-12-11 13:42:09.289836+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+298,stream_tick_16,2026-12-11 13:42:09.289836+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+299,stream_tick_16,2026-12-11 13:42:09.289836+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+300,stream_tick_17,2026-12-11 13:42:12.554225+00,Sensor readings: staging rows = mart rows + mart rejects,310162,310162,t,ERROR
+301,stream_tick_17,2026-12-11 13:42:12.554225+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+302,stream_tick_17,2026-12-11 13:42:12.554225+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+303,stream_tick_17,2026-12-11 13:42:12.554225+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+304,stream_tick_17,2026-12-11 13:42:12.554225+00,Readings not yet judged against their limits,0,0,t,ERROR
+305,stream_tick_17,2026-12-11 13:42:12.554225+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+306,stream_tick_17,2026-12-11 13:42:12.554225+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+307,stream_tick_17,2026-12-11 13:42:12.554225+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+308,stream_tick_17,2026-12-11 13:42:12.554225+00,Out-of-range readings = readings inside temperature excursions,823,823,t,ERROR
+309,stream_tick_17,2026-12-11 13:42:12.554225+00,Duplicate excursion IDs,0,0,t,ERROR
+310,stream_tick_17,2026-12-11 13:42:12.554225+00,Readings judged on logger limits while stock / delivery data is on its way,info,13734,t,WARN
+311,stream_tick_17,2026-12-11 13:42:12.554225+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+312,stream_tick_17,2026-12-11 13:42:12.554225+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+313,stream_tick_17,2026-12-11 13:42:12.554225+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+314,stream_tick_17,2026-12-11 13:42:12.554225+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+315,stream_tick_18,2026-12-11 13:42:18.747412+00,Sensor readings: staging rows = mart rows + mart rejects,310954,310954,t,ERROR
+316,stream_tick_18,2026-12-11 13:42:18.747412+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+317,stream_tick_18,2026-12-11 13:42:18.747412+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+318,stream_tick_18,2026-12-11 13:42:18.747412+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+319,stream_tick_18,2026-12-11 13:42:18.747412+00,Readings not yet judged against their limits,0,0,t,ERROR
+320,stream_tick_18,2026-12-11 13:42:18.747412+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+321,stream_tick_18,2026-12-11 13:42:18.747412+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+322,stream_tick_18,2026-12-11 13:42:18.747412+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+323,stream_tick_18,2026-12-11 13:42:18.747412+00,Out-of-range readings = readings inside temperature excursions,827,827,t,ERROR
+324,stream_tick_18,2026-12-11 13:42:18.747412+00,Duplicate excursion IDs,0,0,t,ERROR
+325,stream_tick_18,2026-12-11 13:42:18.747412+00,Readings judged on logger limits while stock / delivery data is on its way,info,14526,t,WARN
+326,stream_tick_18,2026-12-11 13:42:18.747412+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+327,stream_tick_18,2026-12-11 13:42:18.747412+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+328,stream_tick_18,2026-12-11 13:42:18.747412+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+329,stream_tick_18,2026-12-11 13:42:18.747412+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+330,stream_tick_19,2026-12-11 13:42:21.983998+00,Sensor readings: staging rows = mart rows + mart rejects,311702,311702,t,ERROR
+331,stream_tick_19,2026-12-11 13:42:21.983998+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+332,stream_tick_19,2026-12-11 13:42:21.983998+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+333,stream_tick_19,2026-12-11 13:42:21.983998+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+334,stream_tick_19,2026-12-11 13:42:21.983998+00,Readings not yet judged against their limits,0,0,t,ERROR
+335,stream_tick_19,2026-12-11 13:42:21.983998+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+336,stream_tick_19,2026-12-11 13:42:21.983998+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+337,stream_tick_19,2026-12-11 13:42:21.983998+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+338,stream_tick_19,2026-12-11 13:42:21.983998+00,Out-of-range readings = readings inside temperature excursions,829,829,t,ERROR
+339,stream_tick_19,2026-12-11 13:42:21.983998+00,Duplicate excursion IDs,0,0,t,ERROR
+340,stream_tick_19,2026-12-11 13:42:21.983998+00,Readings judged on logger limits while stock / delivery data is on its way,info,15274,t,WARN
+341,stream_tick_19,2026-12-11 13:42:21.983998+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+342,stream_tick_19,2026-12-11 13:42:21.983998+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+343,stream_tick_19,2026-12-11 13:42:21.983998+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+344,stream_tick_19,2026-12-11 13:42:21.983998+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+345,stream_tick_20,2026-12-11 13:42:25.193412+00,Sensor readings: staging rows = mart rows + mart rejects,312376,312376,t,ERROR
+346,stream_tick_20,2026-12-11 13:42:25.193412+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+347,stream_tick_20,2026-12-11 13:42:25.193412+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+348,stream_tick_20,2026-12-11 13:42:25.193412+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+349,stream_tick_20,2026-12-11 13:42:25.193412+00,Readings not yet judged against their limits,0,0,t,ERROR
+350,stream_tick_20,2026-12-11 13:42:25.193412+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+351,stream_tick_20,2026-12-11 13:42:25.193412+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+352,stream_tick_20,2026-12-11 13:42:25.193412+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+353,stream_tick_20,2026-12-11 13:42:25.193412+00,Out-of-range readings = readings inside temperature excursions,833,833,t,ERROR
+354,stream_tick_20,2026-12-11 13:42:25.193412+00,Duplicate excursion IDs,0,0,t,ERROR
+355,stream_tick_20,2026-12-11 13:42:25.193412+00,Readings judged on logger limits while stock / delivery data is on its way,info,15948,t,WARN
+356,stream_tick_20,2026-12-11 13:42:25.193412+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+357,stream_tick_20,2026-12-11 13:42:25.193412+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+358,stream_tick_20,2026-12-11 13:42:25.193412+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+359,stream_tick_20,2026-12-11 13:42:25.193412+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+360,stream_tick_21,2026-12-11 13:42:28.2454+00,Sensor readings: staging rows = mart rows + mart rejects,312950,312950,t,ERROR
+361,stream_tick_21,2026-12-11 13:42:28.2454+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+362,stream_tick_21,2026-12-11 13:42:28.2454+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+363,stream_tick_21,2026-12-11 13:42:28.2454+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+364,stream_tick_21,2026-12-11 13:42:28.2454+00,Readings not yet judged against their limits,0,0,t,ERROR
+365,stream_tick_21,2026-12-11 13:42:28.2454+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+366,stream_tick_21,2026-12-11 13:42:28.2454+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+367,stream_tick_21,2026-12-11 13:42:28.2454+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+368,stream_tick_21,2026-12-11 13:42:28.2454+00,Out-of-range readings = readings inside temperature excursions,837,837,t,ERROR
+369,stream_tick_21,2026-12-11 13:42:28.2454+00,Duplicate excursion IDs,0,0,t,ERROR
+370,stream_tick_21,2026-12-11 13:42:28.2454+00,Readings judged on logger limits while stock / delivery data is on its way,info,16522,t,WARN
+371,stream_tick_21,2026-12-11 13:42:28.2454+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+372,stream_tick_21,2026-12-11 13:42:28.2454+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+373,stream_tick_21,2026-12-11 13:42:28.2454+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+374,stream_tick_21,2026-12-11 13:42:28.2454+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+375,stream_tick_22,2026-12-11 13:42:31.418824+00,Sensor readings: staging rows = mart rows + mart rejects,313768,313768,t,ERROR
+376,stream_tick_22,2026-12-11 13:42:31.418824+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+377,stream_tick_22,2026-12-11 13:42:31.418824+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+378,stream_tick_22,2026-12-11 13:42:31.418824+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+379,stream_tick_22,2026-12-11 13:42:31.418824+00,Readings not yet judged against their limits,0,0,t,ERROR
+380,stream_tick_22,2026-12-11 13:42:31.418824+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+381,stream_tick_22,2026-12-11 13:42:31.418824+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+382,stream_tick_22,2026-12-11 13:42:31.418824+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+383,stream_tick_22,2026-12-11 13:42:31.418824+00,Out-of-range readings = readings inside temperature excursions,838,838,t,ERROR
+384,stream_tick_22,2026-12-11 13:42:31.418824+00,Duplicate excursion IDs,0,0,t,ERROR
+385,stream_tick_22,2026-12-11 13:42:31.418824+00,Readings judged on logger limits while stock / delivery data is on its way,info,17340,t,WARN
+386,stream_tick_22,2026-12-11 13:42:31.418824+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+387,stream_tick_22,2026-12-11 13:42:31.418824+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+388,stream_tick_22,2026-12-11 13:42:31.418824+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+389,stream_tick_22,2026-12-11 13:42:31.418824+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+390,stream_tick_23,2026-12-11 13:42:34.59099+00,Sensor readings: staging rows = mart rows + mart rejects,314609,314609,t,ERROR
+391,stream_tick_23,2026-12-11 13:42:34.59099+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+392,stream_tick_23,2026-12-11 13:42:34.59099+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+393,stream_tick_23,2026-12-11 13:42:34.59099+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+394,stream_tick_23,2026-12-11 13:42:34.59099+00,Readings not yet judged against their limits,0,0,t,ERROR
+395,stream_tick_23,2026-12-11 13:42:34.59099+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+396,stream_tick_23,2026-12-11 13:42:34.59099+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+397,stream_tick_23,2026-12-11 13:42:34.59099+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+398,stream_tick_23,2026-12-11 13:42:34.59099+00,Out-of-range readings = readings inside temperature excursions,841,841,t,ERROR
+399,stream_tick_23,2026-12-11 13:42:34.59099+00,Duplicate excursion IDs,0,0,t,ERROR
+400,stream_tick_23,2026-12-11 13:42:34.59099+00,Readings judged on logger limits while stock / delivery data is on its way,info,18181,t,WARN
+401,stream_tick_23,2026-12-11 13:42:34.59099+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+402,stream_tick_23,2026-12-11 13:42:34.59099+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+403,stream_tick_23,2026-12-11 13:42:34.59099+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+404,stream_tick_23,2026-12-11 13:42:34.59099+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+405,stream_tick_24,2026-12-11 13:42:38.070742+00,Sensor readings: staging rows = mart rows + mart rejects,315496,315496,t,ERROR
+406,stream_tick_24,2026-12-11 13:42:38.070742+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+407,stream_tick_24,2026-12-11 13:42:38.070742+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+408,stream_tick_24,2026-12-11 13:42:38.070742+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+409,stream_tick_24,2026-12-11 13:42:38.070742+00,Readings not yet judged against their limits,0,0,t,ERROR
+410,stream_tick_24,2026-12-11 13:42:38.070742+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+411,stream_tick_24,2026-12-11 13:42:38.070742+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+412,stream_tick_24,2026-12-11 13:42:38.070742+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+413,stream_tick_24,2026-12-11 13:42:38.070742+00,Out-of-range readings = readings inside temperature excursions,847,847,t,ERROR
+414,stream_tick_24,2026-12-11 13:42:38.070742+00,Duplicate excursion IDs,0,0,t,ERROR
+415,stream_tick_24,2026-12-11 13:42:38.070742+00,Readings judged on logger limits while stock / delivery data is on its way,info,19068,t,WARN
+416,stream_tick_24,2026-12-11 13:42:38.070742+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+417,stream_tick_24,2026-12-11 13:42:38.070742+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+418,stream_tick_24,2026-12-11 13:42:38.070742+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+419,stream_tick_24,2026-12-11 13:42:38.070742+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+420,stream_tick_25,2026-12-11 13:42:41.41239+00,Sensor readings: staging rows = mart rows + mart rejects,316242,316242,t,ERROR
+421,stream_tick_25,2026-12-11 13:42:41.41239+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+422,stream_tick_25,2026-12-11 13:42:41.41239+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+423,stream_tick_25,2026-12-11 13:42:41.41239+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+424,stream_tick_25,2026-12-11 13:42:41.41239+00,Readings not yet judged against their limits,0,0,t,ERROR
+425,stream_tick_25,2026-12-11 13:42:41.41239+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+426,stream_tick_25,2026-12-11 13:42:41.41239+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+427,stream_tick_25,2026-12-11 13:42:41.41239+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+428,stream_tick_25,2026-12-11 13:42:41.41239+00,Out-of-range readings = readings inside temperature excursions,849,849,t,ERROR
+429,stream_tick_25,2026-12-11 13:42:41.41239+00,Duplicate excursion IDs,0,0,t,ERROR
+430,stream_tick_25,2026-12-11 13:42:41.41239+00,Readings judged on logger limits while stock / delivery data is on its way,info,19814,t,WARN
+431,stream_tick_25,2026-12-11 13:42:41.41239+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+432,stream_tick_25,2026-12-11 13:42:41.41239+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+433,stream_tick_25,2026-12-11 13:42:41.41239+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+434,stream_tick_25,2026-12-11 13:42:41.41239+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+435,stream_tick_26,2026-12-11 13:42:44.621427+00,Sensor readings: staging rows = mart rows + mart rejects,316986,316986,t,ERROR
+436,stream_tick_26,2026-12-11 13:42:44.621427+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+437,stream_tick_26,2026-12-11 13:42:44.621427+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+438,stream_tick_26,2026-12-11 13:42:44.621427+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+439,stream_tick_26,2026-12-11 13:42:44.621427+00,Readings not yet judged against their limits,0,0,t,ERROR
+440,stream_tick_26,2026-12-11 13:42:44.621427+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+441,stream_tick_26,2026-12-11 13:42:44.621427+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+442,stream_tick_26,2026-12-11 13:42:44.621427+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+443,stream_tick_26,2026-12-11 13:42:44.621427+00,Out-of-range readings = readings inside temperature excursions,852,852,t,ERROR
+444,stream_tick_26,2026-12-11 13:42:44.621427+00,Duplicate excursion IDs,0,0,t,ERROR
+445,stream_tick_26,2026-12-11 13:42:44.621427+00,Readings judged on logger limits while stock / delivery data is on its way,info,20558,t,WARN
+446,stream_tick_26,2026-12-11 13:42:44.621427+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+447,stream_tick_26,2026-12-11 13:42:44.621427+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+448,stream_tick_26,2026-12-11 13:42:44.621427+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+449,stream_tick_26,2026-12-11 13:42:44.621427+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+450,stream_tick_27,2026-12-11 13:42:48.104903+00,Sensor readings: staging rows = mart rows + mart rejects,317781,317781,t,ERROR
+451,stream_tick_27,2026-12-11 13:42:48.104903+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+452,stream_tick_27,2026-12-11 13:42:48.104903+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+453,stream_tick_27,2026-12-11 13:42:48.104903+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+454,stream_tick_27,2026-12-11 13:42:48.104903+00,Readings not yet judged against their limits,0,0,t,ERROR
+455,stream_tick_27,2026-12-11 13:42:48.104903+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+456,stream_tick_27,2026-12-11 13:42:48.104903+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+457,stream_tick_27,2026-12-11 13:42:48.104903+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+458,stream_tick_27,2026-12-11 13:42:48.104903+00,Out-of-range readings = readings inside temperature excursions,854,854,t,ERROR
+459,stream_tick_27,2026-12-11 13:42:48.104903+00,Duplicate excursion IDs,0,0,t,ERROR
+460,stream_tick_27,2026-12-11 13:42:48.104903+00,Readings judged on logger limits while stock / delivery data is on its way,info,21353,t,WARN
+461,stream_tick_27,2026-12-11 13:42:48.104903+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+462,stream_tick_27,2026-12-11 13:42:48.104903+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+463,stream_tick_27,2026-12-11 13:42:48.104903+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+464,stream_tick_27,2026-12-11 13:42:48.104903+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+465,stream_tick_28,2026-12-11 13:42:54.396596+00,Sensor readings: staging rows = mart rows + mart rejects,318692,318692,t,ERROR
+466,stream_tick_28,2026-12-11 13:42:54.396596+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+467,stream_tick_28,2026-12-11 13:42:54.396596+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+468,stream_tick_28,2026-12-11 13:42:54.396596+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+469,stream_tick_28,2026-12-11 13:42:54.396596+00,Readings not yet judged against their limits,0,0,t,ERROR
+470,stream_tick_28,2026-12-11 13:42:54.396596+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+471,stream_tick_28,2026-12-11 13:42:54.396596+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+472,stream_tick_28,2026-12-11 13:42:54.396596+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+473,stream_tick_28,2026-12-11 13:42:54.396596+00,Out-of-range readings = readings inside temperature excursions,858,858,t,ERROR
+474,stream_tick_28,2026-12-11 13:42:54.396596+00,Duplicate excursion IDs,0,0,t,ERROR
+475,stream_tick_28,2026-12-11 13:42:54.396596+00,Readings judged on logger limits while stock / delivery data is on its way,info,22264,t,WARN
+476,stream_tick_28,2026-12-11 13:42:54.396596+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+477,stream_tick_28,2026-12-11 13:42:54.396596+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+478,stream_tick_28,2026-12-11 13:42:54.396596+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+479,stream_tick_28,2026-12-11 13:42:54.396596+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+480,stream_tick_29,2026-12-11 13:42:57.895271+00,Sensor readings: staging rows = mart rows + mart rejects,319699,319699,t,ERROR
+481,stream_tick_29,2026-12-11 13:42:57.895271+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+482,stream_tick_29,2026-12-11 13:42:57.895271+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+483,stream_tick_29,2026-12-11 13:42:57.895271+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+484,stream_tick_29,2026-12-11 13:42:57.895271+00,Readings not yet judged against their limits,0,0,t,ERROR
+485,stream_tick_29,2026-12-11 13:42:57.895271+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+486,stream_tick_29,2026-12-11 13:42:57.895271+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+487,stream_tick_29,2026-12-11 13:42:57.895271+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+488,stream_tick_29,2026-12-11 13:42:57.895271+00,Out-of-range readings = readings inside temperature excursions,859,859,t,ERROR
+489,stream_tick_29,2026-12-11 13:42:57.895271+00,Duplicate excursion IDs,0,0,t,ERROR
+490,stream_tick_29,2026-12-11 13:42:57.895271+00,Readings judged on logger limits while stock / delivery data is on its way,info,23271,t,WARN
+491,stream_tick_29,2026-12-11 13:42:57.895271+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+492,stream_tick_29,2026-12-11 13:42:57.895271+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+493,stream_tick_29,2026-12-11 13:42:57.895271+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+494,stream_tick_29,2026-12-11 13:42:57.895271+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+495,batch_tick_29,2026-12-11 13:43:02.97937+00,Sensor readings: staging rows = mart rows + mart rejects,319699,319699,t,ERROR
+496,batch_tick_29,2026-12-11 13:43:02.97937+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+497,batch_tick_29,2026-12-11 13:43:02.97937+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+498,batch_tick_29,2026-12-11 13:43:02.97937+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+499,batch_tick_29,2026-12-11 13:43:02.97937+00,Readings not yet judged against their limits,0,0,t,ERROR
+500,batch_tick_29,2026-12-11 13:43:02.97937+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+501,batch_tick_29,2026-12-11 13:43:02.97937+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+502,batch_tick_29,2026-12-11 13:43:02.97937+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+503,batch_tick_29,2026-12-11 13:43:02.97937+00,Out-of-range readings = readings inside temperature excursions,859,859,t,ERROR
+504,batch_tick_29,2026-12-11 13:43:02.97937+00,Duplicate excursion IDs,0,0,t,ERROR
+505,batch_tick_29,2026-12-11 13:43:02.97937+00,Readings judged on logger limits while stock / delivery data is on its way,info,312,t,WARN
+506,batch_tick_29,2026-12-11 13:43:02.97937+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+507,batch_tick_29,2026-12-11 13:43:02.97937+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+508,batch_tick_29,2026-12-11 13:43:02.97937+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+509,batch_tick_29,2026-12-11 13:43:02.97937+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+510,batch_tick_29,2026-12-11 13:43:02.97937+00,Lot snapshots: staging rows = mart rows + mart rejects,125020,125020,t,ERROR
+511,batch_tick_29,2026-12-11 13:43:02.97937+00,Shipment lines: staging rows = mart rows + mart rejects,1073,1073,t,ERROR
+512,batch_tick_29,2026-12-11 13:43:02.97937+00,Shipment lines with a missing dimension row,0,0,t,ERROR
+513,batch_tick_29,2026-12-11 13:43:02.97937+00,Lot snapshots with a missing dimension row,0,0,t,ERROR
+514,batch_tick_29,2026-12-11 13:43:02.97937+00,Lot snapshots with negative stock,0,0,t,ERROR
+515,batch_tick_29,2026-12-11 13:43:02.97937+00,Lots in stock history = lots in the traceability fact,1072,1072,t,ERROR
+516,batch_tick_29,2026-12-11 13:43:02.97937+00,Duplicate lots in the traceability fact,0,0,t,ERROR
+517,batch_tick_29,2026-12-11 13:43:02.97937+00,Duplicate rows in the zone stock / truck cargo tables,0,0,t,ERROR
+518,batch_tick_29,2026-12-11 13:43:02.97937+00,Lots whose inbound shipment line was rejected (see etl_rejects),info,1,t,WARN
+519,batch_tick_29,2026-12-11 13:43:02.97937+00,Shipments with loaded lines but no cargo limits,0,0,t,ERROR
+520,batch_tick_29,2026-12-11 13:43:02.97937+00,Shipments whose lines were all rejected (see etl_rejects),info,1,t,WARN
+521,batch_tick_29,2026-12-11 13:43:02.97937+00,Warehouses without exactly one current version,0,0,t,ERROR
+522,batch_tick_29,2026-12-11 13:43:02.97937+00,Overlapping warehouse versions,0,0,t,ERROR
+523,batch_tick_29,2026-12-11 13:43:02.97937+00,Trucks reporting whose delivery record has not arrived yet (inferred shipments),info,2,t,WARN
+524,stream_tick_0,2026-12-11 13:43:19.551858+00,Sensor readings: staging rows = mart rows + mart rejects,320419,320419,t,ERROR
+525,stream_tick_0,2026-12-11 13:43:19.551858+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+526,stream_tick_0,2026-12-11 13:43:19.551858+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+527,stream_tick_0,2026-12-11 13:43:19.551858+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+528,stream_tick_0,2026-12-11 13:43:19.551858+00,Readings not yet judged against their limits,0,0,t,ERROR
+529,stream_tick_0,2026-12-11 13:43:19.551858+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+530,stream_tick_0,2026-12-11 13:43:19.551858+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+531,stream_tick_0,2026-12-11 13:43:19.551858+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+532,stream_tick_0,2026-12-11 13:43:19.551858+00,Out-of-range readings = readings inside temperature excursions,860,860,t,ERROR
+533,stream_tick_0,2026-12-11 13:43:19.551858+00,Duplicate excursion IDs,0,0,t,ERROR
+534,stream_tick_0,2026-12-11 13:43:19.551858+00,Readings judged on logger limits while stock / delivery data is on its way,info,1032,t,WARN
+535,stream_tick_0,2026-12-11 13:43:19.551858+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+536,stream_tick_0,2026-12-11 13:43:19.551858+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+537,stream_tick_0,2026-12-11 13:43:19.551858+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+538,stream_tick_0,2026-12-11 13:43:19.551858+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+539,stream_tick_1,2026-12-11 13:43:22.972393+00,Sensor readings: staging rows = mart rows + mart rejects,321191,321191,t,ERROR
+540,stream_tick_1,2026-12-11 13:43:22.972393+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+541,stream_tick_1,2026-12-11 13:43:22.972393+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+542,stream_tick_1,2026-12-11 13:43:22.972393+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+543,stream_tick_1,2026-12-11 13:43:22.972393+00,Readings not yet judged against their limits,0,0,t,ERROR
+544,stream_tick_1,2026-12-11 13:43:22.972393+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+545,stream_tick_1,2026-12-11 13:43:22.972393+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+546,stream_tick_1,2026-12-11 13:43:22.972393+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+547,stream_tick_1,2026-12-11 13:43:22.972393+00,Out-of-range readings = readings inside temperature excursions,862,862,t,ERROR
+548,stream_tick_1,2026-12-11 13:43:22.972393+00,Duplicate excursion IDs,0,0,t,ERROR
+549,stream_tick_1,2026-12-11 13:43:22.972393+00,Readings judged on logger limits while stock / delivery data is on its way,info,1804,t,WARN
+550,stream_tick_1,2026-12-11 13:43:22.972393+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+551,stream_tick_1,2026-12-11 13:43:22.972393+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+552,stream_tick_1,2026-12-11 13:43:22.972393+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+553,stream_tick_1,2026-12-11 13:43:22.972393+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+554,stream_tick_2,2026-12-11 13:43:28.886373+00,Sensor readings: staging rows = mart rows + mart rejects,322154,322154,t,ERROR
+555,stream_tick_2,2026-12-11 13:43:28.886373+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+556,stream_tick_2,2026-12-11 13:43:28.886373+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+557,stream_tick_2,2026-12-11 13:43:28.886373+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+558,stream_tick_2,2026-12-11 13:43:28.886373+00,Readings not yet judged against their limits,0,0,t,ERROR
+559,stream_tick_2,2026-12-11 13:43:28.886373+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+560,stream_tick_2,2026-12-11 13:43:28.886373+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+561,stream_tick_2,2026-12-11 13:43:28.886373+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+562,stream_tick_2,2026-12-11 13:43:28.886373+00,Out-of-range readings = readings inside temperature excursions,863,863,t,ERROR
+563,stream_tick_2,2026-12-11 13:43:28.886373+00,Duplicate excursion IDs,0,0,t,ERROR
+564,stream_tick_2,2026-12-11 13:43:28.886373+00,Readings judged on logger limits while stock / delivery data is on its way,info,2767,t,WARN
+565,stream_tick_2,2026-12-11 13:43:28.886373+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+566,stream_tick_2,2026-12-11 13:43:28.886373+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+567,stream_tick_2,2026-12-11 13:43:28.886373+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+568,stream_tick_2,2026-12-11 13:43:28.886373+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+569,stream_tick_3,2026-12-11 13:43:32.298146+00,Sensor readings: staging rows = mart rows + mart rejects,322948,322948,t,ERROR
+570,stream_tick_3,2026-12-11 13:43:32.298146+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+571,stream_tick_3,2026-12-11 13:43:32.298146+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+572,stream_tick_3,2026-12-11 13:43:32.298146+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+573,stream_tick_3,2026-12-11 13:43:32.298146+00,Readings not yet judged against their limits,0,0,t,ERROR
+574,stream_tick_3,2026-12-11 13:43:32.298146+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+575,stream_tick_3,2026-12-11 13:43:32.298146+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+576,stream_tick_3,2026-12-11 13:43:32.298146+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+577,stream_tick_3,2026-12-11 13:43:32.298146+00,Out-of-range readings = readings inside temperature excursions,863,863,t,ERROR
+578,stream_tick_3,2026-12-11 13:43:32.298146+00,Duplicate excursion IDs,0,0,t,ERROR
+579,stream_tick_3,2026-12-11 13:43:32.298146+00,Readings judged on logger limits while stock / delivery data is on its way,info,3561,t,WARN
+580,stream_tick_3,2026-12-11 13:43:32.298146+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+581,stream_tick_3,2026-12-11 13:43:32.298146+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+582,stream_tick_3,2026-12-11 13:43:32.298146+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+583,stream_tick_3,2026-12-11 13:43:32.298146+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+584,stream_tick_4,2026-12-11 13:43:35.416565+00,Sensor readings: staging rows = mart rows + mart rejects,323693,323693,t,ERROR
+585,stream_tick_4,2026-12-11 13:43:35.416565+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+586,stream_tick_4,2026-12-11 13:43:35.416565+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+587,stream_tick_4,2026-12-11 13:43:35.416565+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+588,stream_tick_4,2026-12-11 13:43:35.416565+00,Readings not yet judged against their limits,0,0,t,ERROR
+589,stream_tick_4,2026-12-11 13:43:35.416565+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+590,stream_tick_4,2026-12-11 13:43:35.416565+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+591,stream_tick_4,2026-12-11 13:43:35.416565+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+592,stream_tick_4,2026-12-11 13:43:35.416565+00,Out-of-range readings = readings inside temperature excursions,865,865,t,ERROR
+593,stream_tick_4,2026-12-11 13:43:35.416565+00,Duplicate excursion IDs,0,0,t,ERROR
+594,stream_tick_4,2026-12-11 13:43:35.416565+00,Readings judged on logger limits while stock / delivery data is on its way,info,4306,t,WARN
+595,stream_tick_4,2026-12-11 13:43:35.416565+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+596,stream_tick_4,2026-12-11 13:43:35.416565+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+597,stream_tick_4,2026-12-11 13:43:35.416565+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+598,stream_tick_4,2026-12-11 13:43:35.416565+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+599,stream_tick_5,2026-12-11 13:43:38.49934+00,Sensor readings: staging rows = mart rows + mart rejects,324267,324267,t,ERROR
+600,stream_tick_5,2026-12-11 13:43:38.49934+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+601,stream_tick_5,2026-12-11 13:43:38.49934+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+602,stream_tick_5,2026-12-11 13:43:38.49934+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+603,stream_tick_5,2026-12-11 13:43:38.49934+00,Readings not yet judged against their limits,0,0,t,ERROR
+604,stream_tick_5,2026-12-11 13:43:38.49934+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+605,stream_tick_5,2026-12-11 13:43:38.49934+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+606,stream_tick_5,2026-12-11 13:43:38.49934+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+607,stream_tick_5,2026-12-11 13:43:38.49934+00,Out-of-range readings = readings inside temperature excursions,866,866,t,ERROR
+608,stream_tick_5,2026-12-11 13:43:38.49934+00,Duplicate excursion IDs,0,0,t,ERROR
+609,stream_tick_5,2026-12-11 13:43:38.49934+00,Readings judged on logger limits while stock / delivery data is on its way,info,4880,t,WARN
+610,stream_tick_5,2026-12-11 13:43:38.49934+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+611,stream_tick_5,2026-12-11 13:43:38.49934+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+612,stream_tick_5,2026-12-11 13:43:38.49934+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+613,stream_tick_5,2026-12-11 13:43:38.49934+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+614,stream_tick_6,2026-12-11 13:43:41.735428+00,Sensor readings: staging rows = mart rows + mart rejects,325129,325129,t,ERROR
+615,stream_tick_6,2026-12-11 13:43:41.735428+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+616,stream_tick_6,2026-12-11 13:43:41.735428+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+617,stream_tick_6,2026-12-11 13:43:41.735428+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+618,stream_tick_6,2026-12-11 13:43:41.735428+00,Readings not yet judged against their limits,0,0,t,ERROR
+619,stream_tick_6,2026-12-11 13:43:41.735428+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+620,stream_tick_6,2026-12-11 13:43:41.735428+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+621,stream_tick_6,2026-12-11 13:43:41.735428+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+622,stream_tick_6,2026-12-11 13:43:41.735428+00,Out-of-range readings = readings inside temperature excursions,869,869,t,ERROR
+623,stream_tick_6,2026-12-11 13:43:41.735428+00,Duplicate excursion IDs,0,0,t,ERROR
+624,stream_tick_6,2026-12-11 13:43:41.735428+00,Readings judged on logger limits while stock / delivery data is on its way,info,5742,t,WARN
+625,stream_tick_6,2026-12-11 13:43:41.735428+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+626,stream_tick_6,2026-12-11 13:43:41.735428+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+627,stream_tick_6,2026-12-11 13:43:41.735428+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+628,stream_tick_6,2026-12-11 13:43:41.735428+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+629,stream_tick_7,2026-12-11 13:43:44.887825+00,Sensor readings: staging rows = mart rows + mart rejects,325897,325897,t,ERROR
+630,stream_tick_7,2026-12-11 13:43:44.887825+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+631,stream_tick_7,2026-12-11 13:43:44.887825+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+632,stream_tick_7,2026-12-11 13:43:44.887825+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+633,stream_tick_7,2026-12-11 13:43:44.887825+00,Readings not yet judged against their limits,0,0,t,ERROR
+634,stream_tick_7,2026-12-11 13:43:44.887825+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+635,stream_tick_7,2026-12-11 13:43:44.887825+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+636,stream_tick_7,2026-12-11 13:43:44.887825+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+637,stream_tick_7,2026-12-11 13:43:44.887825+00,Out-of-range readings = readings inside temperature excursions,870,870,t,ERROR
+638,stream_tick_7,2026-12-11 13:43:44.887825+00,Duplicate excursion IDs,0,0,t,ERROR
+639,stream_tick_7,2026-12-11 13:43:44.887825+00,Readings judged on logger limits while stock / delivery data is on its way,info,6510,t,WARN
+640,stream_tick_7,2026-12-11 13:43:44.887825+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+641,stream_tick_7,2026-12-11 13:43:44.887825+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+642,stream_tick_7,2026-12-11 13:43:44.887825+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+643,stream_tick_7,2026-12-11 13:43:44.887825+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+644,stream_tick_8,2026-12-11 13:43:48.116731+00,Sensor readings: staging rows = mart rows + mart rejects,326642,326642,t,ERROR
+645,stream_tick_8,2026-12-11 13:43:48.116731+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+646,stream_tick_8,2026-12-11 13:43:48.116731+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+647,stream_tick_8,2026-12-11 13:43:48.116731+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+648,stream_tick_8,2026-12-11 13:43:48.116731+00,Readings not yet judged against their limits,0,0,t,ERROR
+649,stream_tick_8,2026-12-11 13:43:48.116731+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+650,stream_tick_8,2026-12-11 13:43:48.116731+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+651,stream_tick_8,2026-12-11 13:43:48.116731+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+652,stream_tick_8,2026-12-11 13:43:48.116731+00,Out-of-range readings = readings inside temperature excursions,870,870,t,ERROR
+653,stream_tick_8,2026-12-11 13:43:48.116731+00,Duplicate excursion IDs,0,0,t,ERROR
+654,stream_tick_8,2026-12-11 13:43:48.116731+00,Readings judged on logger limits while stock / delivery data is on its way,info,7255,t,WARN
+655,stream_tick_8,2026-12-11 13:43:48.116731+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+656,stream_tick_8,2026-12-11 13:43:48.116731+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+657,stream_tick_8,2026-12-11 13:43:48.116731+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+658,stream_tick_8,2026-12-11 13:43:48.116731+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+659,stream_tick_9,2026-12-11 13:43:51.398219+00,Sensor readings: staging rows = mart rows + mart rejects,327386,327386,t,ERROR
+660,stream_tick_9,2026-12-11 13:43:51.398219+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+661,stream_tick_9,2026-12-11 13:43:51.398219+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+662,stream_tick_9,2026-12-11 13:43:51.398219+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+663,stream_tick_9,2026-12-11 13:43:51.398219+00,Readings not yet judged against their limits,0,0,t,ERROR
+664,stream_tick_9,2026-12-11 13:43:51.398219+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+665,stream_tick_9,2026-12-11 13:43:51.398219+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+666,stream_tick_9,2026-12-11 13:43:51.398219+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+667,stream_tick_9,2026-12-11 13:43:51.398219+00,Out-of-range readings = readings inside temperature excursions,872,872,t,ERROR
+668,stream_tick_9,2026-12-11 13:43:51.398219+00,Duplicate excursion IDs,0,0,t,ERROR
+669,stream_tick_9,2026-12-11 13:43:51.398219+00,Readings judged on logger limits while stock / delivery data is on its way,info,7999,t,WARN
+670,stream_tick_9,2026-12-11 13:43:51.398219+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+671,stream_tick_9,2026-12-11 13:43:51.398219+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+672,stream_tick_9,2026-12-11 13:43:51.398219+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+673,stream_tick_9,2026-12-11 13:43:51.398219+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+674,stream_tick_10,2026-12-11 13:43:54.55557+00,Sensor readings: staging rows = mart rows + mart rejects,327965,327965,t,ERROR
+675,stream_tick_10,2026-12-11 13:43:54.55557+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+676,stream_tick_10,2026-12-11 13:43:54.55557+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+677,stream_tick_10,2026-12-11 13:43:54.55557+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+678,stream_tick_10,2026-12-11 13:43:54.55557+00,Readings not yet judged against their limits,0,0,t,ERROR
+679,stream_tick_10,2026-12-11 13:43:54.55557+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+680,stream_tick_10,2026-12-11 13:43:54.55557+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+681,stream_tick_10,2026-12-11 13:43:54.55557+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+682,stream_tick_10,2026-12-11 13:43:54.55557+00,Out-of-range readings = readings inside temperature excursions,873,873,t,ERROR
+683,stream_tick_10,2026-12-11 13:43:54.55557+00,Duplicate excursion IDs,0,0,t,ERROR
+684,stream_tick_10,2026-12-11 13:43:54.55557+00,Readings judged on logger limits while stock / delivery data is on its way,info,8578,t,WARN
+685,stream_tick_10,2026-12-11 13:43:54.55557+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+686,stream_tick_10,2026-12-11 13:43:54.55557+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+687,stream_tick_10,2026-12-11 13:43:54.55557+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+688,stream_tick_10,2026-12-11 13:43:54.55557+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+689,stream_tick_11,2026-12-11 13:43:57.870085+00,Sensor readings: staging rows = mart rows + mart rejects,328735,328735,t,ERROR
+690,stream_tick_11,2026-12-11 13:43:57.870085+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+691,stream_tick_11,2026-12-11 13:43:57.870085+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+692,stream_tick_11,2026-12-11 13:43:57.870085+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+693,stream_tick_11,2026-12-11 13:43:57.870085+00,Readings not yet judged against their limits,0,0,t,ERROR
+694,stream_tick_11,2026-12-11 13:43:57.870085+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+695,stream_tick_11,2026-12-11 13:43:57.870085+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+696,stream_tick_11,2026-12-11 13:43:57.870085+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+697,stream_tick_11,2026-12-11 13:43:57.870085+00,Out-of-range readings = readings inside temperature excursions,875,875,t,ERROR
+698,stream_tick_11,2026-12-11 13:43:57.870085+00,Duplicate excursion IDs,0,0,t,ERROR
+699,stream_tick_11,2026-12-11 13:43:57.870085+00,Readings judged on logger limits while stock / delivery data is on its way,info,9348,t,WARN
+700,stream_tick_11,2026-12-11 13:43:57.870085+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+701,stream_tick_11,2026-12-11 13:43:57.870085+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+702,stream_tick_11,2026-12-11 13:43:57.870085+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+703,stream_tick_11,2026-12-11 13:43:57.870085+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+704,stream_tick_12,2026-12-11 13:44:03.874182+00,Sensor readings: staging rows = mart rows + mart rejects,329744,329744,t,ERROR
+705,stream_tick_12,2026-12-11 13:44:03.874182+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+706,stream_tick_12,2026-12-11 13:44:03.874182+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+707,stream_tick_12,2026-12-11 13:44:03.874182+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+708,stream_tick_12,2026-12-11 13:44:03.874182+00,Readings not yet judged against their limits,0,0,t,ERROR
+709,stream_tick_12,2026-12-11 13:44:03.874182+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+710,stream_tick_12,2026-12-11 13:44:03.874182+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+711,stream_tick_12,2026-12-11 13:44:03.874182+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+712,stream_tick_12,2026-12-11 13:44:03.874182+00,Out-of-range readings = readings inside temperature excursions,878,878,t,ERROR
+713,stream_tick_12,2026-12-11 13:44:03.874182+00,Duplicate excursion IDs,0,0,t,ERROR
+714,stream_tick_12,2026-12-11 13:44:03.874182+00,Readings judged on logger limits while stock / delivery data is on its way,info,10357,t,WARN
+715,stream_tick_12,2026-12-11 13:44:03.874182+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+716,stream_tick_12,2026-12-11 13:44:03.874182+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+717,stream_tick_12,2026-12-11 13:44:03.874182+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+718,stream_tick_12,2026-12-11 13:44:03.874182+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+719,stream_tick_13,2026-12-11 13:44:06.938163+00,Sensor readings: staging rows = mart rows + mart rejects,330514,330514,t,ERROR
+720,stream_tick_13,2026-12-11 13:44:06.938163+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+721,stream_tick_13,2026-12-11 13:44:06.938163+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+722,stream_tick_13,2026-12-11 13:44:06.938163+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+723,stream_tick_13,2026-12-11 13:44:06.938163+00,Readings not yet judged against their limits,0,0,t,ERROR
+724,stream_tick_13,2026-12-11 13:44:06.938163+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+725,stream_tick_13,2026-12-11 13:44:06.938163+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+726,stream_tick_13,2026-12-11 13:44:06.938163+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+727,stream_tick_13,2026-12-11 13:44:06.938163+00,Out-of-range readings = readings inside temperature excursions,880,880,t,ERROR
+728,stream_tick_13,2026-12-11 13:44:06.938163+00,Duplicate excursion IDs,0,0,t,ERROR
+729,stream_tick_13,2026-12-11 13:44:06.938163+00,Readings judged on logger limits while stock / delivery data is on its way,info,11127,t,WARN
+730,stream_tick_13,2026-12-11 13:44:06.938163+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+731,stream_tick_13,2026-12-11 13:44:06.938163+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+732,stream_tick_13,2026-12-11 13:44:06.938163+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+733,stream_tick_13,2026-12-11 13:44:06.938163+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+734,stream_tick_14,2026-12-11 13:44:10.151569+00,Sensor readings: staging rows = mart rows + mart rejects,331089,331089,t,ERROR
+735,stream_tick_14,2026-12-11 13:44:10.151569+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+736,stream_tick_14,2026-12-11 13:44:10.151569+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+737,stream_tick_14,2026-12-11 13:44:10.151569+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+738,stream_tick_14,2026-12-11 13:44:10.151569+00,Readings not yet judged against their limits,0,0,t,ERROR
+739,stream_tick_14,2026-12-11 13:44:10.151569+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+740,stream_tick_14,2026-12-11 13:44:10.151569+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+741,stream_tick_14,2026-12-11 13:44:10.151569+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+742,stream_tick_14,2026-12-11 13:44:10.151569+00,Out-of-range readings = readings inside temperature excursions,881,881,t,ERROR
+743,stream_tick_14,2026-12-11 13:44:10.151569+00,Duplicate excursion IDs,0,0,t,ERROR
+744,stream_tick_14,2026-12-11 13:44:10.151569+00,Readings judged on logger limits while stock / delivery data is on its way,info,11702,t,WARN
+745,stream_tick_14,2026-12-11 13:44:10.151569+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+746,stream_tick_14,2026-12-11 13:44:10.151569+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+747,stream_tick_14,2026-12-11 13:44:10.151569+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+748,stream_tick_14,2026-12-11 13:44:10.151569+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+749,stream_tick_15,2026-12-11 13:44:13.470683+00,Sensor readings: staging rows = mart rows + mart rejects,331783,331783,t,ERROR
+750,stream_tick_15,2026-12-11 13:44:13.470683+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+751,stream_tick_15,2026-12-11 13:44:13.470683+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+752,stream_tick_15,2026-12-11 13:44:13.470683+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+753,stream_tick_15,2026-12-11 13:44:13.470683+00,Readings not yet judged against their limits,0,0,t,ERROR
+754,stream_tick_15,2026-12-11 13:44:13.470683+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+755,stream_tick_15,2026-12-11 13:44:13.470683+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+756,stream_tick_15,2026-12-11 13:44:13.470683+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+757,stream_tick_15,2026-12-11 13:44:13.470683+00,Out-of-range readings = readings inside temperature excursions,888,888,t,ERROR
+758,stream_tick_15,2026-12-11 13:44:13.470683+00,Duplicate excursion IDs,0,0,t,ERROR
+759,stream_tick_15,2026-12-11 13:44:13.470683+00,Readings judged on logger limits while stock / delivery data is on its way,info,12396,t,WARN
+760,stream_tick_15,2026-12-11 13:44:13.470683+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+761,stream_tick_15,2026-12-11 13:44:13.470683+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+762,stream_tick_15,2026-12-11 13:44:13.470683+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+763,stream_tick_15,2026-12-11 13:44:13.470683+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+764,stream_tick_16,2026-12-11 13:44:17.575041+00,Sensor readings: staging rows = mart rows + mart rejects,332529,332529,t,ERROR
+765,stream_tick_16,2026-12-11 13:44:17.575041+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+766,stream_tick_16,2026-12-11 13:44:17.575041+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+767,stream_tick_16,2026-12-11 13:44:17.575041+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+768,stream_tick_16,2026-12-11 13:44:17.575041+00,Readings not yet judged against their limits,0,0,t,ERROR
+769,stream_tick_16,2026-12-11 13:44:17.575041+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+770,stream_tick_16,2026-12-11 13:44:17.575041+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+771,stream_tick_16,2026-12-11 13:44:17.575041+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+772,stream_tick_16,2026-12-11 13:44:17.575041+00,Out-of-range readings = readings inside temperature excursions,890,890,t,ERROR
+773,stream_tick_16,2026-12-11 13:44:17.575041+00,Duplicate excursion IDs,0,0,t,ERROR
+774,stream_tick_16,2026-12-11 13:44:17.575041+00,Readings judged on logger limits while stock / delivery data is on its way,info,13142,t,WARN
+775,stream_tick_16,2026-12-11 13:44:17.575041+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+776,stream_tick_16,2026-12-11 13:44:17.575041+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+777,stream_tick_16,2026-12-11 13:44:17.575041+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+778,stream_tick_16,2026-12-11 13:44:17.575041+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+779,stream_tick_17,2026-12-11 13:44:21.810102+00,Sensor readings: staging rows = mart rows + mart rejects,333201,333201,t,ERROR
+780,stream_tick_17,2026-12-11 13:44:21.810102+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+781,stream_tick_17,2026-12-11 13:44:21.810102+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+782,stream_tick_17,2026-12-11 13:44:21.810102+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+783,stream_tick_17,2026-12-11 13:44:21.810102+00,Readings not yet judged against their limits,0,0,t,ERROR
+784,stream_tick_17,2026-12-11 13:44:21.810102+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+785,stream_tick_17,2026-12-11 13:44:21.810102+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+786,stream_tick_17,2026-12-11 13:44:21.810102+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+787,stream_tick_17,2026-12-11 13:44:21.810102+00,Out-of-range readings = readings inside temperature excursions,892,892,t,ERROR
+788,stream_tick_17,2026-12-11 13:44:21.810102+00,Duplicate excursion IDs,0,0,t,ERROR
+789,stream_tick_17,2026-12-11 13:44:21.810102+00,Readings judged on logger limits while stock / delivery data is on its way,info,13814,t,WARN
+790,stream_tick_17,2026-12-11 13:44:21.810102+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+791,stream_tick_17,2026-12-11 13:44:21.810102+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+792,stream_tick_17,2026-12-11 13:44:21.810102+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+793,stream_tick_17,2026-12-11 13:44:21.810102+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.59,t,WARN
+794,stream_tick_18,2026-12-11 13:44:25.05075+00,Sensor readings: staging rows = mart rows + mart rejects,333943,333943,t,ERROR
+795,stream_tick_18,2026-12-11 13:44:25.05075+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+796,stream_tick_18,2026-12-11 13:44:25.05075+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+797,stream_tick_18,2026-12-11 13:44:25.05075+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+798,stream_tick_18,2026-12-11 13:44:25.05075+00,Readings not yet judged against their limits,0,0,t,ERROR
+799,stream_tick_18,2026-12-11 13:44:25.05075+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+800,stream_tick_18,2026-12-11 13:44:25.05075+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+801,stream_tick_18,2026-12-11 13:44:25.05075+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+802,stream_tick_18,2026-12-11 13:44:25.05075+00,Out-of-range readings = readings inside temperature excursions,895,895,t,ERROR
+803,stream_tick_18,2026-12-11 13:44:25.05075+00,Duplicate excursion IDs,0,0,t,ERROR
+804,stream_tick_18,2026-12-11 13:44:25.05075+00,Readings judged on logger limits while stock / delivery data is on its way,info,14556,t,WARN
+805,stream_tick_18,2026-12-11 13:44:25.05075+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+806,stream_tick_18,2026-12-11 13:44:25.05075+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+807,stream_tick_18,2026-12-11 13:44:25.05075+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+808,stream_tick_18,2026-12-11 13:44:25.05075+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+809,stream_tick_19,2026-12-11 13:44:28.187065+00,Sensor readings: staging rows = mart rows + mart rejects,334809,334809,t,ERROR
+810,stream_tick_19,2026-12-11 13:44:28.187065+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+811,stream_tick_19,2026-12-11 13:44:28.187065+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+812,stream_tick_19,2026-12-11 13:44:28.187065+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+813,stream_tick_19,2026-12-11 13:44:28.187065+00,Readings not yet judged against their limits,0,0,t,ERROR
+814,stream_tick_19,2026-12-11 13:44:28.187065+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+815,stream_tick_19,2026-12-11 13:44:28.187065+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+816,stream_tick_19,2026-12-11 13:44:28.187065+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+817,stream_tick_19,2026-12-11 13:44:28.187065+00,Out-of-range readings = readings inside temperature excursions,897,897,t,ERROR
+818,stream_tick_19,2026-12-11 13:44:28.187065+00,Duplicate excursion IDs,0,0,t,ERROR
+819,stream_tick_19,2026-12-11 13:44:28.187065+00,Readings judged on logger limits while stock / delivery data is on its way,info,15422,t,WARN
+820,stream_tick_19,2026-12-11 13:44:28.187065+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+821,stream_tick_19,2026-12-11 13:44:28.187065+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+822,stream_tick_19,2026-12-11 13:44:28.187065+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+823,stream_tick_19,2026-12-11 13:44:28.187065+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+824,stream_tick_20,2026-12-11 13:44:31.488753+00,Sensor readings: staging rows = mart rows + mart rejects,335385,335385,t,ERROR
+825,stream_tick_20,2026-12-11 13:44:31.488753+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+826,stream_tick_20,2026-12-11 13:44:31.488753+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+827,stream_tick_20,2026-12-11 13:44:31.488753+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+828,stream_tick_20,2026-12-11 13:44:31.488753+00,Readings not yet judged against their limits,0,0,t,ERROR
+829,stream_tick_20,2026-12-11 13:44:31.488753+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+830,stream_tick_20,2026-12-11 13:44:31.488753+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+831,stream_tick_20,2026-12-11 13:44:31.488753+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+832,stream_tick_20,2026-12-11 13:44:31.488753+00,Out-of-range readings = readings inside temperature excursions,901,901,t,ERROR
+833,stream_tick_20,2026-12-11 13:44:31.488753+00,Duplicate excursion IDs,0,0,t,ERROR
+834,stream_tick_20,2026-12-11 13:44:31.488753+00,Readings judged on logger limits while stock / delivery data is on its way,info,15998,t,WARN
+835,stream_tick_20,2026-12-11 13:44:31.488753+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+836,stream_tick_20,2026-12-11 13:44:31.488753+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+837,stream_tick_20,2026-12-11 13:44:31.488753+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+838,stream_tick_20,2026-12-11 13:44:31.488753+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+839,stream_tick_21,2026-12-11 13:44:34.678376+00,Sensor readings: staging rows = mart rows + mart rejects,336078,336078,t,ERROR
+840,stream_tick_21,2026-12-11 13:44:34.678376+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+841,stream_tick_21,2026-12-11 13:44:34.678376+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+842,stream_tick_21,2026-12-11 13:44:34.678376+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+843,stream_tick_21,2026-12-11 13:44:34.678376+00,Readings not yet judged against their limits,0,0,t,ERROR
+844,stream_tick_21,2026-12-11 13:44:34.678376+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+845,stream_tick_21,2026-12-11 13:44:34.678376+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+846,stream_tick_21,2026-12-11 13:44:34.678376+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+847,stream_tick_21,2026-12-11 13:44:34.678376+00,Out-of-range readings = readings inside temperature excursions,902,902,t,ERROR
+848,stream_tick_21,2026-12-11 13:44:34.678376+00,Duplicate excursion IDs,0,0,t,ERROR
+849,stream_tick_21,2026-12-11 13:44:34.678376+00,Readings judged on logger limits while stock / delivery data is on its way,info,16691,t,WARN
+850,stream_tick_21,2026-12-11 13:44:34.678376+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+851,stream_tick_21,2026-12-11 13:44:34.678376+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+852,stream_tick_21,2026-12-11 13:44:34.678376+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+853,stream_tick_21,2026-12-11 13:44:34.678376+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+854,stream_tick_22,2026-12-11 13:44:40.878821+00,Sensor readings: staging rows = mart rows + mart rejects,336799,336799,t,ERROR
+855,stream_tick_22,2026-12-11 13:44:40.878821+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+856,stream_tick_22,2026-12-11 13:44:40.878821+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+857,stream_tick_22,2026-12-11 13:44:40.878821+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+858,stream_tick_22,2026-12-11 13:44:40.878821+00,Readings not yet judged against their limits,0,0,t,ERROR
+859,stream_tick_22,2026-12-11 13:44:40.878821+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+860,stream_tick_22,2026-12-11 13:44:40.878821+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+861,stream_tick_22,2026-12-11 13:44:40.878821+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+862,stream_tick_22,2026-12-11 13:44:40.878821+00,Out-of-range readings = readings inside temperature excursions,905,905,t,ERROR
+863,stream_tick_22,2026-12-11 13:44:40.878821+00,Duplicate excursion IDs,0,0,t,ERROR
+864,stream_tick_22,2026-12-11 13:44:40.878821+00,Readings judged on logger limits while stock / delivery data is on its way,info,17412,t,WARN
+865,stream_tick_22,2026-12-11 13:44:40.878821+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+866,stream_tick_22,2026-12-11 13:44:40.878821+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+867,stream_tick_22,2026-12-11 13:44:40.878821+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+868,stream_tick_22,2026-12-11 13:44:40.878821+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+869,stream_tick_23,2026-12-11 13:44:44.201803+00,Sensor readings: staging rows = mart rows + mart rejects,337421,337421,t,ERROR
+870,stream_tick_23,2026-12-11 13:44:44.201803+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+871,stream_tick_23,2026-12-11 13:44:44.201803+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+872,stream_tick_23,2026-12-11 13:44:44.201803+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+873,stream_tick_23,2026-12-11 13:44:44.201803+00,Readings not yet judged against their limits,0,0,t,ERROR
+874,stream_tick_23,2026-12-11 13:44:44.201803+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+875,stream_tick_23,2026-12-11 13:44:44.201803+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+876,stream_tick_23,2026-12-11 13:44:44.201803+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+877,stream_tick_23,2026-12-11 13:44:44.201803+00,Out-of-range readings = readings inside temperature excursions,908,908,t,ERROR
+878,stream_tick_23,2026-12-11 13:44:44.201803+00,Duplicate excursion IDs,0,0,t,ERROR
+879,stream_tick_23,2026-12-11 13:44:44.201803+00,Readings judged on logger limits while stock / delivery data is on its way,info,18034,t,WARN
+880,stream_tick_23,2026-12-11 13:44:44.201803+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+881,stream_tick_23,2026-12-11 13:44:44.201803+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+882,stream_tick_23,2026-12-11 13:44:44.201803+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+883,stream_tick_23,2026-12-11 13:44:44.201803+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+884,stream_tick_24,2026-12-11 13:44:47.544287+00,Sensor readings: staging rows = mart rows + mart rejects,338046,338046,t,ERROR
+885,stream_tick_24,2026-12-11 13:44:47.544287+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+886,stream_tick_24,2026-12-11 13:44:47.544287+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+887,stream_tick_24,2026-12-11 13:44:47.544287+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+888,stream_tick_24,2026-12-11 13:44:47.544287+00,Readings not yet judged against their limits,0,0,t,ERROR
+889,stream_tick_24,2026-12-11 13:44:47.544287+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+890,stream_tick_24,2026-12-11 13:44:47.544287+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+891,stream_tick_24,2026-12-11 13:44:47.544287+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+892,stream_tick_24,2026-12-11 13:44:47.544287+00,Out-of-range readings = readings inside temperature excursions,911,911,t,ERROR
+893,stream_tick_24,2026-12-11 13:44:47.544287+00,Duplicate excursion IDs,0,0,t,ERROR
+894,stream_tick_24,2026-12-11 13:44:47.544287+00,Readings judged on logger limits while stock / delivery data is on its way,info,18659,t,WARN
+895,stream_tick_24,2026-12-11 13:44:47.544287+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+896,stream_tick_24,2026-12-11 13:44:47.544287+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+897,stream_tick_24,2026-12-11 13:44:47.544287+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+898,stream_tick_24,2026-12-11 13:44:47.544287+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+899,stream_tick_25,2026-12-11 13:44:50.64116+00,Sensor readings: staging rows = mart rows + mart rejects,338621,338621,t,ERROR
+900,stream_tick_25,2026-12-11 13:44:50.64116+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+901,stream_tick_25,2026-12-11 13:44:50.64116+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+902,stream_tick_25,2026-12-11 13:44:50.64116+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+903,stream_tick_25,2026-12-11 13:44:50.64116+00,Readings not yet judged against their limits,0,0,t,ERROR
+904,stream_tick_25,2026-12-11 13:44:50.64116+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+905,stream_tick_25,2026-12-11 13:44:50.64116+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+906,stream_tick_25,2026-12-11 13:44:50.64116+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+907,stream_tick_25,2026-12-11 13:44:50.64116+00,Out-of-range readings = readings inside temperature excursions,914,914,t,ERROR
+908,stream_tick_25,2026-12-11 13:44:50.64116+00,Duplicate excursion IDs,0,0,t,ERROR
+909,stream_tick_25,2026-12-11 13:44:50.64116+00,Readings judged on logger limits while stock / delivery data is on its way,info,19234,t,WARN
+910,stream_tick_25,2026-12-11 13:44:50.64116+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+911,stream_tick_25,2026-12-11 13:44:50.64116+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+912,stream_tick_25,2026-12-11 13:44:50.64116+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+913,stream_tick_25,2026-12-11 13:44:50.64116+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+914,stream_tick_26,2026-12-11 13:44:53.864378+00,Sensor readings: staging rows = mart rows + mart rejects,339197,339197,t,ERROR
+915,stream_tick_26,2026-12-11 13:44:53.864378+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+916,stream_tick_26,2026-12-11 13:44:53.864378+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+917,stream_tick_26,2026-12-11 13:44:53.864378+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+918,stream_tick_26,2026-12-11 13:44:53.864378+00,Readings not yet judged against their limits,0,0,t,ERROR
+919,stream_tick_26,2026-12-11 13:44:53.864378+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+920,stream_tick_26,2026-12-11 13:44:53.864378+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+921,stream_tick_26,2026-12-11 13:44:53.864378+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+922,stream_tick_26,2026-12-11 13:44:53.864378+00,Out-of-range readings = readings inside temperature excursions,918,918,t,ERROR
+923,stream_tick_26,2026-12-11 13:44:53.864378+00,Duplicate excursion IDs,0,0,t,ERROR
+924,stream_tick_26,2026-12-11 13:44:53.864378+00,Readings judged on logger limits while stock / delivery data is on its way,info,19810,t,WARN
+925,stream_tick_26,2026-12-11 13:44:53.864378+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+926,stream_tick_26,2026-12-11 13:44:53.864378+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+927,stream_tick_26,2026-12-11 13:44:53.864378+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+928,stream_tick_26,2026-12-11 13:44:53.864378+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+929,stream_tick_27,2026-12-11 13:44:56.955671+00,Sensor readings: staging rows = mart rows + mart rejects,339820,339820,t,ERROR
+930,stream_tick_27,2026-12-11 13:44:56.955671+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+931,stream_tick_27,2026-12-11 13:44:56.955671+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+932,stream_tick_27,2026-12-11 13:44:56.955671+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+933,stream_tick_27,2026-12-11 13:44:56.955671+00,Readings not yet judged against their limits,0,0,t,ERROR
+934,stream_tick_27,2026-12-11 13:44:56.955671+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+935,stream_tick_27,2026-12-11 13:44:56.955671+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+936,stream_tick_27,2026-12-11 13:44:56.955671+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+937,stream_tick_27,2026-12-11 13:44:56.955671+00,Out-of-range readings = readings inside temperature excursions,919,919,t,ERROR
+938,stream_tick_27,2026-12-11 13:44:56.955671+00,Duplicate excursion IDs,0,0,t,ERROR
+939,stream_tick_27,2026-12-11 13:44:56.955671+00,Readings judged on logger limits while stock / delivery data is on its way,info,20433,t,WARN
+940,stream_tick_27,2026-12-11 13:44:56.955671+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+941,stream_tick_27,2026-12-11 13:44:56.955671+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+942,stream_tick_27,2026-12-11 13:44:56.955671+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+943,stream_tick_27,2026-12-11 13:44:56.955671+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+944,stream_tick_28,2026-12-11 13:45:00.271295+00,Sensor readings: staging rows = mart rows + mart rejects,340635,340635,t,ERROR
+945,stream_tick_28,2026-12-11 13:45:00.271295+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+946,stream_tick_28,2026-12-11 13:45:00.271295+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+947,stream_tick_28,2026-12-11 13:45:00.271295+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+948,stream_tick_28,2026-12-11 13:45:00.271295+00,Readings not yet judged against their limits,0,0,t,ERROR
+949,stream_tick_28,2026-12-11 13:45:00.271295+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+950,stream_tick_28,2026-12-11 13:45:00.271295+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+951,stream_tick_28,2026-12-11 13:45:00.271295+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+952,stream_tick_28,2026-12-11 13:45:00.271295+00,Out-of-range readings = readings inside temperature excursions,922,922,t,ERROR
+953,stream_tick_28,2026-12-11 13:45:00.271295+00,Duplicate excursion IDs,0,0,t,ERROR
+954,stream_tick_28,2026-12-11 13:45:00.271295+00,Readings judged on logger limits while stock / delivery data is on its way,info,21248,t,WARN
+955,stream_tick_28,2026-12-11 13:45:00.271295+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+956,stream_tick_28,2026-12-11 13:45:00.271295+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+957,stream_tick_28,2026-12-11 13:45:00.271295+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+958,stream_tick_28,2026-12-11 13:45:00.271295+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+959,stream_tick_29,2026-12-11 13:45:03.716836+00,Sensor readings: staging rows = mart rows + mart rejects,341595,341595,t,ERROR
+960,stream_tick_29,2026-12-11 13:45:03.716836+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+961,stream_tick_29,2026-12-11 13:45:03.716836+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+962,stream_tick_29,2026-12-11 13:45:03.716836+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+963,stream_tick_29,2026-12-11 13:45:03.716836+00,Readings not yet judged against their limits,0,0,t,ERROR
+964,stream_tick_29,2026-12-11 13:45:03.716836+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+965,stream_tick_29,2026-12-11 13:45:03.716836+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+966,stream_tick_29,2026-12-11 13:45:03.716836+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+967,stream_tick_29,2026-12-11 13:45:03.716836+00,Out-of-range readings = readings inside temperature excursions,923,923,t,ERROR
+968,stream_tick_29,2026-12-11 13:45:03.716836+00,Duplicate excursion IDs,0,0,t,ERROR
+969,stream_tick_29,2026-12-11 13:45:03.716836+00,Readings judged on logger limits while stock / delivery data is on its way,info,22208,t,WARN
+970,stream_tick_29,2026-12-11 13:45:03.716836+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+971,stream_tick_29,2026-12-11 13:45:03.716836+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+972,stream_tick_29,2026-12-11 13:45:03.716836+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+973,stream_tick_29,2026-12-11 13:45:03.716836+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+974,stream_tick_30,2026-12-11 13:45:07.010711+00,Sensor readings: staging rows = mart rows + mart rejects,341883,341883,t,ERROR
+975,stream_tick_30,2026-12-11 13:45:07.010711+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+976,stream_tick_30,2026-12-11 13:45:07.010711+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+977,stream_tick_30,2026-12-11 13:45:07.010711+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+978,stream_tick_30,2026-12-11 13:45:07.010711+00,Readings not yet judged against their limits,0,0,t,ERROR
+979,stream_tick_30,2026-12-11 13:45:07.010711+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+980,stream_tick_30,2026-12-11 13:45:07.010711+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+981,stream_tick_30,2026-12-11 13:45:07.010711+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+982,stream_tick_30,2026-12-11 13:45:07.010711+00,Out-of-range readings = readings inside temperature excursions,923,923,t,ERROR
+983,stream_tick_30,2026-12-11 13:45:07.010711+00,Duplicate excursion IDs,0,0,t,ERROR
+984,stream_tick_30,2026-12-11 13:45:07.010711+00,Readings judged on logger limits while stock / delivery data is on its way,info,22496,t,WARN
+985,stream_tick_30,2026-12-11 13:45:07.010711+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+986,stream_tick_30,2026-12-11 13:45:07.010711+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+987,stream_tick_30,2026-12-11 13:45:07.010711+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+988,stream_tick_30,2026-12-11 13:45:07.010711+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+989,batch_tick_30,2026-12-11 13:45:14.882847+00,Sensor readings: staging rows = mart rows + mart rejects,341883,341883,t,ERROR
+990,batch_tick_30,2026-12-11 13:45:14.882847+00,Duplicate sensor readings (same SensorReadingID),0,0,t,ERROR
+991,batch_tick_30,2026-12-11 13:45:14.882847+00,Sensor readings with a missing dimension row,0,0,t,ERROR
+992,batch_tick_30,2026-12-11 13:45:14.882847+00,Readings pointing to the wrong asset (zone vs truck),0,0,t,ERROR
+993,batch_tick_30,2026-12-11 13:45:14.882847+00,Readings not yet judged against their limits,0,0,t,ERROR
+994,batch_tick_30,2026-12-11 13:45:14.882847+00,Monitored minutes: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+995,batch_tick_30,2026-12-11 13:45:14.882847+00,Minutes out of range: readings = hourly exposure (difference),< 1,0.0,t,ERROR
+996,batch_tick_30,2026-12-11 13:45:14.882847+00,Duplicate device + hour rows in the hourly exposure,0,0,t,ERROR
+997,batch_tick_30,2026-12-11 13:45:14.882847+00,Out-of-range readings = readings inside temperature excursions,923,923,t,ERROR
+998,batch_tick_30,2026-12-11 13:45:14.882847+00,Duplicate excursion IDs,0,0,t,ERROR
+999,batch_tick_30,2026-12-11 13:45:14.882847+00,Readings judged on logger limits while stock / delivery data is on its way,info,700,t,WARN
+1000,batch_tick_30,2026-12-11 13:45:14.882847+00,Readings where our range check and the logger's breach flag disagree,0,0,t,WARN
+1001,batch_tick_30,2026-12-11 13:45:14.882847+00,Loggers whose alarm limits differ from the medicines they watch,0,0,t,WARN
+1002,batch_tick_30,2026-12-11 13:45:14.882847+00,Zone-days storing medicines with incompatible temperature ranges,0,0,t,WARN
+1003,batch_tick_30,2026-12-11 13:45:14.882847+00,Readings that reached the platform more than 5 minutes late (%),< 5,1.58,t,WARN
+1004,batch_tick_30,2026-12-11 13:45:14.882847+00,Lot snapshots: staging rows = mart rows + mart rejects,136068,136068,t,ERROR
+1005,batch_tick_30,2026-12-11 13:45:14.882847+00,Shipment lines: staging rows = mart rows + mart rejects,1124,1124,t,ERROR
+1006,batch_tick_30,2026-12-11 13:45:14.882847+00,Shipment lines with a missing dimension row,0,0,t,ERROR
+1007,batch_tick_30,2026-12-11 13:45:14.882847+00,Lot snapshots with a missing dimension row,0,0,t,ERROR
+1008,batch_tick_30,2026-12-11 13:45:14.882847+00,Lot snapshots with negative stock,0,0,t,ERROR
+1009,batch_tick_30,2026-12-11 13:45:14.882847+00,Lots in stock history = lots in the traceability fact,1122,1122,t,ERROR
+1010,batch_tick_30,2026-12-11 13:45:14.882847+00,Duplicate lots in the traceability fact,0,0,t,ERROR
+1011,batch_tick_30,2026-12-11 13:45:14.882847+00,Duplicate rows in the zone stock / truck cargo tables,0,0,t,ERROR
+1012,batch_tick_30,2026-12-11 13:45:14.882847+00,Lots whose inbound shipment line was rejected (see etl_rejects),info,2,t,WARN
+1013,batch_tick_30,2026-12-11 13:45:14.882847+00,Shipments with loaded lines but no cargo limits,0,0,t,ERROR
+1014,batch_tick_30,2026-12-11 13:45:14.882847+00,Shipments whose lines were all rejected (see etl_rejects),info,3,t,WARN
+1015,batch_tick_30,2026-12-11 13:45:14.882847+00,Warehouses without exactly one current version,0,0,t,ERROR
+1016,batch_tick_30,2026-12-11 13:45:14.882847+00,Overlapping warehouse versions,0,0,t,ERROR
+1017,batch_tick_30,2026-12-11 13:45:14.882847+00,Trucks reporting whose delivery record has not arrived yet (inferred shipments),info,4,t,WARN

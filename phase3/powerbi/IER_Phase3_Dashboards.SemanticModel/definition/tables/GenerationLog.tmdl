@@ -1,0 +1,94 @@
+table GenerationLog
+	lineageTag: GenerationLog
+
+	measure 'Rows Generated' = SUM ( GenerationLog[rows_generated] ) + 0
+		formatString: #,0
+		displayFolder: Generation
+		lineageTag: m-GenerationLog-Rows Generated
+
+	measure 'Files Generated' = COUNTROWS ( GenerationLog ) + 0
+		formatString: #,0
+		displayFolder: Generation
+		lineageTag: m-GenerationLog-Files Generated
+
+	column gen_id
+		dataType: string
+		lineageTag: GenerationLog-gen_id
+		summarizeBy: none
+		sourceColumn: gen_id
+
+	column refresh_no
+		dataType: int64
+		formatString: #,0
+		lineageTag: GenerationLog-refresh_no
+		summarizeBy: none
+		sourceColumn: refresh_no
+
+	column source_name
+		dataType: string
+		lineageTag: GenerationLog-source_name
+		summarizeBy: none
+		sourceColumn: source_name
+
+	column period_start
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: GenerationLog-period_start
+		summarizeBy: none
+		sourceColumn: period_start
+
+	column period_end
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: GenerationLog-period_end
+		summarizeBy: none
+		sourceColumn: period_end
+
+	column rows_generated
+		dataType: int64
+		formatString: #,0
+		lineageTag: GenerationLog-rows_generated
+		summarizeBy: none
+		sourceColumn: rows_generated
+
+	column file_name
+		dataType: string
+		lineageTag: GenerationLog-file_name
+		summarizeBy: none
+		sourceColumn: file_name
+
+	column generated_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: GenerationLog-generated_at
+		summarizeBy: none
+		sourceColumn: generated_at
+
+	column Refresh
+		dataType: string
+		lineageTag: GenerationLog-Refresh
+		summarizeBy: none
+		sourceColumn: Refresh
+		sortByColumn: refresh_no
+
+	column Source
+		dataType: string
+		lineageTag: GenerationLog-Source
+		summarizeBy: none
+		sourceColumn: Source
+
+	partition GenerationLog = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "de_generation_log.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"gen_id", type text}, {"refresh_no", Int64.Type}, {"source_name", type text}, {"period_start", type date}, {"period_end", type date}, {"rows_generated", Int64.Type}, {"file_name", type text}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"generated_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    AddLabel = Table.AddColumn(DateTimes, "Refresh", each if [refresh_no] = null then "Other" else if [refresh_no] = 0 then "R0 Original (2023-25)" else if [refresh_no] = 1 then "R1 Jan-Mar 2026" else if [refresh_no] = 2 then "R2 Apr-Jun 2026" else if [refresh_no] = 3 then "R3 Jul-Sep 2026" else if [refresh_no] = 4 then "R4 Oct-Dec 2026" else "R" & Text.From([refresh_no]), type text),
+				    AddSource = Table.AddColumn(AddLabel, "Source", each if [source_name] = "master" then "01 Master" else if [source_name] = "manufacturing" then "02 Manufacturing" else if [source_name] = "delivery" then "03 Mfr delivery" else if [source_name] = "warehouse" then "04 Warehouse snapshots" else "07 IoT sensors", type text),
+				    Final = AddSource
+				in
+				    Final
+

@@ -1,0 +1,209 @@
+table StorageMetrics
+	lineageTag: StorageMetrics
+
+	measure 'Rows Stored' = CALCULATE ( SUM ( StorageMetrics[row_count] ), StorageMetrics[IsLatest] = TRUE (), StorageMetrics[IsTotal] = FALSE () ) + 0
+		formatString: #,0
+		displayFolder: Storage
+		lineageTag: m-StorageMetrics-Rows Stored
+
+	measure 'Staging Rows' = CALCULATE ( SUM ( StorageMetrics[row_count] ), StorageMetrics[IsLatest] = TRUE (), StorageMetrics[layer] = "staging", StorageMetrics[IsTotal] = FALSE () ) + 0
+		formatString: #,0
+		displayFolder: Storage
+		lineageTag: m-StorageMetrics-Staging Rows
+
+	measure 'Mart Fact Rows' = CALCULATE ( SUM ( StorageMetrics[row_count] ), StorageMetrics[IsLatest] = TRUE (), StorageMetrics[ObjectKind] = "Fact table" ) + 0
+		formatString: #,0
+		displayFolder: Storage
+		lineageTag: m-StorageMetrics-Mart Fact Rows
+
+	measure 'Lake Rows' = CALCULATE ( SUM ( StorageMetrics[row_count] ), StorageMetrics[IsLatest] = TRUE (), StorageMetrics[layer] = "lake" ) + 0
+		formatString: #,0
+		displayFolder: Storage
+		lineageTag: m-StorageMetrics-Lake Rows
+
+	measure 'Postgres Size (MB)' = CALCULATE ( SUM ( StorageMetrics[size_mb] ), StorageMetrics[IsLatest] = TRUE (), StorageMetrics[table_name] = "POSTGRES DATABASE TOTAL" ) + 0
+		formatString: #,0.0
+		displayFolder: Storage
+		lineageTag: m-StorageMetrics-Postgres Size (MB)
+
+	measure 'DuckDB Size (MB)' = CALCULATE ( SUM ( StorageMetrics[size_mb] ), StorageMetrics[IsLatest] = TRUE (), StorageMetrics[table_name] = "DUCKDB FILE TOTAL" ) + 0
+		formatString: #,0.0
+		displayFolder: Storage
+		lineageTag: m-StorageMetrics-DuckDB Size (MB)
+
+	measure 'Lake Size (MB)' = CALCULATE ( SUM ( StorageMetrics[size_mb] ), StorageMetrics[IsLatest] = TRUE (), StorageMetrics[layer] = "lake" ) + 0
+		formatString: #,0.0
+		displayFolder: Storage
+		lineageTag: m-StorageMetrics-Lake Size (MB)
+
+	measure 'Total Footprint (MB)' = [Postgres Size (MB)] + [DuckDB Size (MB)] + [Lake Size (MB)]
+		formatString: #,0.0
+		displayFolder: Storage
+		lineageTag: m-StorageMetrics-Total Footprint (MB)
+
+	measure 'Size (MB)' = SUM ( StorageMetrics[size_mb] )
+		formatString: #,0.0
+		displayFolder: Storage
+		lineageTag: m-StorageMetrics-Size (MB)
+
+	measure 'Rows (capture)' = SUM ( StorageMetrics[row_count] )
+		formatString: #,0
+		displayFolder: Storage
+		lineageTag: m-StorageMetrics-Rows (capture)
+
+	measure 'Date Coverage (days)' = CALCULATE ( MAX ( StorageMetrics[coverage_days] ), StorageMetrics[IsLatest] = TRUE () )
+		formatString: #,0
+		displayFolder: Storage
+		lineageTag: m-StorageMetrics-Date Coverage (days)
+
+	measure 'Coverage Span' = VAR f = CALCULATE ( MIN ( StorageMetrics[first_date] ), StorageMetrics[IsLatest] = TRUE () ) VAR l = CALCULATE ( MAX ( StorageMetrics[last_date] ), StorageMetrics[IsLatest] = TRUE () ) RETURN IF ( ISBLANK ( f ), BLANK (), FORMAT ( f, "mmm yyyy" ) & " - " & FORMAT ( l, "mmm yyyy" ) )
+		displayFolder: Storage
+		lineageTag: m-StorageMetrics-Coverage Span
+
+	measure 'Footprint at Capture (MB)' = CALCULATE ( SUM ( StorageMetrics[size_mb] ), StorageMetrics[ObjectKind] IN { "File total", "Parquet dataset" } )
+		formatString: #,0.0
+		displayFolder: Storage
+		lineageTag: m-StorageMetrics-Footprint at Capture (MB)
+
+	column metric_id
+		dataType: string
+		lineageTag: StorageMetrics-metric_id
+		summarizeBy: none
+		sourceColumn: metric_id
+
+	column captured_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: StorageMetrics-captured_at
+		summarizeBy: none
+		sourceColumn: captured_at
+
+	column batch_id
+		dataType: string
+		lineageTag: StorageMetrics-batch_id
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column layer
+		dataType: string
+		lineageTag: StorageMetrics-layer
+		summarizeBy: none
+		sourceColumn: layer
+
+	column table_name
+		dataType: string
+		lineageTag: StorageMetrics-table_name
+		summarizeBy: none
+		sourceColumn: table_name
+
+	column row_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: StorageMetrics-row_count
+		summarizeBy: none
+		sourceColumn: row_count
+
+	column size_mb
+		dataType: double
+		formatString: #,0.00
+		lineageTag: StorageMetrics-size_mb
+		summarizeBy: none
+		sourceColumn: size_mb
+
+	column first_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: StorageMetrics-first_date
+		summarizeBy: none
+		sourceColumn: first_date
+
+	column last_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: StorageMetrics-last_date
+		summarizeBy: none
+		sourceColumn: last_date
+
+	column coverage_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: StorageMetrics-coverage_days
+		summarizeBy: none
+		sourceColumn: coverage_days
+
+	column TableKey
+		dataType: string
+		lineageTag: StorageMetrics-TableKey
+		summarizeBy: none
+		sourceColumn: TableKey
+
+	column LatestAt
+		dataType: dateTime
+		isHidden
+		lineageTag: StorageMetrics-LatestAt
+		summarizeBy: none
+		sourceColumn: LatestAt
+
+	column IsLatest
+		dataType: boolean
+		lineageTag: StorageMetrics-IsLatest
+		summarizeBy: none
+		sourceColumn: IsLatest
+
+	column IsTotal
+		dataType: boolean
+		lineageTag: StorageMetrics-IsTotal
+		summarizeBy: none
+		sourceColumn: IsTotal
+
+	column ObjectKind
+		dataType: string
+		lineageTag: StorageMetrics-ObjectKind
+		summarizeBy: none
+		sourceColumn: ObjectKind
+
+	column SourceDomain
+		dataType: string
+		lineageTag: StorageMetrics-SourceDomain
+		summarizeBy: none
+		sourceColumn: SourceDomain
+
+	column Capture
+		dataType: string
+		lineageTag: StorageMetrics-Capture
+		summarizeBy: none
+		sourceColumn: Capture
+		sortByColumn: CaptureSort
+
+	column CaptureSort
+		dataType: double
+		isHidden
+		lineageTag: StorageMetrics-CaptureSort
+		summarizeBy: none
+		sourceColumn: CaptureSort
+
+	partition StorageMetrics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "de_storage_metrics.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"metric_id", type text}, {"batch_id", type text}, {"layer", type text}, {"table_name", type text}, {"row_count", Int64.Type}, {"size_mb", type number}, {"first_date", type date}, {"last_date", type date}, {"coverage_days", Int64.Type}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"captured_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    AddTable = Table.AddColumn(DateTimes, "TableKey", each if Text.StartsWith([table_name], "fact_sensor_reading") then "lake.fact_sensor_reading" else if Text.StartsWith([table_name], "fact_thermal_exposure_hourly") then "lake.fact_thermal_exposure_hourly" else [table_name], type text),
+				    Buf = Table.Buffer(AddTable),
+				    Latest = Table.Group(Buf, {"TableKey"}, {{"LatestAt", each List.Max([captured_at]), type datetime}}),
+				    Joined = Table.NestedJoin(Buf, {"TableKey"}, Latest, {"TableKey"}, "L", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Joined, "L", {"LatestAt"}),
+				    AddLatest = Table.AddColumn(Expanded, "IsLatest", each [captured_at] = [LatestAt], type logical),
+				    AddTotal = Table.AddColumn(AddLatest, "IsTotal", each Text.Contains([table_name], "TOTAL"), type logical),
+				    AddKind = Table.AddColumn(AddTotal, "ObjectKind", each if [IsTotal] then "File total" else if [layer] = "staging" then "Staging table" else if [layer] = "lake" then "Parquet dataset" else if Text.StartsWith([table_name], "Fact_") then "Fact table" else if Text.StartsWith([table_name], "Dim") then "Dimension" else "Summary table", type text),
+				    AddDomain = Table.AddColumn(AddKind, "SourceDomain", each let t = [table_name] in if Text.Contains(t, "master") or t = "DimMedicine" then "01 Master" else if Text.Contains(t, "manufacturing") or t = "DimBatch" then "02 Manufacturing" else if Text.Contains(t, "delivery") or t = "Fact_Shipment" or t = "DimShipment" or t = "DimCarrier" or t = "agg_shipment_cargo" then "03 Mfr delivery" else if Text.Contains(t, "warehouse") or Text.Contains(t, "Inventory") or t = "DimWarehouse" or t = "DimStorageZone" or t = "agg_zone_stock_daily" or t = "Fact_Lot_Traceability" then "04 Warehouse" else if [IsTotal] then "Total" else "07 IoT sensors", type text),
+				    AddCap = Table.AddColumn(AddDomain, "Capture", each DateTime.ToText([captured_at], "dd MMM HH:mm:ss", "en-US"), type text),
+				    AddCapSort = Table.AddColumn(AddCap, "CaptureSort", each Number.From([captured_at]), type number),
+				    Typed2 = Table.TransformColumnTypes(AddCapSort, {{"LatestAt", type datetime}}),
+				    Final = Typed2
+				in
+				    Final
+

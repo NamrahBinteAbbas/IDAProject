@@ -1,0 +1,179 @@
+table AlertLog
+	lineageTag: AlertLog
+
+	measure 'Alerts Raised' = COUNTROWS ( AlertLog ) + 0
+		formatString: #,0
+		displayFolder: Alerts
+		lineageTag: m-AlertLog-Alerts Raised
+
+	measure 'Critical Alerts' = CALCULATE ( COUNTROWS ( AlertLog ), AlertLog[severity] = "Critical" ) + 0
+		formatString: #,0
+		displayFolder: Alerts
+		lineageTag: m-AlertLog-Critical Alerts
+
+	measure 'Alert Latency Avg (s)' = AVERAGE ( AlertLog[alert_latency_sec] )
+		formatString: 0.00
+		displayFolder: Alerts
+		lineageTag: m-AlertLog-Alert Latency Avg (s)
+
+	measure 'Max Alert Latency (s)' = MAX ( AlertLog[alert_latency_sec] )
+		formatString: 0.00
+		displayFolder: Alerts
+		lineageTag: m-AlertLog-Max Alert Latency (s)
+
+	column alert_id
+		dataType: string
+		lineageTag: AlertLog-alert_id
+		summarizeBy: none
+		sourceColumn: alert_id
+
+	column excursion_id
+		dataType: string
+		lineageTag: AlertLog-excursion_id
+		summarizeBy: none
+		sourceColumn: excursion_id
+
+	column device_id
+		dataType: string
+		lineageTag: AlertLog-device_id
+		summarizeBy: none
+		sourceColumn: device_id
+
+	column asset_type
+		dataType: string
+		lineageTag: AlertLog-asset_type
+		summarizeBy: none
+		sourceColumn: asset_type
+
+	column asset_id
+		dataType: string
+		lineageTag: AlertLog-asset_id
+		summarizeBy: none
+		sourceColumn: asset_id
+
+	column warehouse_id
+		dataType: string
+		lineageTag: AlertLog-warehouse_id
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	column excursion_type
+		dataType: string
+		lineageTag: AlertLog-excursion_type
+		summarizeBy: none
+		sourceColumn: excursion_type
+
+	column severity
+		dataType: string
+		lineageTag: AlertLog-severity
+		summarizeBy: none
+		sourceColumn: severity
+
+	column action_required
+		dataType: string
+		lineageTag: AlertLog-action_required
+		summarizeBy: none
+		sourceColumn: action_required
+
+	column started_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: AlertLog-started_at
+		summarizeBy: none
+		sourceColumn: started_at
+
+	column ended_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: AlertLog-ended_at
+		summarizeBy: none
+		sourceColumn: ended_at
+
+	column peak_value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: AlertLog-peak_value
+		summarizeBy: none
+		sourceColumn: peak_value
+
+	column allowed_range
+		dataType: string
+		lineageTag: AlertLog-allowed_range
+		summarizeBy: none
+		sourceColumn: allowed_range
+
+	column packs_at_risk
+		dataType: int64
+		formatString: #,0
+		lineageTag: AlertLog-packs_at_risk
+		summarizeBy: none
+		sourceColumn: packs_at_risk
+
+	column value_at_risk_usd
+		dataType: double
+		formatString: #,0.00
+		lineageTag: AlertLog-value_at_risk_usd
+		summarizeBy: none
+		sourceColumn: value_at_risk_usd
+
+	column first_emitted_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: AlertLog-first_emitted_at
+		summarizeBy: none
+		sourceColumn: first_emitted_at
+
+	column raised_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: AlertLog-raised_at
+		summarizeBy: none
+		sourceColumn: raised_at
+
+	column updated_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: AlertLog-updated_at
+		summarizeBy: none
+		sourceColumn: updated_at
+
+	column alert_latency_sec
+		dataType: double
+		formatString: #,0.00
+		lineageTag: AlertLog-alert_latency_sec
+		summarizeBy: none
+		sourceColumn: alert_latency_sec
+
+	column status
+		dataType: string
+		lineageTag: AlertLog-status
+		summarizeBy: none
+		sourceColumn: status
+
+	column Asset
+		dataType: string
+		lineageTag: AlertLog-Asset
+		summarizeBy: none
+		sourceColumn: Asset
+
+	column RaisedBy
+		dataType: string
+		lineageTag: AlertLog-RaisedBy
+		summarizeBy: none
+		sourceColumn: RaisedBy
+
+	partition AlertLog = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "de_excursion_alerts.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"alert_id", type text}, {"excursion_id", type text}, {"device_id", type text}, {"asset_type", type text}, {"asset_id", type text}, {"warehouse_id", type text}, {"excursion_type", type text}, {"severity", type text}, {"action_required", type text}, {"peak_value", type number}, {"allowed_range", type text}, {"packs_at_risk", Int64.Type}, {"value_at_risk_usd", type number}, {"alert_latency_sec", type number}, {"status", type text}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"started_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"ended_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"first_emitted_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"raised_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"updated_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    AddAsset = Table.AddColumn(DateTimes, "Asset", each if [asset_type] = "WarehouseZone" then "Warehouse zone" else "Truck / shipment", type text),
+				    AddMode = Table.AddColumn(AddAsset, "RaisedBy", each if [first_emitted_at] = null then "Historical backfill" else "Live stream", type text),
+				    Final = AddMode
+				in
+				    Final
+

@@ -1,0 +1,112 @@
+table RefreshInfo
+	lineageTag: RefreshInfo
+
+	measure 'Data As Of' = "Sensor data to " & FORMAT ( MAX ( RefreshInfo[LatestSensorTimeUTC] ), "dd mmm yyyy hh:nn" ) & " UTC  ·  mart loaded " & FORMAT ( MAX ( RefreshInfo[LatestStreamLoadUTC] ), "dd mmm yyyy hh:nn" ) & " UTC"
+		displayFolder: Refresh
+		lineageTag: m-RefreshInfo-Data As Of
+
+	measure 'Sensor Readings in Mart' = SUM ( RefreshInfo[SensorReadings] )
+		formatString: #,0
+		displayFolder: Refresh
+		lineageTag: m-RefreshInfo-Sensor Readings in Mart
+
+	measure 'Exposure Hours in Mart' = SUM ( RefreshInfo[ExposureHours] )
+		formatString: #,0
+		displayFolder: Refresh
+		lineageTag: m-RefreshInfo-Exposure Hours in Mart
+
+	measure 'Devices in Mart' = SUM ( RefreshInfo[Devices] )
+		formatString: #,0
+		displayFolder: Refresh
+		lineageTag: m-RefreshInfo-Devices in Mart
+
+	column LatestSensorTimeUTC
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: RefreshInfo-LatestSensorTimeUTC
+		summarizeBy: none
+		sourceColumn: LatestSensorTimeUTC
+
+	column LatestStreamLoadUTC
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: RefreshInfo-LatestStreamLoadUTC
+		summarizeBy: none
+		sourceColumn: LatestStreamLoadUTC
+
+	column LatestStockSnapshot
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: RefreshInfo-LatestStockSnapshot
+		summarizeBy: none
+		sourceColumn: LatestStockSnapshot
+
+	column LatestDelivery
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: RefreshInfo-LatestDelivery
+		summarizeBy: none
+		sourceColumn: LatestDelivery
+
+	column SensorReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: RefreshInfo-SensorReadings
+		summarizeBy: none
+		sourceColumn: SensorReadings
+
+	column ExposureHours
+		dataType: int64
+		formatString: #,0
+		lineageTag: RefreshInfo-ExposureHours
+		summarizeBy: none
+		sourceColumn: ExposureHours
+
+	column Excursions
+		dataType: int64
+		formatString: #,0
+		lineageTag: RefreshInfo-Excursions
+		summarizeBy: none
+		sourceColumn: Excursions
+
+	column OngoingExcursions
+		dataType: int64
+		formatString: #,0
+		lineageTag: RefreshInfo-OngoingExcursions
+		summarizeBy: none
+		sourceColumn: OngoingExcursions
+
+	column Lots
+		dataType: int64
+		formatString: #,0
+		lineageTag: RefreshInfo-Lots
+		summarizeBy: none
+		sourceColumn: Lots
+
+	column ShipmentLines
+		dataType: int64
+		formatString: #,0
+		lineageTag: RefreshInfo-ShipmentLines
+		summarizeBy: none
+		sourceColumn: ShipmentLines
+
+	column Devices
+		dataType: int64
+		formatString: #,0
+		lineageTag: RefreshInfo-Devices
+		summarizeBy: none
+		sourceColumn: Devices
+
+	partition RefreshInfo = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "bi_refresh_info.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"LatestStockSnapshot", type date}, {"LatestDelivery", type date}, {"SensorReadings", Int64.Type}, {"ExposureHours", Int64.Type}, {"Excursions", Int64.Type}, {"OngoingExcursions", Int64.Type}, {"Lots", Int64.Type}, {"ShipmentLines", Int64.Type}, {"Devices", Int64.Type}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"LatestSensorTimeUTC", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"LatestStreamLoadUTC", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    Final = DateTimes
+				in
+				    Final
+

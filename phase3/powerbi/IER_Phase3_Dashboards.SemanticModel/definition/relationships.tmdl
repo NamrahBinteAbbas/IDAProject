@@ -1,0 +1,84 @@
+relationship rel00_ZoneDaily_Calendar
+	fromColumn: ZoneDaily.EventDate
+	toColumn: Calendar.Date
+
+relationship rel01_ZoneHourly_Calendar
+	fromColumn: ZoneHourly.EventDate
+	toColumn: Calendar.Date
+
+relationship rel02_TransitHourly_Calendar
+	fromColumn: TransitHourly.EventDate
+	toColumn: Calendar.Date
+
+relationship rel03_Excursions_Calendar
+	fromColumn: Excursions.StartDate
+	toColumn: Calendar.Date
+
+relationship rel04_Shipments_Calendar
+	fromColumn: Shipments.DispatchDate
+	toColumn: Calendar.Date
+
+relationship rel05_Lots_Calendar
+	fromColumn: Lots.FirstStockDate
+	toColumn: Calendar.Date
+
+relationship rel06_Zone_Warehouse
+	fromColumn: Zone.WarehouseID
+	toColumn: Warehouse.WarehouseID
+
+relationship rel07_ZoneDaily_Zone
+	fromColumn: ZoneDaily.StorageZoneID
+	toColumn: Zone.StorageZoneID
+
+relationship rel08_ZoneHourly_Zone
+	fromColumn: ZoneHourly.StorageZoneID
+	toColumn: Zone.StorageZoneID
+
+relationship rel09_Excursions_Warehouse
+	fromColumn: Excursions.WarehouseID
+	toColumn: Warehouse.WarehouseID
+
+relationship rel10_Excursions_Carrier
+	fromColumn: Excursions.CarrierName
+	toColumn: Carrier.CarrierName
+
+relationship rel11_Shipments_Warehouse
+	fromColumn: Shipments.WarehouseID
+	toColumn: Warehouse.WarehouseID
+
+relationship rel12_Shipments_Carrier
+	fromColumn: Shipments.CarrierName
+	toColumn: Carrier.CarrierName
+
+relationship rel13_TransitHourly_Warehouse
+	fromColumn: TransitHourly.WarehouseID
+	toColumn: Warehouse.WarehouseID
+
+relationship rel14_TransitHourly_Carrier
+	fromColumn: TransitHourly.CarrierName
+	toColumn: Carrier.CarrierName
+
+relationship rel15_Lots_Warehouse
+	fromColumn: Lots.WarehouseID
+	toColumn: Warehouse.WarehouseID
+
+relationship rel16_Lots_Carrier
+	fromColumn: Lots.CarrierName
+	toColumn: Carrier.CarrierName
+
+relationship rel17_DeviceStatus_Warehouse
+	fromColumn: DeviceStatus.WarehouseID
+	toColumn: Warehouse.WarehouseID
+
+relationship rel18_DeviceStatus_Carrier
+	fromColumn: DeviceStatus.CarrierName
+	toColumn: Carrier.CarrierName
+
+relationship rel19_LiveHeatmap_DeviceStatus
+	fromColumn: LiveHeatmap.DeviceID
+	toColumn: DeviceStatus.DeviceID
+
+relationship rel20_OpenAlerts_DeviceStatus
+	fromColumn: OpenAlerts.device_id
+	toColumn: DeviceStatus.DeviceID
+

@@ -1,0 +1,320 @@
+table TransitHourly
+	lineageTag: TransitHourly
+
+	measure 'Trips Monitored' = DISTINCTCOUNT ( TransitHourly[ShipmentID] )
+		formatString: #,0
+		displayFolder: Transit
+		lineageTag: m-TransitHourly-Trips Monitored
+
+	measure 'Transit Hours Monitored' = DIVIDE ( SUM ( TransitHourly[MinutesMonitored] ), 60 )
+		formatString: #,0
+		displayFolder: Transit
+		lineageTag: m-TransitHourly-Transit Hours Monitored
+
+	measure 'Transit % Time Out of Range' = DIVIDE ( SUM ( TransitHourly[MinutesOutOfRange] ), SUM ( TransitHourly[MinutesMonitored] ) )
+		formatString: 0.00%
+		displayFolder: Transit
+		lineageTag: m-TransitHourly-Transit % Time Out of Range
+
+	measure 'Transit Hours Out of Range' = DIVIDE ( SUM ( TransitHourly[MinutesOutOfRange] ), 60 ) + 0
+		formatString: #,0.0
+		displayFolder: Transit
+		lineageTag: m-TransitHourly-Transit Hours Out of Range
+
+	measure 'Transit Shock Alerts' = SUM ( TransitHourly[ShockAlertReadings] ) + 0
+		formatString: #,0
+		displayFolder: Transit
+		lineageTag: m-TransitHourly-Transit Shock Alerts
+
+	measure 'Transit Door Opens' = SUM ( TransitHourly[DoorOpenReadings] ) + 0
+		formatString: #,0
+		displayFolder: Transit
+		lineageTag: m-TransitHourly-Transit Door Opens
+
+	measure 'Transit Avg Temp (C)' = AVERAGE ( TransitHourly[AvgTempC] )
+		formatString: 0.00
+		displayFolder: Transit
+		lineageTag: m-TransitHourly-Transit Avg Temp (C)
+
+	measure 'Transit Max Shock (g)' = MAX ( TransitHourly[MaxShockG] )
+		formatString: 0.00
+		displayFolder: Transit
+		lineageTag: m-TransitHourly-Transit Max Shock (g)
+
+	measure 'Shock Alerts per 1000 Trip Hours' = DIVIDE ( SUM ( TransitHourly[ShockAlertReadings] ) * 1000, DIVIDE ( SUM ( TransitHourly[MinutesMonitored] ), 60 ) )
+		formatString: #,0.00
+		displayFolder: Transit
+		lineageTag: m-TransitHourly-Shock Alerts per 1000 Trip Hours
+
+	measure 'Transit Temp Colour' = VAR v = [Transit % Time Out of Range] RETURN IF ( ISBLANK ( v ), BLANK (), SWITCH ( TRUE (), v <= 0, "#DFF3E4", v < 0.005, "#FFF4C2", v < 0.02, "#FDD49E", v < 0.05, "#FC8D59", v < 0.15, "#E34A33", "#B30000" ) )
+		displayFolder: Transit
+		lineageTag: m-TransitHourly-Transit Temp Colour
+
+	measure 'Shock Colour' = VAR v = [Transit Shock Alerts] RETURN IF ( ISBLANK ( [Trips Monitored] ), BLANK (), SWITCH ( TRUE (), v = 0, "#EEF0FA", v <= 2, "#D4CCEB", v <= 5, "#A98FD6", v <= 10, "#7B5EA7", "#4B2C7F" ) )
+		displayFolder: Transit
+		lineageTag: m-TransitHourly-Shock Colour
+
+	column HourStartUTC
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: TransitHourly-HourStartUTC
+		summarizeBy: none
+		sourceColumn: HourStartUTC
+
+	column EventDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: TransitHourly-EventDate
+		summarizeBy: none
+		sourceColumn: EventDate
+
+	column YearMonth
+		dataType: string
+		lineageTag: TransitHourly-YearMonth
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Year
+		dataType: string
+		lineageTag: TransitHourly-Year
+		summarizeBy: none
+		sourceColumn: Year
+
+	column HourOfDay
+		dataType: int64
+		formatString: #,0
+		lineageTag: TransitHourly-HourOfDay
+		summarizeBy: none
+		sourceColumn: HourOfDay
+
+	column HourLabel
+		dataType: string
+		lineageTag: TransitHourly-HourLabel
+		summarizeBy: none
+		sourceColumn: HourLabel
+		sortByColumn: HourOfDay
+
+	column DayPart
+		dataType: string
+		lineageTag: TransitHourly-DayPart
+		summarizeBy: none
+		sourceColumn: DayPart
+
+	column ShipmentID
+		dataType: string
+		lineageTag: TransitHourly-ShipmentID
+		summarizeBy: none
+		sourceColumn: ShipmentID
+
+	column VehicleLoggerID
+		dataType: string
+		lineageTag: TransitHourly-VehicleLoggerID
+		summarizeBy: none
+		sourceColumn: VehicleLoggerID
+
+	column CarrierName
+		dataType: string
+		lineageTag: TransitHourly-CarrierName
+		summarizeBy: none
+		sourceColumn: CarrierName
+
+	column TransportMode
+		dataType: string
+		lineageTag: TransitHourly-TransportMode
+		summarizeBy: none
+		sourceColumn: TransportMode
+
+	column Lane
+		dataType: string
+		lineageTag: TransitHourly-Lane
+		summarizeBy: none
+		sourceColumn: Lane
+
+	column ColdChainRequired
+		dataType: string
+		lineageTag: TransitHourly-ColdChainRequired
+		summarizeBy: none
+		sourceColumn: ColdChainRequired
+
+	column HourOfTrip
+		dataType: int64
+		formatString: #,0
+		lineageTag: TransitHourly-HourOfTrip
+		summarizeBy: none
+		sourceColumn: HourOfTrip
+
+	column ReadingsTaken
+		dataType: int64
+		formatString: #,0
+		lineageTag: TransitHourly-ReadingsTaken
+		summarizeBy: none
+		sourceColumn: ReadingsTaken
+
+	column AvgTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: TransitHourly-AvgTempC
+		summarizeBy: none
+		sourceColumn: AvgTempC
+
+	column MinTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: TransitHourly-MinTempC
+		summarizeBy: none
+		sourceColumn: MinTempC
+
+	column MaxTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: TransitHourly-MaxTempC
+		summarizeBy: none
+		sourceColumn: MaxTempC
+
+	column AvgHumidityPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: TransitHourly-AvgHumidityPct
+		summarizeBy: none
+		sourceColumn: AvgHumidityPct
+
+	column MaxHumidityPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: TransitHourly-MaxHumidityPct
+		summarizeBy: none
+		sourceColumn: MaxHumidityPct
+
+	column AllowedMinTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: TransitHourly-AllowedMinTempC
+		summarizeBy: none
+		sourceColumn: AllowedMinTempC
+
+	column AllowedMaxTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: TransitHourly-AllowedMaxTempC
+		summarizeBy: none
+		sourceColumn: AllowedMaxTempC
+
+	column MaxTempDeviationC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: TransitHourly-MaxTempDeviationC
+		summarizeBy: none
+		sourceColumn: MaxTempDeviationC
+
+	column MinutesMonitored
+		dataType: double
+		formatString: #,0.00
+		lineageTag: TransitHourly-MinutesMonitored
+		summarizeBy: none
+		sourceColumn: MinutesMonitored
+
+	column MinutesOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: TransitHourly-MinutesOutOfRange
+		summarizeBy: none
+		sourceColumn: MinutesOutOfRange
+
+	column MinutesHumidityOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: TransitHourly-MinutesHumidityOutOfRange
+		summarizeBy: none
+		sourceColumn: MinutesHumidityOutOfRange
+
+	column DegreeMinutesOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: TransitHourly-DegreeMinutesOutOfRange
+		summarizeBy: none
+		sourceColumn: DegreeMinutesOutOfRange
+
+	column MaxShockG
+		dataType: double
+		formatString: #,0.00
+		lineageTag: TransitHourly-MaxShockG
+		summarizeBy: none
+		sourceColumn: MaxShockG
+
+	column ShockAlertReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: TransitHourly-ShockAlertReadings
+		summarizeBy: none
+		sourceColumn: ShockAlertReadings
+
+	column DoorOpenReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: TransitHourly-DoorOpenReadings
+		summarizeBy: none
+		sourceColumn: DoorOpenReadings
+
+	column MinBatteryPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: TransitHourly-MinBatteryPct
+		summarizeBy: none
+		sourceColumn: MinBatteryPct
+
+	column MKTC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: TransitHourly-MKTC
+		summarizeBy: none
+		sourceColumn: MKTC
+
+	column ExposureStatus
+		dataType: string
+		lineageTag: TransitHourly-ExposureStatus
+		summarizeBy: none
+		sourceColumn: ExposureStatus
+
+	column WarehouseID
+		dataType: string
+		lineageTag: TransitHourly-WarehouseID
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+	column TripBucketSort
+		dataType: int64
+		isHidden
+		lineageTag: TransitHourly-TripBucketSort
+		summarizeBy: none
+		sourceColumn: TripBucketSort
+
+	column TripWindow
+		dataType: string
+		lineageTag: TransitHourly-TripWindow
+		summarizeBy: none
+		sourceColumn: TripWindow
+		sortByColumn: TripBucketSort
+
+	column ColdChainCargo
+		dataType: string
+		lineageTag: TransitHourly-ColdChainCargo
+		summarizeBy: none
+		sourceColumn: ColdChainCargo
+
+	partition TransitHourly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "bi_transit_heatmap_hourly.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"EventDate", type date}, {"YearMonth", type text}, {"Year", type text}, {"HourOfDay", Int64.Type}, {"HourLabel", type text}, {"DayPart", type text}, {"ShipmentID", type text}, {"VehicleLoggerID", type text}, {"CarrierName", type text}, {"TransportMode", type text}, {"Lane", type text}, {"ColdChainRequired", type text}, {"HourOfTrip", Int64.Type}, {"ReadingsTaken", Int64.Type}, {"AvgTempC", type number}, {"MinTempC", type number}, {"MaxTempC", type number}, {"AvgHumidityPct", type number}, {"MaxHumidityPct", type number}, {"AllowedMinTempC", type number}, {"AllowedMaxTempC", type number}, {"MaxTempDeviationC", type number}, {"MinutesMonitored", type number}, {"MinutesOutOfRange", type number}, {"MinutesHumidityOutOfRange", type number}, {"DegreeMinutesOutOfRange", type number}, {"MaxShockG", type number}, {"ShockAlertReadings", Int64.Type}, {"DoorOpenReadings", Int64.Type}, {"MinBatteryPct", type number}, {"MKTC", type number}, {"ExposureStatus", type text}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"HourStartUTC", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    AddWh = Table.AddColumn(DateTimes, "WarehouseID", each if [Lane] = null or not Text.Contains([Lane], "->") then null else Text.Trim(Text.AfterDelimiter([Lane], "->")), type text),
+				    AddBucketSort = Table.AddColumn(AddWh, "TripBucketSort", each Number.IntegerDivide([HourOfTrip], 12), Int64.Type),
+				    AddBucket = Table.AddColumn(AddBucketSort, "TripWindow", each Text.From([TripBucketSort] * 12) & "-" & Text.From([TripBucketSort] * 12 + 12) & "h", type text),
+				    AddCold = Table.AddColumn(AddBucket, "ColdChainCargo", each if [ColdChainRequired] = "Y" then "2-8 C cargo" else if [ColdChainRequired] = "N" then "Ambient cargo" else "Not known yet", type text),
+				    Final = AddCold
+				in
+				    Final
+

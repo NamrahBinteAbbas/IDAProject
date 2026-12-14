@@ -1,0 +1,180 @@
+table LiveHeatmap
+	lineageTag: LiveHeatmap
+
+	measure 'Live Max Temp (C)' = MAX ( LiveHeatmap[MaxTempC] )
+		formatString: 0.0
+		displayFolder: Live
+		lineageTag: m-LiveHeatmap-Live Max Temp (C)
+
+	measure 'Live Hours Out of Range' = DIVIDE ( SUM ( LiveHeatmap[MinutesOutOfRange] ), 60 ) + 0
+		formatString: #,0.0
+		displayFolder: Live
+		lineageTag: m-LiveHeatmap-Live Hours Out of Range
+
+	measure 'Live Shock Hours' = CALCULATE ( COUNTROWS ( LiveHeatmap ), LiveHeatmap[ExposureStatus] = "Shock" ) + 0
+		formatString: #,0
+		displayFolder: Live
+		lineageTag: m-LiveHeatmap-Live Shock Hours
+
+	measure 'Live Cell Colour' = VAR s = MAX ( LiveHeatmap[StatusSort] ) RETURN IF ( ISBLANK ( s ), BLANK (), SWITCH ( s, 3, "#D7263D", 2, "#48CAE4", 1, "#7B5EA7", "#BFE8C6" ) )
+		displayFolder: Live
+		lineageTag: m-LiveHeatmap-Live Cell Colour
+
+	column HourStartUTC
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: LiveHeatmap-HourStartUTC
+		summarizeBy: none
+		sourceColumn: HourStartUTC
+
+	column HourLabel
+		dataType: string
+		lineageTag: LiveHeatmap-HourLabel
+		summarizeBy: none
+		sourceColumn: HourLabel
+
+	column HoursAgo
+		dataType: int64
+		formatString: #,0
+		lineageTag: LiveHeatmap-HoursAgo
+		summarizeBy: none
+		sourceColumn: HoursAgo
+
+	column AssetType
+		dataType: string
+		lineageTag: LiveHeatmap-AssetType
+		summarizeBy: none
+		sourceColumn: AssetType
+
+	column AssetLabel
+		dataType: string
+		lineageTag: LiveHeatmap-AssetLabel
+		summarizeBy: none
+		sourceColumn: AssetLabel
+
+	column DeviceID
+		dataType: string
+		lineageTag: LiveHeatmap-DeviceID
+		summarizeBy: none
+		sourceColumn: DeviceID
+
+	column AvgTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: LiveHeatmap-AvgTempC
+		summarizeBy: none
+		sourceColumn: AvgTempC
+
+	column MaxTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: LiveHeatmap-MaxTempC
+		summarizeBy: none
+		sourceColumn: MaxTempC
+
+	column MinTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: LiveHeatmap-MinTempC
+		summarizeBy: none
+		sourceColumn: MinTempC
+
+	column AvgHumidityPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: LiveHeatmap-AvgHumidityPct
+		summarizeBy: none
+		sourceColumn: AvgHumidityPct
+
+	column AllowedMinTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: LiveHeatmap-AllowedMinTempC
+		summarizeBy: none
+		sourceColumn: AllowedMinTempC
+
+	column AllowedMaxTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: LiveHeatmap-AllowedMaxTempC
+		summarizeBy: none
+		sourceColumn: AllowedMaxTempC
+
+	column MaxTempDeviationC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: LiveHeatmap-MaxTempDeviationC
+		summarizeBy: none
+		sourceColumn: MaxTempDeviationC
+
+	column MinutesOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: LiveHeatmap-MinutesOutOfRange
+		summarizeBy: none
+		sourceColumn: MinutesOutOfRange
+
+	column MinutesHumidityOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: LiveHeatmap-MinutesHumidityOutOfRange
+		summarizeBy: none
+		sourceColumn: MinutesHumidityOutOfRange
+
+	column MaxShockG
+		dataType: double
+		formatString: #,0.00
+		lineageTag: LiveHeatmap-MaxShockG
+		summarizeBy: none
+		sourceColumn: MaxShockG
+
+	column ExposureStatus
+		dataType: string
+		lineageTag: LiveHeatmap-ExposureStatus
+		summarizeBy: none
+		sourceColumn: ExposureStatus
+
+	column HourSort
+		dataType: int64
+		isHidden
+		lineageTag: LiveHeatmap-HourSort
+		summarizeBy: none
+		sourceColumn: HourSort
+
+	column Hour
+		dataType: string
+		lineageTag: LiveHeatmap-Hour
+		summarizeBy: none
+		sourceColumn: Hour
+		sortByColumn: HourSort
+
+	column StatusSort
+		dataType: int64
+		isHidden
+		lineageTag: LiveHeatmap-StatusSort
+		summarizeBy: none
+		sourceColumn: StatusSort
+
+	column Asset
+		dataType: string
+		lineageTag: LiveHeatmap-Asset
+		summarizeBy: none
+		sourceColumn: Asset
+
+	partition LiveHeatmap = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "live\live_heatmap.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"HourLabel", type text}, {"HoursAgo", Int64.Type}, {"AssetType", type text}, {"AssetLabel", type text}, {"DeviceID", type text}, {"AvgTempC", type number}, {"MaxTempC", type number}, {"MinTempC", type number}, {"AvgHumidityPct", type number}, {"AllowedMinTempC", type number}, {"AllowedMaxTempC", type number}, {"MaxTempDeviationC", type number}, {"MinutesOutOfRange", type number}, {"MinutesHumidityOutOfRange", type number}, {"MaxShockG", type number}, {"ExposureStatus", type text}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"HourStartUTC", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    AddSort = Table.AddColumn(DateTimes, "HourSort", each 1000 - [HoursAgo], Int64.Type),
+				    AddCol = Table.AddColumn(AddSort, "Hour", each DateTime.ToText([HourStartUTC], "dd", "en-US") & " " & DateTime.ToText([HourStartUTC], "HH", "en-US") & "h", type text),
+				    AddStatus = Table.AddColumn(AddCol, "StatusSort", each if [ExposureStatus] = "Temperature excursion" then 3 else if Text.Contains([ExposureStatus], "umid") then 2 else if [ExposureStatus] = "Shock" then 1 else 0, Int64.Type),
+				    AddAsset = Table.AddColumn(AddStatus, "Asset", each if [AssetType] = "WarehouseZone" then "Warehouse zone" else "Truck / shipment", type text),
+				    Final = AddAsset
+				in
+				    Final
+

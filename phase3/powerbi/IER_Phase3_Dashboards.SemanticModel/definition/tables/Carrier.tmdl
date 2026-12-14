@@ -1,0 +1,34 @@
+table Carrier
+	lineageTag: Carrier
+
+	column CarrierName
+		dataType: string
+		lineageTag: Carrier-CarrierName
+		summarizeBy: none
+		sourceColumn: CarrierName
+
+	column TransportMode
+		dataType: string
+		lineageTag: Carrier-TransportMode
+		summarizeBy: none
+		sourceColumn: TransportMode
+
+	partition Carrier = m
+		mode: import
+		source =
+				let
+				    Ship = Csv.Document(File.Contents(ExportFolder & "bi_shipment_cold_chain.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    ShipT = Table.SelectColumns(Table.PromoteHeaders(Ship, [PromoteAllScalars=true]), {"CarrierName", "TransportMode"}),
+				    Trn = Csv.Document(File.Contents(ExportFolder & "bi_transit_heatmap_hourly.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    TrnT = Table.SelectColumns(Table.PromoteHeaders(Trn, [PromoteAllScalars=true]), {"CarrierName", "TransportMode"}),
+				    Lot = Csv.Document(File.Contents(ExportFolder & "bi_lot_traceability.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    LotT = Table.SelectColumns(Table.PromoteHeaders(Lot, [PromoteAllScalars=true]), {"CarrierName", "TransportMode"}),
+				    Exc = Csv.Document(File.Contents(ExportFolder & "bi_device_status.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    ExcT = Table.SelectColumns(Table.PromoteHeaders(Exc, [PromoteAllScalars=true]), {"CarrierName", "TransportMode"}),
+				    All = Table.Combine({ShipT, TrnT, LotT, ExcT}),
+				    NonBlank = Table.SelectRows(All, each [CarrierName] <> null and [CarrierName] <> ""),
+				    Distinct = Table.Distinct(NonBlank, {"CarrierName"}),
+				    Typed = Table.TransformColumnTypes(Distinct, {{"CarrierName", type text}, {"TransportMode", type text}})
+				in
+				    Typed
+

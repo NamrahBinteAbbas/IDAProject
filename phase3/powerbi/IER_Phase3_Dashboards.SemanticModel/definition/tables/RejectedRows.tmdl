@@ -1,0 +1,61 @@
+table RejectedRows
+	lineageTag: RejectedRows
+
+	measure 'Rejected Rows (by reason)' = SUM ( RejectedRows[rows_rejected] ) + 0
+		formatString: #,0
+		displayFolder: Ingestion
+		lineageTag: m-RejectedRows-Rejected Rows (by reason)
+
+	column source_name
+		dataType: string
+		lineageTag: RejectedRows-source_name
+		summarizeBy: none
+		sourceColumn: source_name
+
+	column reason
+		dataType: string
+		lineageTag: RejectedRows-reason
+		summarizeBy: none
+		sourceColumn: reason
+
+	column rows_rejected
+		dataType: int64
+		formatString: #,0
+		lineageTag: RejectedRows-rows_rejected
+		summarizeBy: none
+		sourceColumn: rows_rejected
+
+	column last_seen
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: RejectedRows-last_seen
+		summarizeBy: none
+		sourceColumn: last_seen
+
+	column Source
+		dataType: string
+		lineageTag: RejectedRows-Source
+		summarizeBy: none
+		sourceColumn: Source
+
+	column Pipeline
+		dataType: string
+		lineageTag: RejectedRows-Pipeline
+		summarizeBy: none
+		sourceColumn: Pipeline
+
+	partition RejectedRows = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "de_rejected_rows_summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"source_name", type text}, {"reason", type text}, {"rows_rejected", Int64.Type}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"last_seen", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    AddSource = Table.AddColumn(DateTimes, "Source", each if [source_name] = "iot" then "07 IoT stream" else if [source_name] = "manufacturing" then "02 Manufacturing" else if [source_name] = "delivery" then "03 Mfr delivery" else if [source_name] = "warehouse" then "04 Warehouse snapshots" else [source_name], type text),
+				    AddPipe = Table.AddColumn(AddSource, "Pipeline", each if [source_name] = "iot" then "Stream" else "Batch", type text),
+				    Final = AddPipe
+				in
+				    Final
+

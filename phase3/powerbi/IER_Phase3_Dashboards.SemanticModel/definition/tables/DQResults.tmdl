@@ -1,0 +1,107 @@
+table DQResults
+	lineageTag: DQResults
+
+	measure 'DQ Checks Run' = COUNTROWS ( DQResults ) + 0
+		formatString: #,0
+		displayFolder: Quality
+		lineageTag: m-DQResults-DQ Checks Run
+
+	measure 'DQ Checks Passed' = CALCULATE ( COUNTROWS ( DQResults ), DQResults[IsPassed] = TRUE () ) + 0
+		formatString: #,0
+		displayFolder: Quality
+		lineageTag: m-DQResults-DQ Checks Passed
+
+	measure 'DQ Checks Failed' = CALCULATE ( COUNTROWS ( DQResults ), DQResults[IsPassed] = FALSE () ) + 0
+		formatString: #,0
+		displayFolder: Quality
+		lineageTag: m-DQResults-DQ Checks Failed
+
+	measure 'DQ Pass Rate %' = DIVIDE ( [DQ Checks Passed], [DQ Checks Run] )
+		formatString: 0.0%
+		displayFolder: Quality
+		lineageTag: m-DQResults-DQ Pass Rate %
+
+	column check_id
+		dataType: string
+		lineageTag: DQResults-check_id
+		summarizeBy: none
+		sourceColumn: check_id
+
+	column batch_id
+		dataType: string
+		lineageTag: DQResults-batch_id
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column checked_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: DQResults-checked_at
+		summarizeBy: none
+		sourceColumn: checked_at
+
+	column check_name
+		dataType: string
+		lineageTag: DQResults-check_name
+		summarizeBy: none
+		sourceColumn: check_name
+
+	column expected
+		dataType: string
+		lineageTag: DQResults-expected
+		summarizeBy: none
+		sourceColumn: expected
+
+	column actual
+		dataType: double
+		formatString: #,0.00
+		lineageTag: DQResults-actual
+		summarizeBy: none
+		sourceColumn: actual
+
+	column passed
+		dataType: string
+		lineageTag: DQResults-passed
+		summarizeBy: none
+		sourceColumn: passed
+
+	column severity
+		dataType: string
+		lineageTag: DQResults-severity
+		summarizeBy: none
+		sourceColumn: severity
+
+	column Pipeline
+		dataType: string
+		lineageTag: DQResults-Pipeline
+		summarizeBy: none
+		sourceColumn: Pipeline
+
+	column IsPassed
+		dataType: boolean
+		lineageTag: DQResults-IsPassed
+		summarizeBy: none
+		sourceColumn: IsPassed
+
+	column Result
+		dataType: string
+		lineageTag: DQResults-Result
+		summarizeBy: none
+		sourceColumn: Result
+
+	partition DQResults = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "de_dq_results.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"check_id", type text}, {"batch_id", type text}, {"check_name", type text}, {"expected", type text}, {"actual", type number}, {"passed", type text}, {"severity", type text}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"checked_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    AddPipe = Table.AddColumn(DateTimes, "Pipeline", each if Text.StartsWith([batch_id], "stream") or [batch_id] = "backfill_run" then "Stream pipeline (every minute)" else "Batch pipeline (every 5 min)", type text),
+				    AddPassed = Table.AddColumn(AddPipe, "IsPassed", each [passed] = "t", type logical),
+				    AddResult = Table.AddColumn(AddPassed, "Result", each if [IsPassed] then "Passed" else "Failed", type text),
+				    Final = AddResult
+				in
+				    Final
+

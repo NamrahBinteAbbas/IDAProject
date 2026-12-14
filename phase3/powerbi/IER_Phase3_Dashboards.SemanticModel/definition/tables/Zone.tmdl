@@ -1,0 +1,45 @@
+table Zone
+	lineageTag: Zone
+
+	column StorageZoneID
+		dataType: string
+		lineageTag: Zone-StorageZoneID
+		summarizeBy: none
+		sourceColumn: StorageZoneID
+
+	column ZoneLabel
+		dataType: string
+		lineageTag: Zone-ZoneLabel
+		summarizeBy: none
+		sourceColumn: ZoneLabel
+
+	column ZoneType
+		dataType: string
+		lineageTag: Zone-ZoneType
+		summarizeBy: none
+		sourceColumn: ZoneType
+
+	column StorageCondition
+		dataType: string
+		lineageTag: Zone-StorageCondition
+		summarizeBy: none
+		sourceColumn: StorageCondition
+
+	column WarehouseID
+		dataType: string
+		lineageTag: Zone-WarehouseID
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+	partition Zone = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "bi_zone_heatmap_daily.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Picked = Table.SelectColumns(Promoted, {"StorageZoneID", "ZoneLabel", "ZoneType", "StorageCondition", "WarehouseID"}),
+				    Distinct = Table.Distinct(Picked, {"StorageZoneID"}),
+				    Typed = Table.TransformColumnTypes(Distinct, {{"StorageZoneID", type text}, {"ZoneLabel", type text}, {"ZoneType", type text}, {"StorageCondition", type text}, {"WarehouseID", type text}})
+				in
+				    Typed
+

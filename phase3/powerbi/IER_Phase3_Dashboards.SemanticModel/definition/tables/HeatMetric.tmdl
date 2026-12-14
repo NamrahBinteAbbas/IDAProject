@@ -1,0 +1,25 @@
+table HeatMetric
+	lineageTag: HeatMetric
+
+	column Metric
+		dataType: string
+		lineageTag: HeatMetric-Metric
+		summarizeBy: none
+		sourceColumn: Metric
+		sortByColumn: MetricSort
+
+	column MetricSort
+		dataType: int64
+		isHidden
+		lineageTag: HeatMetric-MetricSort
+		summarizeBy: none
+		sourceColumn: MetricSort
+
+	partition HeatMetric = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Metric = text, MetricSort = Int64.Type], {{"Temperature", 1}, {"Humidity", 2}})
+				in
+				    Source
+

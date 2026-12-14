@@ -1,0 +1,351 @@
+table Excursions
+	lineageTag: Excursions
+
+	measure Excursions = COUNTROWS ( Excursions ) + 0
+		formatString: #,0
+		displayFolder: Excursions
+		lineageTag: m-Excursions-Excursions
+
+	measure 'Critical Excursions' = CALCULATE ( COUNTROWS ( Excursions ), Excursions[Severity] = "Critical" ) + 0
+		formatString: #,0
+		displayFolder: Excursions
+		lineageTag: m-Excursions-Critical Excursions
+
+	measure 'Major Excursions' = CALCULATE ( COUNTROWS ( Excursions ), Excursions[Severity] = "Major" ) + 0
+		formatString: #,0
+		displayFolder: Excursions
+		lineageTag: m-Excursions-Major Excursions
+
+	measure 'Minor Excursions' = CALCULATE ( COUNTROWS ( Excursions ), Excursions[Severity] = "Minor" ) + 0
+		formatString: #,0
+		displayFolder: Excursions
+		lineageTag: m-Excursions-Minor Excursions
+
+	measure 'Temperature Excursions' = CALCULATE ( COUNTROWS ( Excursions ), Excursions[ExcursionType] IN { "High temperature", "Low temperature" } ) + 0
+		formatString: #,0
+		displayFolder: Excursions
+		lineageTag: m-Excursions-Temperature Excursions
+
+	measure 'Ongoing Excursions' = CALCULATE ( COUNTROWS ( Excursions ), Excursions[IsOngoing] = TRUE () ) + 0
+		formatString: #,0
+		displayFolder: Excursions
+		lineageTag: m-Excursions-Ongoing Excursions
+
+	measure 'Packs at Risk' = SUM ( Excursions[PacksAtRisk] ) + 0
+		formatString: #,0
+		displayFolder: Excursions
+		lineageTag: m-Excursions-Packs at Risk
+
+	measure 'Value at Risk (USD)' = SUM ( Excursions[ValueAtRiskUSD] ) + 0
+		formatString: $#,0
+		displayFolder: Excursions
+		lineageTag: m-Excursions-Value at Risk (USD)
+
+	measure 'Avg Excursion Duration (h)' = AVERAGE ( Excursions[DurationHours] )
+		formatString: 0.0
+		displayFolder: Excursions
+		lineageTag: m-Excursions-Avg Excursion Duration (h)
+
+	measure 'Total Excursion Hours' = SUM ( Excursions[DurationHours] ) + 0
+		formatString: #,0
+		displayFolder: Excursions
+		lineageTag: m-Excursions-Total Excursion Hours
+
+	measure 'Critical Share %' = DIVIDE ( [Critical Excursions], [Excursions] )
+		formatString: 0.0%
+		displayFolder: Excursions
+		lineageTag: m-Excursions-Critical Share %
+
+	measure 'Severity Colour' = SWITCH ( SELECTEDVALUE ( Excursions[Severity] ), "Critical", "#F8C9CF", "Major", "#FDD9C4", "Minor", "#FDEFC6", BLANK () )
+		displayFolder: Excursions
+		lineageTag: m-Excursions-Severity Colour
+
+	column ExcursionID
+		dataType: string
+		lineageTag: Excursions-ExcursionID
+		summarizeBy: none
+		sourceColumn: ExcursionID
+
+	column ExcursionType
+		dataType: string
+		lineageTag: Excursions-ExcursionType
+		summarizeBy: none
+		sourceColumn: ExcursionType
+
+	column Severity
+		dataType: string
+		lineageTag: Excursions-Severity
+		summarizeBy: none
+		sourceColumn: Severity
+		sortByColumn: SeveritySort
+
+	column SeveritySort
+		dataType: int64
+		formatString: #,0
+		lineageTag: Excursions-SeveritySort
+		summarizeBy: none
+		sourceColumn: SeveritySort
+
+	column ActionRequired
+		dataType: string
+		lineageTag: Excursions-ActionRequired
+		summarizeBy: none
+		sourceColumn: ActionRequired
+
+	column StartUTC
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: Excursions-StartUTC
+		summarizeBy: none
+		sourceColumn: StartUTC
+
+	column EndUTC
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: Excursions-EndUTC
+		summarizeBy: none
+		sourceColumn: EndUTC
+
+	column StartDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: Excursions-StartDate
+		summarizeBy: none
+		sourceColumn: StartDate
+
+	column YearMonth
+		dataType: string
+		lineageTag: Excursions-YearMonth
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Year
+		dataType: string
+		lineageTag: Excursions-Year
+		summarizeBy: none
+		sourceColumn: Year
+
+	column StartHour
+		dataType: string
+		lineageTag: Excursions-StartHour
+		summarizeBy: none
+		sourceColumn: StartHour
+		sortByColumn: StartHourNo
+
+	column DayPart
+		dataType: string
+		lineageTag: Excursions-DayPart
+		summarizeBy: none
+		sourceColumn: DayPart
+
+	column ReadingCount
+		dataType: int64
+		formatString: #,0
+		lineageTag: Excursions-ReadingCount
+		summarizeBy: none
+		sourceColumn: ReadingCount
+
+	column DurationMinutes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Excursions-DurationMinutes
+		summarizeBy: none
+		sourceColumn: DurationMinutes
+
+	column DurationHours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Excursions-DurationHours
+		summarizeBy: none
+		sourceColumn: DurationHours
+
+	column PeakValue
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Excursions-PeakValue
+		summarizeBy: none
+		sourceColumn: PeakValue
+
+	column AllowedMin
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Excursions-AllowedMin
+		summarizeBy: none
+		sourceColumn: AllowedMin
+
+	column AllowedMax
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Excursions-AllowedMax
+		summarizeBy: none
+		sourceColumn: AllowedMax
+
+	column PeakDeviation
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Excursions-PeakDeviation
+		summarizeBy: none
+		sourceColumn: PeakDeviation
+
+	column DegreeMinutes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Excursions-DegreeMinutes
+		summarizeBy: none
+		sourceColumn: DegreeMinutes
+
+	column DeviceAlertSeverity
+		dataType: string
+		lineageTag: Excursions-DeviceAlertSeverity
+		summarizeBy: none
+		sourceColumn: DeviceAlertSeverity
+
+	column LimitSource
+		dataType: string
+		lineageTag: Excursions-LimitSource
+		summarizeBy: none
+		sourceColumn: LimitSource
+
+	column IsOngoing
+		dataType: boolean
+		lineageTag: Excursions-IsOngoing
+		summarizeBy: none
+		sourceColumn: IsOngoing
+
+	column DeviceID
+		dataType: string
+		lineageTag: Excursions-DeviceID
+		summarizeBy: none
+		sourceColumn: DeviceID
+
+	column AssetType
+		dataType: string
+		lineageTag: Excursions-AssetType
+		summarizeBy: none
+		sourceColumn: AssetType
+
+	column Location
+		dataType: string
+		lineageTag: Excursions-Location
+		summarizeBy: none
+		sourceColumn: Location
+
+	column Region
+		dataType: string
+		lineageTag: Excursions-Region
+		summarizeBy: none
+		sourceColumn: Region
+
+	column WarehouseID
+		dataType: string
+		lineageTag: Excursions-WarehouseID
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+	column StorageZoneID
+		dataType: string
+		lineageTag: Excursions-StorageZoneID
+		summarizeBy: none
+		sourceColumn: StorageZoneID
+
+	column ShipmentID
+		dataType: string
+		lineageTag: Excursions-ShipmentID
+		summarizeBy: none
+		sourceColumn: ShipmentID
+
+	column CarrierName
+		dataType: string
+		lineageTag: Excursions-CarrierName
+		summarizeBy: none
+		sourceColumn: CarrierName
+
+	column TransportMode
+		dataType: string
+		lineageTag: Excursions-TransportMode
+		summarizeBy: none
+		sourceColumn: TransportMode
+
+	column Lane
+		dataType: string
+		lineageTag: Excursions-Lane
+		summarizeBy: none
+		sourceColumn: Lane
+
+	column AffectedLots
+		dataType: int64
+		formatString: #,0
+		lineageTag: Excursions-AffectedLots
+		summarizeBy: none
+		sourceColumn: AffectedLots
+
+	column PacksAtRisk
+		dataType: int64
+		formatString: #,0
+		lineageTag: Excursions-PacksAtRisk
+		summarizeBy: none
+		sourceColumn: PacksAtRisk
+
+	column ValueAtRiskUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Excursions-ValueAtRiskUSD
+		summarizeBy: none
+		sourceColumn: ValueAtRiskUSD
+
+	column FirstEmittedAtUTC
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: Excursions-FirstEmittedAtUTC
+		summarizeBy: none
+		sourceColumn: FirstEmittedAtUTC
+
+	column DetectedAtUTC
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: Excursions-DetectedAtUTC
+		summarizeBy: none
+		sourceColumn: DetectedAtUTC
+
+	column ZoneType
+		dataType: string
+		lineageTag: Excursions-ZoneType
+		summarizeBy: none
+		sourceColumn: ZoneType
+
+	column StartHourNo
+		dataType: int64
+		isHidden
+		lineageTag: Excursions-StartHourNo
+		summarizeBy: none
+		sourceColumn: StartHourNo
+
+	column Asset
+		dataType: string
+		lineageTag: Excursions-Asset
+		summarizeBy: none
+		sourceColumn: Asset
+
+	column Status
+		dataType: string
+		lineageTag: Excursions-Status
+		summarizeBy: none
+		sourceColumn: Status
+
+	partition Excursions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "bi_excursion_events.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"ExcursionID", type text}, {"ExcursionType", type text}, {"Severity", type text}, {"SeveritySort", Int64.Type}, {"ActionRequired", type text}, {"StartDate", type date}, {"YearMonth", type text}, {"Year", type text}, {"StartHour", type text}, {"DayPart", type text}, {"ReadingCount", Int64.Type}, {"DurationMinutes", type number}, {"DurationHours", type number}, {"PeakValue", type number}, {"AllowedMin", type number}, {"AllowedMax", type number}, {"PeakDeviation", type number}, {"DegreeMinutes", type number}, {"DeviceAlertSeverity", type text}, {"LimitSource", type text}, {"IsOngoing", type logical}, {"DeviceID", type text}, {"AssetType", type text}, {"Location", type text}, {"Region", type text}, {"WarehouseID", type text}, {"StorageZoneID", type text}, {"ShipmentID", type text}, {"CarrierName", type text}, {"TransportMode", type text}, {"Lane", type text}, {"AffectedLots", Int64.Type}, {"PacksAtRisk", Int64.Type}, {"ValueAtRiskUSD", type number}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"StartUTC", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"EndUTC", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"FirstEmittedAtUTC", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"DetectedAtUTC", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    AddZoneType = Table.AddColumn(DateTimes, "ZoneType", each if [StorageZoneID] = null then "In transit" else if Text.Contains([StorageZoneID], "COLD") then "Cold zone" else "Ambient zone", type text),
+				    AddHour = Table.AddColumn(AddZoneType, "StartHourNo", each Number.From(Text.Start([StartHour], 2)), Int64.Type),
+				    AddAsset = Table.AddColumn(AddHour, "Asset", each if [StorageZoneID] <> null then [StorageZoneID] else [ShipmentID], type text),
+				    AddOngoing = Table.AddColumn(AddAsset, "Status", each if [IsOngoing] then "Ongoing" else "Ended", type text),
+				    Final = AddOngoing
+				in
+				    Final
+

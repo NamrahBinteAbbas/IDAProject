@@ -1,0 +1,43 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["ExportFolder", "Calendar", "Warehouse", "Carrier", "Zone", "HeatMetric", "RefreshInfo", "LiveRefreshInfo", "ZoneDaily", "ZoneHourly", "TransitHourly", "Excursions", "Shipments", "Lots", "DeviceStatus", "LiveHeatmap", "OpenAlerts", "StreamBatchLog", "StreamMetrics", "LoadLog", "RejectedRows", "StorageMetrics", "QueryLog", "TransformLog", "DQResults", "GenerationLog", "AlertLog"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Calendar
+ref table Warehouse
+ref table Carrier
+ref table Zone
+ref table HeatMetric
+ref table RefreshInfo
+ref table LiveRefreshInfo
+ref table ZoneDaily
+ref table ZoneHourly
+ref table TransitHourly
+ref table Excursions
+ref table Shipments
+ref table Lots
+ref table DeviceStatus
+ref table LiveHeatmap
+ref table OpenAlerts
+ref table StreamBatchLog
+ref table StreamMetrics
+ref table LoadLog
+ref table RejectedRows
+ref table QueryLog
+ref table TransformLog
+ref table DQResults
+ref table GenerationLog
+ref table AlertLog
+ref table StorageMetrics
+
+ref cultureInfo en-US
+

@@ -1,0 +1,3 @@
+expression ExportFolder = "C:\Users\suhaib sabir\ida final phase3\projectida_phase3\data\bi_exports\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: param-ExportFolder
+

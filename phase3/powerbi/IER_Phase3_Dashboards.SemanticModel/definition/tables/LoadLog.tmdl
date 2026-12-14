@@ -1,0 +1,176 @@
+table LoadLog
+	lineageTag: LoadLog
+
+	measure 'Files Loaded' = COUNTROWS ( LoadLog ) + 0
+		formatString: #,0
+		displayFolder: Ingestion
+		lineageTag: m-LoadLog-Files Loaded
+
+	measure 'Rows Read' = SUM ( LoadLog[rows_read] ) + 0
+		formatString: #,0
+		displayFolder: Ingestion
+		lineageTag: m-LoadLog-Rows Read
+
+	measure 'Rows Loaded' = SUM ( LoadLog[rows_loaded] ) + 0
+		formatString: #,0
+		displayFolder: Ingestion
+		lineageTag: m-LoadLog-Rows Loaded
+
+	measure 'Rows Rejected' = SUM ( LoadLog[rows_rejected] ) + 0
+		formatString: #,0
+		displayFolder: Ingestion
+		lineageTag: m-LoadLog-Rows Rejected
+
+	measure 'Reject Rate %' = DIVIDE ( SUM ( LoadLog[rows_rejected] ), SUM ( LoadLog[rows_read] ) )
+		formatString: 0.00%
+		displayFolder: Ingestion
+		lineageTag: m-LoadLog-Reject Rate %
+
+	measure 'Batch Success Rate %' = DIVIDE ( CALCULATE ( COUNTROWS ( LoadLog ), LoadLog[IsSuccess] = TRUE () ), COUNTROWS ( LoadLog ) )
+		formatString: 0.0%
+		displayFolder: Ingestion
+		lineageTag: m-LoadLog-Batch Success Rate %
+
+	measure 'Load Duration (s)' = SUM ( LoadLog[duration_sec] ) + 0
+		formatString: 0.000
+		displayFolder: Ingestion
+		lineageTag: m-LoadLog-Load Duration (s)
+
+	measure 'Avg Load Duration (s)' = AVERAGE ( LoadLog[duration_sec] )
+		formatString: 0.000
+		displayFolder: Ingestion
+		lineageTag: m-LoadLog-Avg Load Duration (s)
+
+	measure 'Load Rows per Second' = DIVIDE ( SUM ( LoadLog[rows_loaded] ), SUM ( LoadLog[duration_sec] ) )
+		formatString: #,0
+		displayFolder: Ingestion
+		lineageTag: m-LoadLog-Load Rows per Second
+
+	column log_id
+		dataType: string
+		lineageTag: LoadLog-log_id
+		summarizeBy: none
+		sourceColumn: log_id
+
+	column batch_id
+		dataType: string
+		lineageTag: LoadLog-batch_id
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column source_name
+		dataType: string
+		lineageTag: LoadLog-source_name
+		summarizeBy: none
+		sourceColumn: source_name
+
+	column file_name
+		dataType: string
+		lineageTag: LoadLog-file_name
+		summarizeBy: none
+		sourceColumn: file_name
+
+	column started_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: LoadLog-started_at
+		summarizeBy: none
+		sourceColumn: started_at
+
+	column ended_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: LoadLog-ended_at
+		summarizeBy: none
+		sourceColumn: ended_at
+
+	column duration_sec
+		dataType: double
+		formatString: #,0.00
+		lineageTag: LoadLog-duration_sec
+		summarizeBy: none
+		sourceColumn: duration_sec
+
+	column rows_read
+		dataType: int64
+		formatString: #,0
+		lineageTag: LoadLog-rows_read
+		summarizeBy: none
+		sourceColumn: rows_read
+
+	column rows_loaded
+		dataType: int64
+		formatString: #,0
+		lineageTag: LoadLog-rows_loaded
+		summarizeBy: none
+		sourceColumn: rows_loaded
+
+	column rows_rejected
+		dataType: int64
+		formatString: #,0
+		lineageTag: LoadLog-rows_rejected
+		summarizeBy: none
+		sourceColumn: rows_rejected
+
+	column rows_duplicate
+		dataType: int64
+		formatString: #,0
+		lineageTag: LoadLog-rows_duplicate
+		summarizeBy: none
+		sourceColumn: rows_duplicate
+
+	column status
+		dataType: string
+		lineageTag: LoadLog-status
+		summarizeBy: none
+		sourceColumn: status
+
+	column error_message
+		dataType: string
+		lineageTag: LoadLog-error_message
+		summarizeBy: none
+		sourceColumn: error_message
+
+	column RefreshNo
+		dataType: int64
+		isHidden
+		lineageTag: LoadLog-RefreshNo
+		summarizeBy: none
+		sourceColumn: RefreshNo
+
+	column Refresh
+		dataType: string
+		lineageTag: LoadLog-Refresh
+		summarizeBy: none
+		sourceColumn: Refresh
+		sortByColumn: RefreshNo
+
+	column SourceFile
+		dataType: string
+		lineageTag: LoadLog-SourceFile
+		summarizeBy: none
+		sourceColumn: SourceFile
+
+	column IsSuccess
+		dataType: boolean
+		lineageTag: LoadLog-IsSuccess
+		summarizeBy: none
+		sourceColumn: IsSuccess
+
+	partition LoadLog = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "de_batch_load_log.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"log_id", type text}, {"batch_id", type text}, {"source_name", type text}, {"file_name", type text}, {"duration_sec", type number}, {"rows_read", Int64.Type}, {"rows_loaded", Int64.Type}, {"rows_rejected", Int64.Type}, {"rows_duplicate", Int64.Type}, {"status", type text}, {"error_message", type text}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"started_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"ended_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    AddNo = Table.AddColumn(DateTimes, "RefreshNo", each try Number.From(Text.BetweenDelimiters([file_name], "_R", "_")) otherwise null, Int64.Type),
+				    AddLabel = Table.AddColumn(AddNo, "Refresh", each if [RefreshNo] = null then "Other" else if [RefreshNo] = 0 then "R0 Original (2023-25)" else if [RefreshNo] = 1 then "R1 Jan-Mar 2026" else if [RefreshNo] = 2 then "R2 Apr-Jun 2026" else if [RefreshNo] = 3 then "R3 Jul-Sep 2026" else if [RefreshNo] = 4 then "R4 Oct-Dec 2026" else "R" & Text.From([RefreshNo]), type text),
+				    AddSource = Table.AddColumn(AddLabel, "SourceFile", each if [source_name] = "master" then "01 Master" else if [source_name] = "manufacturing" then "02 Manufacturing" else if [source_name] = "delivery" then "03 Mfr delivery" else if [source_name] = "warehouse" then "04 Warehouse snapshots" else [source_name], type text),
+				    AddOk = Table.AddColumn(AddSource, "IsSuccess", each [status] = "SUCCESS", type logical),
+				    Final = AddOk
+				in
+				    Final
+

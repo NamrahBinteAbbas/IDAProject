@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "IER_Phase3_Dashboards"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e4953bc1-c004-4a05-b1d4-174bdf80da11"
+  }
+}

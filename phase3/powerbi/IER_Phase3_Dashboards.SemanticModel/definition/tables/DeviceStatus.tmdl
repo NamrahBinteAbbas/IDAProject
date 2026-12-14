@@ -1,0 +1,254 @@
+table DeviceStatus
+	lineageTag: DeviceStatus
+
+	measure Loggers = COUNTROWS ( DeviceStatus ) + 0
+		formatString: #,0
+		displayFolder: Live
+		lineageTag: m-DeviceStatus-Loggers
+
+	measure 'Loggers Reporting' = CALCULATE ( COUNTROWS ( DeviceStatus ), DeviceStatus[ConnectionStatus] = "Reporting" ) + 0
+		formatString: #,0
+		displayFolder: Live
+		lineageTag: m-DeviceStatus-Loggers Reporting
+
+	measure 'Loggers Silent' = CALCULATE ( COUNTROWS ( DeviceStatus ), DeviceStatus[ConnectionStatus] = "Silent" ) + 0
+		formatString: #,0
+		displayFolder: Live
+		lineageTag: m-DeviceStatus-Loggers Silent
+
+	measure 'Loggers Not In Range' = CALCULATE ( COUNTROWS ( DeviceStatus ), DeviceStatus[CurrentStatus] <> "In range" ) + 0
+		formatString: #,0
+		displayFolder: Live
+		lineageTag: m-DeviceStatus-Loggers Not In Range
+
+	measure 'Open Excursions (Live)' = SUM ( DeviceStatus[OpenExcursions] ) + 0
+		formatString: #,0
+		displayFolder: Live
+		lineageTag: m-DeviceStatus-Open Excursions (Live)
+
+	measure 'Value On Board Reporting (USD)' = CALCULATE ( SUM ( DeviceStatus[ValueOnBoardUSD] ), DeviceStatus[ConnectionStatus] = "Reporting" ) + 0
+		formatString: $#,0
+		displayFolder: Live
+		lineageTag: m-DeviceStatus-Value On Board Reporting (USD)
+
+	measure 'Device Status Colour' = SWITCH ( SELECTEDVALUE ( DeviceStatus[CurrentStatus] ), "In range", "#DFF3E4", "Shock", "#E2D9F3", BLANK (), BLANK (), "#F8C9CF" )
+		displayFolder: Live
+		lineageTag: m-DeviceStatus-Device Status Colour
+
+	column DeviceID
+		dataType: string
+		lineageTag: DeviceStatus-DeviceID
+		summarizeBy: none
+		sourceColumn: DeviceID
+
+	column DeviceType
+		dataType: string
+		lineageTag: DeviceStatus-DeviceType
+		summarizeBy: none
+		sourceColumn: DeviceType
+
+	column AssetType
+		dataType: string
+		lineageTag: DeviceStatus-AssetType
+		summarizeBy: none
+		sourceColumn: AssetType
+
+	column AssetID
+		dataType: string
+		lineageTag: DeviceStatus-AssetID
+		summarizeBy: none
+		sourceColumn: AssetID
+
+	column Region
+		dataType: string
+		lineageTag: DeviceStatus-Region
+		summarizeBy: none
+		sourceColumn: Region
+
+	column WarehouseID
+		dataType: string
+		lineageTag: DeviceStatus-WarehouseID
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+	column CarrierName
+		dataType: string
+		lineageTag: DeviceStatus-CarrierName
+		summarizeBy: none
+		sourceColumn: CarrierName
+
+	column TransportMode
+		dataType: string
+		lineageTag: DeviceStatus-TransportMode
+		summarizeBy: none
+		sourceColumn: TransportMode
+
+	column Lane
+		dataType: string
+		lineageTag: DeviceStatus-Lane
+		summarizeBy: none
+		sourceColumn: Lane
+
+	column LastReadingUTC
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: DeviceStatus-LastReadingUTC
+		summarizeBy: none
+		sourceColumn: LastReadingUTC
+
+	column MinutesSinceLastReading
+		dataType: double
+		formatString: #,0.00
+		lineageTag: DeviceStatus-MinutesSinceLastReading
+		summarizeBy: none
+		sourceColumn: MinutesSinceLastReading
+
+	column ConnectionStatus
+		dataType: string
+		lineageTag: DeviceStatus-ConnectionStatus
+		summarizeBy: none
+		sourceColumn: ConnectionStatus
+
+	column TemperatureC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: DeviceStatus-TemperatureC
+		summarizeBy: none
+		sourceColumn: TemperatureC
+
+	column RelativeHumidityPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: DeviceStatus-RelativeHumidityPct
+		summarizeBy: none
+		sourceColumn: RelativeHumidityPct
+
+	column ShockG
+		dataType: double
+		formatString: #,0.00
+		lineageTag: DeviceStatus-ShockG
+		summarizeBy: none
+		sourceColumn: ShockG
+
+	column BatteryLevelPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: DeviceStatus-BatteryLevelPct
+		summarizeBy: none
+		sourceColumn: BatteryLevelPct
+
+	column SignalStrengthDbm
+		dataType: int64
+		formatString: #,0
+		lineageTag: DeviceStatus-SignalStrengthDbm
+		summarizeBy: none
+		sourceColumn: SignalStrengthDbm
+
+	column Latitude
+		dataType: double
+		formatString: #,0.00
+		lineageTag: DeviceStatus-Latitude
+		summarizeBy: none
+		sourceColumn: Latitude
+
+	column Longitude
+		dataType: double
+		formatString: #,0.00
+		lineageTag: DeviceStatus-Longitude
+		summarizeBy: none
+		sourceColumn: Longitude
+
+	column AllowedMinTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: DeviceStatus-AllowedMinTempC
+		summarizeBy: none
+		sourceColumn: AllowedMinTempC
+
+	column AllowedMaxTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: DeviceStatus-AllowedMaxTempC
+		summarizeBy: none
+		sourceColumn: AllowedMaxTempC
+
+	column AllowedMaxHumidityPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: DeviceStatus-AllowedMaxHumidityPct
+		summarizeBy: none
+		sourceColumn: AllowedMaxHumidityPct
+
+	column LimitSource
+		dataType: string
+		lineageTag: DeviceStatus-LimitSource
+		summarizeBy: none
+		sourceColumn: LimitSource
+
+	column TempDeviationC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: DeviceStatus-TempDeviationC
+		summarizeBy: none
+		sourceColumn: TempDeviationC
+
+	column CurrentStatus
+		dataType: string
+		lineageTag: DeviceStatus-CurrentStatus
+		summarizeBy: none
+		sourceColumn: CurrentStatus
+
+	column OpenExcursions
+		dataType: int64
+		formatString: #,0
+		lineageTag: DeviceStatus-OpenExcursions
+		summarizeBy: none
+		sourceColumn: OpenExcursions
+
+	column OpenExcursionSeverity
+		dataType: string
+		lineageTag: DeviceStatus-OpenExcursionSeverity
+		summarizeBy: none
+		sourceColumn: OpenExcursionSeverity
+
+	column ValueOnBoardUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: DeviceStatus-ValueOnBoardUSD
+		summarizeBy: none
+		sourceColumn: ValueOnBoardUSD
+
+	column PacksOnBoard
+		dataType: int64
+		formatString: #,0
+		lineageTag: DeviceStatus-PacksOnBoard
+		summarizeBy: none
+		sourceColumn: PacksOnBoard
+
+	column Asset
+		dataType: string
+		lineageTag: DeviceStatus-Asset
+		summarizeBy: none
+		sourceColumn: Asset
+
+	column AllowedRange
+		dataType: string
+		lineageTag: DeviceStatus-AllowedRange
+		summarizeBy: none
+		sourceColumn: AllowedRange
+
+	partition DeviceStatus = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "live\live_device_status.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"DeviceID", type text}, {"DeviceType", type text}, {"AssetType", type text}, {"AssetID", type text}, {"Region", type text}, {"WarehouseID", type text}, {"CarrierName", type text}, {"TransportMode", type text}, {"Lane", type text}, {"MinutesSinceLastReading", type number}, {"ConnectionStatus", type text}, {"TemperatureC", type number}, {"RelativeHumidityPct", type number}, {"ShockG", type number}, {"BatteryLevelPct", type number}, {"SignalStrengthDbm", Int64.Type}, {"Latitude", type number}, {"Longitude", type number}, {"AllowedMinTempC", type number}, {"AllowedMaxTempC", type number}, {"AllowedMaxHumidityPct", type number}, {"LimitSource", type text}, {"TempDeviationC", type number}, {"CurrentStatus", type text}, {"OpenExcursions", Int64.Type}, {"OpenExcursionSeverity", type text}, {"ValueOnBoardUSD", type number}, {"PacksOnBoard", Int64.Type}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"LastReadingUTC", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    AddAsset = Table.AddColumn(DateTimes, "Asset", each if [AssetType] = "WarehouseZone" then "Warehouse zone" else "Truck / shipment", type text),
+				    AddLimits = Table.AddColumn(AddAsset, "AllowedRange", each Text.From([AllowedMinTempC]) & " to " & Text.From([AllowedMaxTempC]) & " C", type text),
+				    Final = AddLimits
+				in
+				    Final
+

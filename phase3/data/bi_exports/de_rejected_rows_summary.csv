@@ -1,0 +1,9 @@
+source_name,reason,rows_rejected,last_seen
+delivery,MedicineID is empty,2,2026-12-11 13:45:08.215399+00
+iot,TemperatureC missing or outside the sensor range (-40 to 70 C),48,2026-12-11 13:45:05.071042+00
+iot,DeviceID is empty,24,2026-12-11 13:45:01.688784+00
+iot,Invalid EventTimestampUTC,24,2026-12-11 13:45:01.688784+00
+manufacturing,MedicineID is empty,2,2026-12-11 13:45:08.186855+00
+warehouse,MedicineID is empty,17,2026-12-11 13:45:08.430271+00
+warehouse,Invalid SnapshotDate,15,2026-12-11 13:45:08.430271+00
+warehouse,ClosingQuantityPacks is negative,15,2026-12-11 13:45:08.430271+00

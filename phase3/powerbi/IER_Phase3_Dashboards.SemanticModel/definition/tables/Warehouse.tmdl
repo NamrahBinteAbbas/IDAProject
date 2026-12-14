@@ -1,0 +1,33 @@
+table Warehouse
+	lineageTag: Warehouse
+
+	column WarehouseID
+		dataType: string
+		lineageTag: Warehouse-WarehouseID
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+	column WarehouseName
+		dataType: string
+		lineageTag: Warehouse-WarehouseName
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+	column Region
+		dataType: string
+		lineageTag: Warehouse-Region
+		summarizeBy: none
+		sourceColumn: Region
+
+	partition Warehouse = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "bi_shipment_cold_chain.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Picked = Table.SelectColumns(Promoted, {"WarehouseID", "WarehouseName", "Region"}),
+				    Distinct = Table.Distinct(Picked, {"WarehouseID"}),
+				    Typed = Table.TransformColumnTypes(Distinct, {{"WarehouseID", type text}, {"WarehouseName", type text}, {"Region", type text}})
+				in
+				    Typed
+

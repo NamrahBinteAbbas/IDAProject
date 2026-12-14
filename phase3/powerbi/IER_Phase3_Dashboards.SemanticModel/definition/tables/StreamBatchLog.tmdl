@@ -1,0 +1,263 @@
+table StreamBatchLog
+	lineageTag: StreamBatchLog
+
+	measure Micro-batches = COUNTROWS ( StreamBatchLog ) + 0
+		formatString: #,0
+		displayFolder: Stream
+		lineageTag: m-StreamBatchLog-Micro-batches
+
+	measure 'Stream Rows Received' = SUM ( StreamBatchLog[rows_received] ) + 0
+		formatString: #,0
+		displayFolder: Stream
+		lineageTag: m-StreamBatchLog-Stream Rows Received
+
+	measure 'Stream Rows Loaded' = SUM ( StreamBatchLog[rows_loaded] ) + 0
+		formatString: #,0
+		displayFolder: Stream
+		lineageTag: m-StreamBatchLog-Stream Rows Loaded
+
+	measure 'Malformed Rows' = SUM ( StreamBatchLog[rows_malformed] ) + 0
+		formatString: #,0
+		displayFolder: Stream
+		lineageTag: m-StreamBatchLog-Malformed Rows
+
+	measure 'Duplicate Rows' = SUM ( StreamBatchLog[rows_duplicate] ) + 0
+		formatString: #,0
+		displayFolder: Stream
+		lineageTag: m-StreamBatchLog-Duplicate Rows
+
+	measure 'Late-arriving Rows' = SUM ( StreamBatchLog[rows_late] ) + 0
+		formatString: #,0
+		displayFolder: Stream
+		lineageTag: m-StreamBatchLog-Late-arriving Rows
+
+	measure 'Malformed %' = DIVIDE ( SUM ( StreamBatchLog[rows_malformed] ), SUM ( StreamBatchLog[rows_received] ) )
+		formatString: 0.000%
+		displayFolder: Stream
+		lineageTag: m-StreamBatchLog-Malformed %
+
+	measure 'Stream Throughput (events/s)' = DIVIDE ( SUM ( StreamBatchLog[rows_received] ), SUM ( StreamBatchLog[duration_sec] ) )
+		formatString: #,0
+		displayFolder: Stream
+		lineageTag: m-StreamBatchLog-Stream Throughput (events/s)
+
+	measure 'Avg Staging Latency (s)' = AVERAGE ( StreamBatchLog[latency_avg_sec] )
+		formatString: 0.000
+		displayFolder: Stream
+		lineageTag: m-StreamBatchLog-Avg Staging Latency (s)
+
+	measure 'Max Staging Latency (s)' = MAX ( StreamBatchLog[latency_max_sec] )
+		formatString: 0.000
+		displayFolder: Stream
+		lineageTag: m-StreamBatchLog-Max Staging Latency (s)
+
+	measure 'Avg End-to-End Latency to Mart (s)' = AVERAGE ( StreamBatchLog[mart_latency_avg_sec] )
+		formatString: 0.000
+		displayFolder: Stream
+		lineageTag: m-StreamBatchLog-Avg End-to-End Latency to Mart (s)
+
+	measure 'Stream Success Rate %' = DIVIDE ( CALCULATE ( COUNTROWS ( StreamBatchLog ), StreamBatchLog[status] = "SUCCESS" ), COUNTROWS ( StreamBatchLog ) )
+		formatString: 0.0%
+		displayFolder: Stream
+		lineageTag: m-StreamBatchLog-Stream Success Rate %
+
+	column log_id
+		dataType: string
+		lineageTag: StreamBatchLog-log_id
+		summarizeBy: none
+		sourceColumn: log_id
+
+	column batch_id
+		dataType: string
+		lineageTag: StreamBatchLog-batch_id
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column file_name
+		dataType: string
+		lineageTag: StreamBatchLog-file_name
+		summarizeBy: none
+		sourceColumn: file_name
+
+	column started_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: StreamBatchLog-started_at
+		summarizeBy: none
+		sourceColumn: started_at
+
+	column ended_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: StreamBatchLog-ended_at
+		summarizeBy: none
+		sourceColumn: ended_at
+
+	column duration_sec
+		dataType: double
+		formatString: #,0.00
+		lineageTag: StreamBatchLog-duration_sec
+		summarizeBy: none
+		sourceColumn: duration_sec
+
+	column rows_received
+		dataType: int64
+		formatString: #,0
+		lineageTag: StreamBatchLog-rows_received
+		summarizeBy: none
+		sourceColumn: rows_received
+
+	column rows_loaded
+		dataType: int64
+		formatString: #,0
+		lineageTag: StreamBatchLog-rows_loaded
+		summarizeBy: none
+		sourceColumn: rows_loaded
+
+	column rows_malformed
+		dataType: int64
+		formatString: #,0
+		lineageTag: StreamBatchLog-rows_malformed
+		summarizeBy: none
+		sourceColumn: rows_malformed
+
+	column rows_duplicate
+		dataType: int64
+		formatString: #,0
+		lineageTag: StreamBatchLog-rows_duplicate
+		summarizeBy: none
+		sourceColumn: rows_duplicate
+
+	column rows_late
+		dataType: int64
+		formatString: #,0
+		lineageTag: StreamBatchLog-rows_late
+		summarizeBy: none
+		sourceColumn: rows_late
+
+	column first_event_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: StreamBatchLog-first_event_at
+		summarizeBy: none
+		sourceColumn: first_event_at
+
+	column last_event_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: StreamBatchLog-last_event_at
+		summarizeBy: none
+		sourceColumn: last_event_at
+
+	column first_emitted_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: StreamBatchLog-first_emitted_at
+		summarizeBy: none
+		sourceColumn: first_emitted_at
+
+	column throughput_eps
+		dataType: double
+		formatString: #,0.00
+		lineageTag: StreamBatchLog-throughput_eps
+		summarizeBy: none
+		sourceColumn: throughput_eps
+
+	column latency_avg_sec
+		dataType: double
+		formatString: #,0.00
+		lineageTag: StreamBatchLog-latency_avg_sec
+		summarizeBy: none
+		sourceColumn: latency_avg_sec
+
+	column latency_max_sec
+		dataType: double
+		formatString: #,0.00
+		lineageTag: StreamBatchLog-latency_max_sec
+		summarizeBy: none
+		sourceColumn: latency_max_sec
+
+	column mart_loaded_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: StreamBatchLog-mart_loaded_at
+		summarizeBy: none
+		sourceColumn: mart_loaded_at
+
+	column mart_latency_avg_sec
+		dataType: double
+		formatString: #,0.00
+		lineageTag: StreamBatchLog-mart_latency_avg_sec
+		summarizeBy: none
+		sourceColumn: mart_latency_avg_sec
+
+	column is_backfill
+		dataType: string
+		lineageTag: StreamBatchLog-is_backfill
+		summarizeBy: none
+		sourceColumn: is_backfill
+
+	column status
+		dataType: string
+		lineageTag: StreamBatchLog-status
+		summarizeBy: none
+		sourceColumn: status
+
+	column error_message
+		dataType: string
+		lineageTag: StreamBatchLog-error_message
+		summarizeBy: none
+		sourceColumn: error_message
+
+	column BatchSeq
+		dataType: int64
+		formatString: 0
+		lineageTag: StreamBatchLog-BatchSeq
+		summarizeBy: none
+		sourceColumn: BatchSeq
+
+	column BatchType
+		dataType: string
+		lineageTag: StreamBatchLog-BatchType
+		summarizeBy: none
+		sourceColumn: BatchType
+
+	column RefreshNo
+		dataType: int64
+		isHidden
+		lineageTag: StreamBatchLog-RefreshNo
+		summarizeBy: none
+		sourceColumn: RefreshNo
+
+	column Refresh
+		dataType: string
+		lineageTag: StreamBatchLog-Refresh
+		summarizeBy: none
+		sourceColumn: Refresh
+		sortByColumn: RefreshNo
+
+	column RowsRejected
+		dataType: int64
+		formatString: #,0
+		lineageTag: StreamBatchLog-RowsRejected
+		summarizeBy: none
+		sourceColumn: RowsRejected
+
+	partition StreamBatchLog = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "de_stream_batch_log.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"log_id", type text}, {"batch_id", type text}, {"file_name", type text}, {"duration_sec", type number}, {"rows_received", Int64.Type}, {"rows_loaded", Int64.Type}, {"rows_malformed", Int64.Type}, {"rows_duplicate", Int64.Type}, {"rows_late", Int64.Type}, {"throughput_eps", type number}, {"latency_avg_sec", type number}, {"latency_max_sec", type number}, {"mart_latency_avg_sec", type number}, {"is_backfill", type text}, {"status", type text}, {"error_message", type text}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"started_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"ended_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"first_event_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"last_event_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"first_emitted_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"mart_loaded_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    AddSeq = Table.AddColumn(DateTimes, "BatchSeq", each Number.From([log_id]), Int64.Type),
+				    AddType = Table.AddColumn(AddSeq, "BatchType", each if [is_backfill] = "t" then "Historical backfill" else "Live micro-batch", type text),
+				    AddNo = Table.AddColumn(AddType, "RefreshNo", each if [is_backfill] = "t" then 0 else try Number.From(Text.BetweenDelimiters([file_name], "_R", "_")) otherwise null, Int64.Type),
+				    AddLabel = Table.AddColumn(AddNo, "Refresh", each if [RefreshNo] = null then "Other" else if [RefreshNo] = 0 then "R0 Original (2023-25)" else if [RefreshNo] = 1 then "R1 Jan-Mar 2026" else if [RefreshNo] = 2 then "R2 Apr-Jun 2026" else if [RefreshNo] = 3 then "R3 Jul-Sep 2026" else if [RefreshNo] = 4 then "R4 Oct-Dec 2026" else "R" & Text.From([RefreshNo]), type text),
+				    AddBad = Table.AddColumn(AddLabel, "RowsRejected", each [rows_malformed] + [rows_duplicate], Int64.Type),
+				    Final = AddBad
+				in
+				    Final
+

@@ -1,0 +1,458 @@
+table Lots
+	lineageTag: Lots
+
+	measure 'Lots Traced' = COUNTROWS ( Lots ) + 0
+		formatString: #,0
+		displayFolder: Traceability
+		lineageTag: m-Lots-Lots Traced
+
+	measure 'Lots Intact %' = DIVIDE ( CALCULATE ( COUNTROWS ( Lots ), Lots[ColdChainStatus] = "Intact" ), COUNTROWS ( Lots ) )
+		formatString: 0.0%
+		displayFolder: Traceability
+		lineageTag: m-Lots-Lots Intact %
+
+	measure 'Lots Needing QA Review' = CALCULATE ( COUNTROWS ( Lots ), Lots[ColdChainStatus] IN { "Review required", "Quarantine review" } ) + 0
+		formatString: #,0
+		displayFolder: Traceability
+		lineageTag: m-Lots-Lots Needing QA Review
+
+	measure 'Lots in Quarantine Review' = CALCULATE ( COUNTROWS ( Lots ), Lots[ColdChainStatus] = "Quarantine review" ) + 0
+		formatString: #,0
+		displayFolder: Traceability
+		lineageTag: m-Lots-Lots in Quarantine Review
+
+	measure 'Value Under Review (USD)' = SUM ( Lots[ValueUnderReviewUSD] ) + 0
+		formatString: $#,0
+		displayFolder: Traceability
+		lineageTag: m-Lots-Value Under Review (USD)
+
+	measure 'Current Stock Value (USD)' = SUM ( Lots[CurrentValueUSD] ) + 0
+		formatString: $#,0
+		displayFolder: Traceability
+		lineageTag: m-Lots-Current Stock Value (USD)
+
+	measure 'Packs Received' = SUM ( Lots[ReceivedPacks] ) + 0
+		formatString: #,0
+		displayFolder: Traceability
+		lineageTag: m-Lots-Packs Received
+
+	measure 'Packs Expired' = SUM ( Lots[PacksExpired] ) + 0
+		formatString: #,0
+		displayFolder: Traceability
+		lineageTag: m-Lots-Packs Expired
+
+	measure 'Avg Release-to-Stock (days)' = AVERAGE ( Lots[ReleaseToStockDays] )
+		formatString: 0.0
+		displayFolder: Traceability
+		lineageTag: m-Lots-Avg Release-to-Stock (days)
+
+	measure 'Lot Excursions' = SUM ( Lots[ExcursionCount] ) + 0
+		formatString: #,0
+		displayFolder: Traceability
+		lineageTag: m-Lots-Lot Excursions
+
+	measure 'Lot Status Colour' = SWITCH ( SELECTEDVALUE ( Lots[ColdChainStatus] ), "Intact", "#DFF3E4", "Minor excursion", "#FDEFC6", "Review required", "#FDD9C4", "Quarantine review", "#F8C9CF", BLANK () )
+		displayFolder: Traceability
+		lineageTag: m-Lots-Lot Status Colour
+
+	column WarehouseLotID
+		dataType: string
+		lineageTag: Lots-WarehouseLotID
+		summarizeBy: none
+		sourceColumn: WarehouseLotID
+
+	column MedicineID
+		dataType: string
+		lineageTag: Lots-MedicineID
+		summarizeBy: none
+		sourceColumn: MedicineID
+
+	column MedName
+		dataType: string
+		lineageTag: Lots-MedName
+		summarizeBy: none
+		sourceColumn: MedName
+
+	column TherapeuticClass
+		dataType: string
+		lineageTag: Lots-TherapeuticClass
+		summarizeBy: none
+		sourceColumn: TherapeuticClass
+
+	column ColdChainFlag
+		dataType: boolean
+		lineageTag: Lots-ColdChainFlag
+		summarizeBy: none
+		sourceColumn: ColdChainFlag
+
+	column ProductionBatchID
+		dataType: string
+		lineageTag: Lots-ProductionBatchID
+		summarizeBy: none
+		sourceColumn: ProductionBatchID
+
+	column ManufactureDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: Lots-ManufactureDate
+		summarizeBy: none
+		sourceColumn: ManufactureDate
+
+	column ReleaseDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: Lots-ReleaseDate
+		summarizeBy: none
+		sourceColumn: ReleaseDate
+
+	column BatchExpiryDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: Lots-BatchExpiryDate
+		summarizeBy: none
+		sourceColumn: BatchExpiryDate
+
+	column PlantID
+		dataType: string
+		lineageTag: Lots-PlantID
+		summarizeBy: none
+		sourceColumn: PlantID
+
+	column PlantName
+		dataType: string
+		lineageTag: Lots-PlantName
+		summarizeBy: none
+		sourceColumn: PlantName
+
+	column ShipmentID
+		dataType: string
+		lineageTag: Lots-ShipmentID
+		summarizeBy: none
+		sourceColumn: ShipmentID
+
+	column ShipmentLineNumber
+		dataType: int64
+		formatString: #,0
+		lineageTag: Lots-ShipmentLineNumber
+		summarizeBy: none
+		sourceColumn: ShipmentLineNumber
+
+	column CarrierName
+		dataType: string
+		lineageTag: Lots-CarrierName
+		summarizeBy: none
+		sourceColumn: CarrierName
+
+	column TransportMode
+		dataType: string
+		lineageTag: Lots-TransportMode
+		summarizeBy: none
+		sourceColumn: TransportMode
+
+	column DispatchDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: Lots-DispatchDate
+		summarizeBy: none
+		sourceColumn: DispatchDate
+
+	column DeliveryDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: Lots-DeliveryDate
+		summarizeBy: none
+		sourceColumn: DeliveryDate
+
+	column Region
+		dataType: string
+		lineageTag: Lots-Region
+		summarizeBy: none
+		sourceColumn: Region
+
+	column WarehouseID
+		dataType: string
+		lineageTag: Lots-WarehouseID
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+	column WarehouseName
+		dataType: string
+		lineageTag: Lots-WarehouseName
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+	column StorageZoneID
+		dataType: string
+		lineageTag: Lots-StorageZoneID
+		summarizeBy: none
+		sourceColumn: StorageZoneID
+
+	column ZoneType
+		dataType: string
+		lineageTag: Lots-ZoneType
+		summarizeBy: none
+		sourceColumn: ZoneType
+
+	column FirstStockDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: Lots-FirstStockDate
+		summarizeBy: none
+		sourceColumn: FirstStockDate
+
+	column AvailableDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: Lots-AvailableDate
+		summarizeBy: none
+		sourceColumn: AvailableDate
+
+	column LastSnapshotDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: Lots-LastSnapshotDate
+		summarizeBy: none
+		sourceColumn: LastSnapshotDate
+
+	column ExitDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: Lots-ExitDate
+		summarizeBy: none
+		sourceColumn: ExitDate
+
+	column ReleaseToStockDays
+		dataType: int64
+		formatString: #,0
+		lineageTag: Lots-ReleaseToStockDays
+		summarizeBy: none
+		sourceColumn: ReleaseToStockDays
+
+	column QuarantineDays
+		dataType: int64
+		formatString: #,0
+		lineageTag: Lots-QuarantineDays
+		summarizeBy: none
+		sourceColumn: QuarantineDays
+
+	column StorageDays
+		dataType: int64
+		formatString: #,0
+		lineageTag: Lots-StorageDays
+		summarizeBy: none
+		sourceColumn: StorageDays
+
+	column TransitHours
+		dataType: int64
+		formatString: #,0
+		lineageTag: Lots-TransitHours
+		summarizeBy: none
+		sourceColumn: TransitHours
+
+	column ShippedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: Lots-ShippedPacks
+		summarizeBy: none
+		sourceColumn: ShippedPacks
+
+	column ReceivedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: Lots-ReceivedPacks
+		summarizeBy: none
+		sourceColumn: ReceivedPacks
+
+	column DamagedInTransitPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: Lots-DamagedInTransitPacks
+		summarizeBy: none
+		sourceColumn: DamagedInTransitPacks
+
+	column CurrentOnHandPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: Lots-CurrentOnHandPacks
+		summarizeBy: none
+		sourceColumn: CurrentOnHandPacks
+
+	column PacksShippedOut
+		dataType: int64
+		formatString: #,0
+		lineageTag: Lots-PacksShippedOut
+		summarizeBy: none
+		sourceColumn: PacksShippedOut
+
+	column PacksExpired
+		dataType: int64
+		formatString: #,0
+		lineageTag: Lots-PacksExpired
+		summarizeBy: none
+		sourceColumn: PacksExpired
+
+	column TransitReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: Lots-TransitReadings
+		summarizeBy: none
+		sourceColumn: TransitReadings
+
+	column TransitMinTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Lots-TransitMinTempC
+		summarizeBy: none
+		sourceColumn: TransitMinTempC
+
+	column TransitMaxTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Lots-TransitMaxTempC
+		summarizeBy: none
+		sourceColumn: TransitMaxTempC
+
+	column TransitMKTC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Lots-TransitMKTC
+		summarizeBy: none
+		sourceColumn: TransitMKTC
+
+	column TransitMinutesOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Lots-TransitMinutesOutOfRange
+		summarizeBy: none
+		sourceColumn: TransitMinutesOutOfRange
+
+	column TransitMaxShockG
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Lots-TransitMaxShockG
+		summarizeBy: none
+		sourceColumn: TransitMaxShockG
+
+	column TransitShockAlerts
+		dataType: int64
+		formatString: #,0
+		lineageTag: Lots-TransitShockAlerts
+		summarizeBy: none
+		sourceColumn: TransitShockAlerts
+
+	column ZoneMonitored
+		dataType: string
+		lineageTag: Lots-ZoneMonitored
+		summarizeBy: none
+		sourceColumn: ZoneMonitored
+
+	column StorageReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: Lots-StorageReadings
+		summarizeBy: none
+		sourceColumn: StorageReadings
+
+	column StorageMinTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Lots-StorageMinTempC
+		summarizeBy: none
+		sourceColumn: StorageMinTempC
+
+	column StorageMaxTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Lots-StorageMaxTempC
+		summarizeBy: none
+		sourceColumn: StorageMaxTempC
+
+	column StorageMKTC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Lots-StorageMKTC
+		summarizeBy: none
+		sourceColumn: StorageMKTC
+
+	column StorageMinutesOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Lots-StorageMinutesOutOfRange
+		summarizeBy: none
+		sourceColumn: StorageMinutesOutOfRange
+
+	column ExcursionCount
+		dataType: int64
+		formatString: #,0
+		lineageTag: Lots-ExcursionCount
+		summarizeBy: none
+		sourceColumn: ExcursionCount
+
+	column WorstSeverity
+		dataType: string
+		lineageTag: Lots-WorstSeverity
+		summarizeBy: none
+		sourceColumn: WorstSeverity
+
+	column ColdChainStatus
+		dataType: string
+		lineageTag: Lots-ColdChainStatus
+		summarizeBy: none
+		sourceColumn: ColdChainStatus
+		sortByColumn: StatusSort
+
+	column UnitCostUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Lots-UnitCostUSD
+		summarizeBy: none
+		sourceColumn: UnitCostUSD
+
+	column CurrentValueUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Lots-CurrentValueUSD
+		summarizeBy: none
+		sourceColumn: CurrentValueUSD
+
+	column ValueUnderReviewUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: Lots-ValueUnderReviewUSD
+		summarizeBy: none
+		sourceColumn: ValueUnderReviewUSD
+
+	column StatusSort
+		dataType: int64
+		isHidden
+		lineageTag: Lots-StatusSort
+		summarizeBy: none
+		sourceColumn: StatusSort
+
+	column ProductType
+		dataType: string
+		lineageTag: Lots-ProductType
+		summarizeBy: none
+		sourceColumn: ProductType
+
+	column LotState
+		dataType: string
+		lineageTag: Lots-LotState
+		summarizeBy: none
+		sourceColumn: LotState
+
+	partition Lots = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "bi_lot_traceability.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"WarehouseLotID", type text}, {"MedicineID", type text}, {"MedName", type text}, {"TherapeuticClass", type text}, {"ColdChainFlag", type logical}, {"ProductionBatchID", type text}, {"ManufactureDate", type date}, {"ReleaseDate", type date}, {"BatchExpiryDate", type date}, {"PlantID", type text}, {"PlantName", type text}, {"ShipmentID", type text}, {"ShipmentLineNumber", Int64.Type}, {"CarrierName", type text}, {"TransportMode", type text}, {"DispatchDate", type date}, {"DeliveryDate", type date}, {"Region", type text}, {"WarehouseID", type text}, {"WarehouseName", type text}, {"StorageZoneID", type text}, {"ZoneType", type text}, {"FirstStockDate", type date}, {"AvailableDate", type date}, {"LastSnapshotDate", type date}, {"ExitDate", type date}, {"ReleaseToStockDays", Int64.Type}, {"QuarantineDays", Int64.Type}, {"StorageDays", Int64.Type}, {"TransitHours", Int64.Type}, {"ShippedPacks", Int64.Type}, {"ReceivedPacks", Int64.Type}, {"DamagedInTransitPacks", Int64.Type}, {"CurrentOnHandPacks", Int64.Type}, {"PacksShippedOut", Int64.Type}, {"PacksExpired", Int64.Type}, {"TransitReadings", Int64.Type}, {"TransitMinTempC", type number}, {"TransitMaxTempC", type number}, {"TransitMKTC", type number}, {"TransitMinutesOutOfRange", type number}, {"TransitMaxShockG", type number}, {"TransitShockAlerts", Int64.Type}, {"ZoneMonitored", type text}, {"StorageReadings", Int64.Type}, {"StorageMinTempC", type number}, {"StorageMaxTempC", type number}, {"StorageMKTC", type number}, {"StorageMinutesOutOfRange", type number}, {"ExcursionCount", Int64.Type}, {"WorstSeverity", type text}, {"ColdChainStatus", type text}, {"UnitCostUSD", type number}, {"CurrentValueUSD", type number}, {"ValueUnderReviewUSD", type number}}, "en-US"),
+				    AddSort = Table.AddColumn(Typed, "StatusSort", each if [ColdChainStatus] = "Intact" then 1 else if [ColdChainStatus] = "Minor excursion" then 2 else if [ColdChainStatus] = "Review required" then 3 else if [ColdChainStatus] = "Quarantine review" then 4 else 5, Int64.Type),
+				    AddCC = Table.AddColumn(AddSort, "ProductType", each if [ColdChainFlag] then "Cold chain (2-8 C)" else "Ambient (15-25 C)", type text),
+				    AddStock = Table.AddColumn(AddCC, "LotState", each if [ExitDate] = null then "In stock" else "Exited", type text),
+				    Final = AddStock
+				in
+				    Final
+

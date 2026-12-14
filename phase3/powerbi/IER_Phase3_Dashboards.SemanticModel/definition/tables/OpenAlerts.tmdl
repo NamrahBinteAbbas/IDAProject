@@ -1,0 +1,178 @@
+table OpenAlerts
+	lineageTag: OpenAlerts
+
+	measure 'Open Alerts' = COUNTROWS ( OpenAlerts ) + 0
+		formatString: #,0
+		displayFolder: Live
+		lineageTag: m-OpenAlerts-Open Alerts
+
+	measure 'Critical Open Alerts' = CALCULATE ( COUNTROWS ( OpenAlerts ), OpenAlerts[severity] = "Critical" ) + 0
+		formatString: #,0
+		displayFolder: Live
+		lineageTag: m-OpenAlerts-Critical Open Alerts
+
+	measure 'Avg Alert Latency (s)' = AVERAGE ( OpenAlerts[alert_latency_sec] )
+		formatString: 0.00
+		displayFolder: Live
+		lineageTag: m-OpenAlerts-Avg Alert Latency (s)
+
+	measure 'Alert Value at Risk (USD)' = SUM ( OpenAlerts[value_at_risk_usd] ) + 0
+		formatString: $#,0
+		displayFolder: Live
+		lineageTag: m-OpenAlerts-Alert Value at Risk (USD)
+
+	measure 'Alert Severity Colour' = SWITCH ( SELECTEDVALUE ( OpenAlerts[severity] ), "Critical", "#F8C9CF", "Major", "#FDD9C4", BLANK () )
+		displayFolder: Live
+		lineageTag: m-OpenAlerts-Alert Severity Colour
+
+	column alert_id
+		dataType: string
+		lineageTag: OpenAlerts-alert_id
+		summarizeBy: none
+		sourceColumn: alert_id
+
+	column excursion_id
+		dataType: string
+		lineageTag: OpenAlerts-excursion_id
+		summarizeBy: none
+		sourceColumn: excursion_id
+
+	column device_id
+		dataType: string
+		lineageTag: OpenAlerts-device_id
+		summarizeBy: none
+		sourceColumn: device_id
+
+	column asset_type
+		dataType: string
+		lineageTag: OpenAlerts-asset_type
+		summarizeBy: none
+		sourceColumn: asset_type
+
+	column asset_id
+		dataType: string
+		lineageTag: OpenAlerts-asset_id
+		summarizeBy: none
+		sourceColumn: asset_id
+
+	column warehouse_id
+		dataType: string
+		lineageTag: OpenAlerts-warehouse_id
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	column excursion_type
+		dataType: string
+		lineageTag: OpenAlerts-excursion_type
+		summarizeBy: none
+		sourceColumn: excursion_type
+
+	column severity
+		dataType: string
+		lineageTag: OpenAlerts-severity
+		summarizeBy: none
+		sourceColumn: severity
+		sortByColumn: SeveritySort
+
+	column action_required
+		dataType: string
+		lineageTag: OpenAlerts-action_required
+		summarizeBy: none
+		sourceColumn: action_required
+
+	column started_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: OpenAlerts-started_at
+		summarizeBy: none
+		sourceColumn: started_at
+
+	column ended_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: OpenAlerts-ended_at
+		summarizeBy: none
+		sourceColumn: ended_at
+
+	column peak_value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: OpenAlerts-peak_value
+		summarizeBy: none
+		sourceColumn: peak_value
+
+	column allowed_range
+		dataType: string
+		lineageTag: OpenAlerts-allowed_range
+		summarizeBy: none
+		sourceColumn: allowed_range
+
+	column packs_at_risk
+		dataType: int64
+		formatString: #,0
+		lineageTag: OpenAlerts-packs_at_risk
+		summarizeBy: none
+		sourceColumn: packs_at_risk
+
+	column value_at_risk_usd
+		dataType: double
+		formatString: #,0.00
+		lineageTag: OpenAlerts-value_at_risk_usd
+		summarizeBy: none
+		sourceColumn: value_at_risk_usd
+
+	column first_emitted_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: OpenAlerts-first_emitted_at
+		summarizeBy: none
+		sourceColumn: first_emitted_at
+
+	column raised_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: OpenAlerts-raised_at
+		summarizeBy: none
+		sourceColumn: raised_at
+
+	column updated_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: OpenAlerts-updated_at
+		summarizeBy: none
+		sourceColumn: updated_at
+
+	column alert_latency_sec
+		dataType: double
+		formatString: #,0.00
+		lineageTag: OpenAlerts-alert_latency_sec
+		summarizeBy: none
+		sourceColumn: alert_latency_sec
+
+	column status
+		dataType: string
+		lineageTag: OpenAlerts-status
+		summarizeBy: none
+		sourceColumn: status
+
+	column SeveritySort
+		dataType: int64
+		isHidden
+		lineageTag: OpenAlerts-SeveritySort
+		summarizeBy: none
+		sourceColumn: SeveritySort
+
+	partition OpenAlerts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "live\live_open_alerts.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"alert_id", type text}, {"excursion_id", type text}, {"device_id", type text}, {"asset_type", type text}, {"asset_id", type text}, {"warehouse_id", type text}, {"excursion_type", type text}, {"severity", type text}, {"action_required", type text}, {"peak_value", type number}, {"allowed_range", type text}, {"packs_at_risk", Int64.Type}, {"value_at_risk_usd", type number}, {"alert_latency_sec", type number}, {"status", type text}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"started_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"ended_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"first_emitted_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"raised_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"updated_at", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    AddSort = Table.AddColumn(DateTimes, "SeveritySort", each if [severity] = "Critical" then 3 else if [severity] = "Major" then 2 else 1, Int64.Type),
+				    Final = AddSort
+				in
+				    Final
+

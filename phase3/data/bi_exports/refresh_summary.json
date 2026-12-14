@@ -1,0 +1,40 @@
+{
+  "exported_at": "2026-12-11T14:40:43+00:00",
+  "files": {
+    "bi_zone_heatmap_hourly_last90d.csv": 51840,
+    "bi_zone_heatmap_daily.csv": 30648,
+    "bi_transit_heatmap_hourly.csv": 58851,
+    "bi_excursion_events.csv": 1442,
+    "bi_shipment_cold_chain.csv": 1007,
+    "bi_carrier_otif_monthly.csv": 200,
+    "bi_lane_performance.csv": 120,
+    "bi_lot_traceability.csv": 1122,
+    "bi_device_status.csv": 1038,
+    "bi_refresh_info.csv": 1,
+    "bi_zone_heatmap_hourly_full.parquet": 735552,
+    "de_batch_load_log.csv": "ops",
+    "de_stream_batch_log.csv": "ops",
+    "de_excursion_alerts.csv": "ops",
+    "de_storage_metrics.csv": "ops",
+    "de_query_log.csv": "ops",
+    "de_transform_log.csv": "ops",
+    "de_dq_results.csv": "ops",
+    "de_generation_log.csv": "ops",
+    "de_rejected_rows_summary.csv": "ops",
+    "de_stream_metrics.csv": "ops"
+  },
+  "mart": {
+    "LatestSensorTimeUTC": "2026-06-30 23:30:00",
+    "LatestStreamLoadUTC": "2026-12-11 13:45:05.583000",
+    "LatestStockSnapshot": "2026-06-30 00:00:00",
+    "LatestDelivery": "2026-06-30 00:00:00",
+    "SensorReadings": "341883",
+    "ExposureHours": "794403",
+    "Excursions": "1442",
+    "OngoingExcursions": "1",
+    "Lots": "1122",
+    "ShipmentLines": "1120",
+    "Devices": "1038"
+  },
+  "fingerprint": "(341883, datetime.datetime(2026, 12, 11, 13, 45, 5, 583000), 1442, 1120, 135885, Decimal('208530.0'))"
+}

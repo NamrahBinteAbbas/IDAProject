@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "ReportSection00coldchainoverview",
+    "ReportSection01liveexcursionmonitor",
+    "ReportSection02zoneheatmaphistory",
+    "ReportSection03zoneheatmaphourofday",
+    "ReportSection04intransitheatmap",
+    "ReportSection05excursionsvalueatris",
+    "ReportSection06carrierotiffreightco",
+    "ReportSection07lottraceability",
+    "ReportSection08destreamingingestion",
+    "ReportSection09debatchingestion",
+    "ReportSection10destoragestaging",
+    "ReportSection11dequerylayer",
+    "ReportSection12dequalityalertsrefre"
+  ],
+  "activePageName": "ReportSection08destreamingingestion"
+}

@@ -1,0 +1,304 @@
+table ZoneHourly
+	lineageTag: ZoneHourly
+
+	measure 'Hourly % Time Out of Range' = DIVIDE ( SUM ( ZoneHourly[MinutesOutOfRange] ), SUM ( ZoneHourly[MinutesMonitored] ) )
+		formatString: 0.00%
+		displayFolder: Zone hourly
+		lineageTag: m-ZoneHourly-Hourly % Time Out of Range
+
+	measure 'Hourly % Humidity Out of Range' = DIVIDE ( SUM ( ZoneHourly[MinutesHumidityOutOfRange] ), SUM ( ZoneHourly[MinutesMonitored] ) )
+		formatString: 0.00%
+		displayFolder: Zone hourly
+		lineageTag: m-ZoneHourly-Hourly % Humidity Out of Range
+
+	measure 'Hourly Hours Out of Range' = DIVIDE ( SUM ( ZoneHourly[MinutesOutOfRange] ), 60 ) + 0
+		formatString: #,0.0
+		displayFolder: Zone hourly
+		lineageTag: m-ZoneHourly-Hourly Hours Out of Range
+
+	measure 'Hourly Humidity Hours Out of Range' = DIVIDE ( SUM ( ZoneHourly[MinutesHumidityOutOfRange] ), 60 ) + 0
+		formatString: #,0.0
+		displayFolder: Zone hourly
+		lineageTag: m-ZoneHourly-Hourly Humidity Hours Out of Range
+
+	measure 'Hourly MKT (C)' = VAR s = SUM ( ZoneHourly[MKTSumExp] ) VAR n = SUM ( ZoneHourly[MinutesMonitored] ) RETURN IF ( s > 0 && n > 0, 10000 / - LN ( DIVIDE ( s, n ) ) - 273.15 )
+		formatString: 0.00
+		displayFolder: Zone hourly
+		lineageTag: m-ZoneHourly-Hourly MKT (C)
+
+	measure 'Hourly Avg Temp (C)' = AVERAGE ( ZoneHourly[AvgTempC] )
+		formatString: 0.00
+		displayFolder: Zone hourly
+		lineageTag: m-ZoneHourly-Hourly Avg Temp (C)
+
+	measure 'Hourly Avg Humidity (%)' = AVERAGE ( ZoneHourly[AvgHumidityPct] )
+		formatString: 0.0
+		displayFolder: Zone hourly
+		lineageTag: m-ZoneHourly-Hourly Avg Humidity (%)
+
+	measure 'Hourly Door Opens' = SUM ( ZoneHourly[DoorOpenReadings] ) + 0
+		formatString: #,0
+		displayFolder: Zone hourly
+		lineageTag: m-ZoneHourly-Hourly Door Opens
+
+	measure 'Hourly Heat Value' = IF ( SELECTEDVALUE ( HeatMetric[Metric], "Temperature" ) = "Humidity", [Hourly % Humidity Out of Range], [Hourly % Time Out of Range] )
+		formatString: 0.0%
+		displayFolder: Zone hourly
+		lineageTag: m-ZoneHourly-Hourly Heat Value
+
+	measure 'Hourly Heat Colour' = VAR v = [Hourly Heat Value] RETURN IF ( ISBLANK ( v ), BLANK (), SWITCH ( TRUE (), v <= 0, "#DFF3E4", v < 0.005, "#FFF4C2", v < 0.02, "#FDD49E", v < 0.05, "#FC8D59", v < 0.15, "#E34A33", "#B30000" ) )
+		displayFolder: Zone hourly
+		lineageTag: m-ZoneHourly-Hourly Heat Colour
+
+	column HourStartUTC
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: ZoneHourly-HourStartUTC
+		summarizeBy: none
+		sourceColumn: HourStartUTC
+
+	column EventDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: ZoneHourly-EventDate
+		summarizeBy: none
+		sourceColumn: EventDate
+
+	column YearMonth
+		dataType: string
+		lineageTag: ZoneHourly-YearMonth
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Year
+		dataType: string
+		lineageTag: ZoneHourly-Year
+		summarizeBy: none
+		sourceColumn: Year
+
+	column MonthName
+		dataType: string
+		lineageTag: ZoneHourly-MonthName
+		summarizeBy: none
+		sourceColumn: MonthName
+
+	column DayName
+		dataType: string
+		lineageTag: ZoneHourly-DayName
+		summarizeBy: none
+		sourceColumn: DayName
+
+	column HourOfDay
+		dataType: int64
+		formatString: #,0
+		lineageTag: ZoneHourly-HourOfDay
+		summarizeBy: none
+		sourceColumn: HourOfDay
+
+	column HourLabel
+		dataType: string
+		lineageTag: ZoneHourly-HourLabel
+		summarizeBy: none
+		sourceColumn: HourLabel
+		sortByColumn: HourOfDay
+
+	column DayPart
+		dataType: string
+		lineageTag: ZoneHourly-DayPart
+		summarizeBy: none
+		sourceColumn: DayPart
+
+	column Region
+		dataType: string
+		lineageTag: ZoneHourly-Region
+		summarizeBy: none
+		sourceColumn: Region
+
+	column WarehouseID
+		dataType: string
+		lineageTag: ZoneHourly-WarehouseID
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+	column WarehouseName
+		dataType: string
+		lineageTag: ZoneHourly-WarehouseName
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+	column StorageZoneID
+		dataType: string
+		lineageTag: ZoneHourly-StorageZoneID
+		summarizeBy: none
+		sourceColumn: StorageZoneID
+
+	column ZoneType
+		dataType: string
+		lineageTag: ZoneHourly-ZoneType
+		summarizeBy: none
+		sourceColumn: ZoneType
+
+	column StorageCondition
+		dataType: string
+		lineageTag: ZoneHourly-StorageCondition
+		summarizeBy: none
+		sourceColumn: StorageCondition
+
+	column ZoneLabel
+		dataType: string
+		lineageTag: ZoneHourly-ZoneLabel
+		summarizeBy: none
+		sourceColumn: ZoneLabel
+
+	column DeviceID
+		dataType: string
+		lineageTag: ZoneHourly-DeviceID
+		summarizeBy: none
+		sourceColumn: DeviceID
+
+	column ReadingsTaken
+		dataType: int64
+		formatString: #,0
+		lineageTag: ZoneHourly-ReadingsTaken
+		summarizeBy: none
+		sourceColumn: ReadingsTaken
+
+	column AvgTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneHourly-AvgTempC
+		summarizeBy: none
+		sourceColumn: AvgTempC
+
+	column MinTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneHourly-MinTempC
+		summarizeBy: none
+		sourceColumn: MinTempC
+
+	column MaxTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneHourly-MaxTempC
+		summarizeBy: none
+		sourceColumn: MaxTempC
+
+	column AvgHumidityPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneHourly-AvgHumidityPct
+		summarizeBy: none
+		sourceColumn: AvgHumidityPct
+
+	column MaxHumidityPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneHourly-MaxHumidityPct
+		summarizeBy: none
+		sourceColumn: MaxHumidityPct
+
+	column AllowedMinTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneHourly-AllowedMinTempC
+		summarizeBy: none
+		sourceColumn: AllowedMinTempC
+
+	column AllowedMaxTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneHourly-AllowedMaxTempC
+		summarizeBy: none
+		sourceColumn: AllowedMaxTempC
+
+	column AllowedMaxHumidityPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneHourly-AllowedMaxHumidityPct
+		summarizeBy: none
+		sourceColumn: AllowedMaxHumidityPct
+
+	column MaxTempDeviationC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneHourly-MaxTempDeviationC
+		summarizeBy: none
+		sourceColumn: MaxTempDeviationC
+
+	column MinutesMonitored
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneHourly-MinutesMonitored
+		summarizeBy: none
+		sourceColumn: MinutesMonitored
+
+	column MinutesOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneHourly-MinutesOutOfRange
+		summarizeBy: none
+		sourceColumn: MinutesOutOfRange
+
+	column MinutesHumidityOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneHourly-MinutesHumidityOutOfRange
+		summarizeBy: none
+		sourceColumn: MinutesHumidityOutOfRange
+
+	column DegreeMinutesOutOfRange
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneHourly-DegreeMinutesOutOfRange
+		summarizeBy: none
+		sourceColumn: DegreeMinutesOutOfRange
+
+	column DoorOpenReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: ZoneHourly-DoorOpenReadings
+		summarizeBy: none
+		sourceColumn: DoorOpenReadings
+
+	column MKTC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneHourly-MKTC
+		summarizeBy: none
+		sourceColumn: MKTC
+
+	column MKTSumExp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ZoneHourly-MKTSumExp
+		summarizeBy: none
+		sourceColumn: MKTSumExp
+
+	column ExposureStatus
+		dataType: string
+		lineageTag: ZoneHourly-ExposureStatus
+		summarizeBy: none
+		sourceColumn: ExposureStatus
+		sortByColumn: ExposureStatusSort
+
+	column ExposureStatusSort
+		dataType: int64
+		formatString: #,0
+		lineageTag: ZoneHourly-ExposureStatusSort
+		summarizeBy: none
+		sourceColumn: ExposureStatusSort
+
+	partition ZoneHourly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "bi_zone_heatmap_hourly_last90d.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"EventDate", type date}, {"YearMonth", type text}, {"Year", type text}, {"MonthName", type text}, {"DayName", type text}, {"HourOfDay", Int64.Type}, {"HourLabel", type text}, {"DayPart", type text}, {"Region", type text}, {"WarehouseID", type text}, {"WarehouseName", type text}, {"StorageZoneID", type text}, {"ZoneType", type text}, {"StorageCondition", type text}, {"ZoneLabel", type text}, {"DeviceID", type text}, {"ReadingsTaken", Int64.Type}, {"AvgTempC", type number}, {"MinTempC", type number}, {"MaxTempC", type number}, {"AvgHumidityPct", type number}, {"MaxHumidityPct", type number}, {"AllowedMinTempC", type number}, {"AllowedMaxTempC", type number}, {"AllowedMaxHumidityPct", type number}, {"MaxTempDeviationC", type number}, {"MinutesMonitored", type number}, {"MinutesOutOfRange", type number}, {"MinutesHumidityOutOfRange", type number}, {"DegreeMinutesOutOfRange", type number}, {"DoorOpenReadings", Int64.Type}, {"MKTC", type number}, {"MKTSumExp", type number}, {"ExposureStatus", type text}, {"ExposureStatusSort", Int64.Type}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"HourStartUTC", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    Final = DateTimes
+				in
+				    Final
+

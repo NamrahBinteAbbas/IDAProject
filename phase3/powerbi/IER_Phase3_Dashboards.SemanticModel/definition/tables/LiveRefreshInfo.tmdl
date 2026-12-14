@@ -1,0 +1,97 @@
+table LiveRefreshInfo
+	lineageTag: LiveRefreshInfo
+
+	measure 'Live As Of' = "Live sensor time " & FORMAT ( MAX ( LiveRefreshInfo[LatestSensorTimeUTC] ), "dd mmm yyyy hh:nn" ) & " UTC  ·  stream loaded " & FORMAT ( MAX ( LiveRefreshInfo[LatestStreamLoadUTC] ), "dd mmm hh:nn:ss" ) & " UTC"
+		displayFolder: Live
+		lineageTag: m-LiveRefreshInfo-Live As Of
+
+	column LatestSensorTimeUTC
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: LiveRefreshInfo-LatestSensorTimeUTC
+		summarizeBy: none
+		sourceColumn: LatestSensorTimeUTC
+
+	column LatestStreamLoadUTC
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: LiveRefreshInfo-LatestStreamLoadUTC
+		summarizeBy: none
+		sourceColumn: LatestStreamLoadUTC
+
+	column LatestStockSnapshot
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: LiveRefreshInfo-LatestStockSnapshot
+		summarizeBy: none
+		sourceColumn: LatestStockSnapshot
+
+	column LatestDelivery
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: LiveRefreshInfo-LatestDelivery
+		summarizeBy: none
+		sourceColumn: LatestDelivery
+
+	column SensorReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: LiveRefreshInfo-SensorReadings
+		summarizeBy: none
+		sourceColumn: SensorReadings
+
+	column ExposureHours
+		dataType: int64
+		formatString: #,0
+		lineageTag: LiveRefreshInfo-ExposureHours
+		summarizeBy: none
+		sourceColumn: ExposureHours
+
+	column Excursions
+		dataType: int64
+		formatString: #,0
+		lineageTag: LiveRefreshInfo-Excursions
+		summarizeBy: none
+		sourceColumn: Excursions
+
+	column OngoingExcursions
+		dataType: int64
+		formatString: #,0
+		lineageTag: LiveRefreshInfo-OngoingExcursions
+		summarizeBy: none
+		sourceColumn: OngoingExcursions
+
+	column Lots
+		dataType: int64
+		formatString: #,0
+		lineageTag: LiveRefreshInfo-Lots
+		summarizeBy: none
+		sourceColumn: Lots
+
+	column ShipmentLines
+		dataType: int64
+		formatString: #,0
+		lineageTag: LiveRefreshInfo-ShipmentLines
+		summarizeBy: none
+		sourceColumn: ShipmentLines
+
+	column Devices
+		dataType: int64
+		formatString: #,0
+		lineageTag: LiveRefreshInfo-Devices
+		summarizeBy: none
+		sourceColumn: Devices
+
+	partition LiveRefreshInfo = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "live\live_refresh_info.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"LatestStockSnapshot", type date}, {"LatestDelivery", type date}, {"SensorReadings", Int64.Type}, {"ExposureHours", Int64.Type}, {"Excursions", Int64.Type}, {"OngoingExcursions", Int64.Type}, {"Lots", Int64.Type}, {"ShipmentLines", Int64.Type}, {"Devices", Int64.Type}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"LatestSensorTimeUTC", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}, {"LatestStreamLoadUTC", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    Final = DateTimes
+				in
+				    Final
+

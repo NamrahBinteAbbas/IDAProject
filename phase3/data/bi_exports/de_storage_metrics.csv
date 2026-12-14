@@ -1,0 +1,99 @@
+metric_id,captured_at,batch_id,layer,table_name,row_count,size_mb,first_date,last_date,coverage_days
+1,2026-12-11 13:40:47.77216+00,batch_r0,staging,staging.stg_master,63,0.086,2023-01-01,2023-01-01,0
+2,2026-12-11 13:40:47.77216+00,batch_r0,staging,staging.stg_manufacturing,561,0.352,2023-01-01,2025-12-20,1084
+3,2026-12-11 13:40:47.77216+00,batch_r0,staging,staging.stg_mfr_delivery,999,0.617,2023-01-23,2026-01-27,1100
+4,2026-12-11 13:40:47.77216+00,batch_r0,staging,staging.stg_warehouse,112184,50.188,2023-01-23,2025-12-31,1073
+5,2026-12-11 13:40:47.77216+00,batch_r0,staging,staging.stg_iot,293425,138.813,2023-01-01,2026-01-01,1096
+6,2026-12-11 13:40:47.77216+00,batch_r0,staging,POSTGRES DATABASE TOTAL,,203.481,,,
+7,2026-12-11 13:41:00.383981+00,batch_r0,mart,Fact_Sensor_Reading,293425,,2023-01-01,2025-12-31,1095
+8,2026-12-11 13:41:00.383981+00,batch_r0,mart,Fact_Thermal_Exposure_Hourly,681697,,2023-01-01,2025-12-31,1095
+9,2026-12-11 13:41:00.383981+00,batch_r0,mart,Fact_Excursion_Event,1234,,2023-01-01,2025-12-30,1094
+10,2026-12-11 13:41:00.383981+00,batch_r0,mart,Fact_Lot_Traceability,964,,,,
+11,2026-12-11 13:41:00.383981+00,batch_r0,mart,Fact_Shipment,999,,,,
+12,2026-12-11 13:41:00.383981+00,batch_r0,mart,Fact_Inventory_Snapshot,112184,,2023-01-23,2025-12-31,1073
+13,2026-12-11 13:41:00.383981+00,batch_r0,mart,DimDevice,891,,,,
+14,2026-12-11 13:41:00.383981+00,batch_r0,mart,DimSensorStatus,26,,,,
+15,2026-12-11 13:41:00.383981+00,batch_r0,mart,DimTimeOfDay,24,,,,
+16,2026-12-11 13:41:00.383981+00,batch_r0,mart,DimWarehouse,7,,,,
+17,2026-12-11 13:41:00.383981+00,batch_r0,mart,DimStorageZone,95,,,,
+18,2026-12-11 13:41:00.383981+00,batch_r0,mart,DimMedicine,63,,,,
+19,2026-12-11 13:41:00.383981+00,batch_r0,mart,DimBatch,562,,,,
+20,2026-12-11 13:41:00.383981+00,batch_r0,mart,DimShipment,898,,,,
+21,2026-12-11 13:41:00.383981+00,batch_r0,mart,DimCarrier,6,,,,
+22,2026-12-11 13:41:00.383981+00,batch_r0,mart,agg_zone_stock_daily,59967,,2023-01-23,2025-12-31,1073
+23,2026-12-11 13:41:00.383981+00,batch_r0,mart,agg_shipment_cargo,897,,2023-01-22,2026-01-26,1100
+24,2026-12-11 13:41:00.383981+00,batch_r0,mart,DUCKDB FILE TOTAL,,92.762,,,
+25,2026-12-11 13:41:00.383981+00,batch_r0,lake,"fact_sensor_reading (parquet, monthly partitions)",36,10.066,2023-01-01,2025-12-31,
+26,2026-12-11 13:41:00.383981+00,batch_r0,lake,"fact_thermal_exposure_hourly (parquet, monthly partitions)",36,11.056,2023-01-01,2025-12-31,
+27,2026-12-11 13:42:59.650523+00,batch_tick_29,staging,staging.stg_master,63,0.086,2023-01-01,2023-01-01,0
+28,2026-12-11 13:42:59.650523+00,batch_tick_29,staging,staging.stg_manufacturing,606,0.367,2023-01-01,2026-03-10,1164
+29,2026-12-11 13:42:59.650523+00,batch_tick_29,staging,staging.stg_mfr_delivery,1073,0.664,2023-01-23,2026-03-31,1163
+30,2026-12-11 13:42:59.650523+00,batch_tick_29,staging,staging.stg_warehouse,125020,56.383,2023-01-23,2026-03-31,1163
+31,2026-12-11 13:42:59.650523+00,batch_tick_29,staging,staging.stg_iot,319699,151.984,2023-01-01,2026-04-01,1186
+32,2026-12-11 13:42:59.650523+00,batch_tick_29,staging,POSTGRES DATABASE TOTAL,,222.543,,,
+33,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,Fact_Sensor_Reading,319699,,2023-01-01,2026-03-31,1185
+34,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,Fact_Thermal_Exposure_Hourly,739121,,2023-01-01,2026-03-31,1185
+35,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,Fact_Excursion_Event,1358,,2023-01-01,2026-03-31,1185
+36,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,Fact_Lot_Traceability,1072,,,,
+37,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,Fact_Shipment,1071,,,,
+38,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,Fact_Inventory_Snapshot,124932,,2023-01-23,2026-03-31,1163
+39,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,DimDevice,985,,,,
+40,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,DimSensorStatus,26,,,,
+41,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,DimTimeOfDay,24,,,,
+42,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,DimWarehouse,7,,,,
+43,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,DimStorageZone,95,,,,
+44,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,DimMedicine,63,,,,
+45,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,DimBatch,607,,,,
+46,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,DimShipment,962,,,,
+47,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,DimCarrier,6,,,,
+48,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,agg_zone_stock_daily,65904,,2023-01-23,2026-03-31,1163
+49,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,agg_shipment_cargo,958,,2023-01-22,2026-03-29,1162
+50,2026-12-11 13:43:05.545483+00,batch_tick_29,mart,DUCKDB FILE TOTAL,,92.762,,,
+51,2026-12-11 13:43:05.545483+00,batch_tick_29,lake,"fact_sensor_reading (parquet, monthly partitions)",39,11.029,2023-01-01,2026-03-31,
+52,2026-12-11 13:43:05.545483+00,batch_tick_29,lake,"fact_thermal_exposure_hourly (parquet, monthly partitions)",39,12.014,2023-01-01,2026-03-31,
+53,2026-12-11 13:45:08.738733+00,batch_tick_30,staging,staging.stg_master,63,0.086,2023-01-01,2023-01-01,0
+54,2026-12-11 13:45:08.738733+00,batch_tick_30,staging,staging.stg_manufacturing,637,0.383,2023-01-01,2026-06-15,1261
+55,2026-12-11 13:45:08.738733+00,batch_tick_30,staging,staging.stg_mfr_delivery,1124,0.688,2023-01-23,2026-06-30,1254
+56,2026-12-11 13:45:08.738733+00,batch_tick_30,staging,staging.stg_warehouse,136068,61.609,2023-01-23,2026-06-30,1254
+57,2026-12-11 13:45:08.738733+00,batch_tick_30,staging,staging.stg_iot,341883,162.867,2023-01-01,2026-07-01,1277
+58,2026-12-11 13:45:08.738733+00,batch_tick_30,staging,POSTGRES DATABASE TOTAL,,238.637,,,
+59,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,Fact_Sensor_Reading,341883,,2023-01-01,2026-06-30,1276
+60,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,Fact_Thermal_Exposure_Hourly,794403,,2023-01-01,2026-06-30,1276
+61,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,Fact_Excursion_Event,1442,,2023-01-01,2026-06-29,1275
+62,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,Fact_Lot_Traceability,1122,,,,
+63,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,Fact_Shipment,1120,,,,
+64,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,Fact_Inventory_Snapshot,135885,,2023-01-23,2026-06-30,1254
+65,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,DimDevice,1038,,,,
+66,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,DimSensorStatus,26,,,,
+67,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,DimTimeOfDay,24,,,,
+68,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,DimWarehouse,8,,,,
+69,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,DimStorageZone,95,,,,
+70,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,DimMedicine,63,,,,
+71,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,DimBatch,638,,,,
+72,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,DimShipment,1015,,,,
+73,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,DimCarrier,6,,,,
+74,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,agg_zone_stock_daily,71481,,2023-01-23,2026-06-30,1254
+75,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,agg_shipment_cargo,1007,,2023-01-22,2026-06-27,1252
+76,2026-12-11 13:45:17.721376+00,batch_tick_30,mart,DUCKDB FILE TOTAL,,92.762,,,
+77,2026-12-11 13:45:17.721376+00,batch_tick_30,lake,"fact_sensor_reading (parquet, monthly partitions)",42,11.806,2023-01-01,2026-06-30,
+78,2026-12-11 13:45:17.721376+00,batch_tick_30,lake,"fact_thermal_exposure_hourly (parquet, monthly partitions)",42,12.919,2023-01-01,2026-06-30,
+79,2026-12-11 13:46:50.742431+00,check,mart,Fact_Sensor_Reading,341883,,2023-01-01,2026-06-30,1276
+80,2026-12-11 13:46:50.742431+00,check,mart,Fact_Thermal_Exposure_Hourly,794403,,2023-01-01,2026-06-30,1276
+81,2026-12-11 13:46:50.742431+00,check,mart,Fact_Excursion_Event,1442,,2023-01-01,2026-06-29,1275
+82,2026-12-11 13:46:50.742431+00,check,mart,Fact_Lot_Traceability,1122,,,,
+83,2026-12-11 13:46:50.742431+00,check,mart,Fact_Shipment,1120,,,,
+84,2026-12-11 13:46:50.742431+00,check,mart,Fact_Inventory_Snapshot,135885,,2023-01-23,2026-06-30,1254
+85,2026-12-11 13:46:50.742431+00,check,mart,DimDevice,1038,,,,
+86,2026-12-11 13:46:50.742431+00,check,mart,DimSensorStatus,26,,,,
+87,2026-12-11 13:46:50.742431+00,check,mart,DimTimeOfDay,24,,,,
+88,2026-12-11 13:46:50.742431+00,check,mart,DimWarehouse,8,,,,
+89,2026-12-11 13:46:50.742431+00,check,mart,DimStorageZone,95,,,,
+90,2026-12-11 13:46:50.742431+00,check,mart,DimMedicine,63,,,,
+91,2026-12-11 13:46:50.742431+00,check,mart,DimBatch,638,,,,
+92,2026-12-11 13:46:50.742431+00,check,mart,DimShipment,1015,,,,
+93,2026-12-11 13:46:50.742431+00,check,mart,DimCarrier,6,,,,
+94,2026-12-11 13:46:50.742431+00,check,mart,agg_zone_stock_daily,71481,,2023-01-23,2026-06-30,1254
+95,2026-12-11 13:46:50.742431+00,check,mart,agg_shipment_cargo,1007,,2023-01-22,2026-06-27,1252
+96,2026-12-11 13:46:50.742431+00,check,mart,DUCKDB FILE TOTAL,,92.762,,,
+97,2026-12-11 13:46:50.742431+00,check,lake,"fact_sensor_reading (parquet, 42 monthly partitions)",341883,11.806,2023-01-01,2026-06-30,
+98,2026-12-11 13:46:50.742431+00,check,lake,"fact_thermal_exposure_hourly (parquet, 42 monthly partitions)",794403,12.919,2023-01-01,2026-06-30,

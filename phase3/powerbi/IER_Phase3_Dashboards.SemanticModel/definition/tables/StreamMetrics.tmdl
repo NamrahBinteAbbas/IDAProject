@@ -1,0 +1,118 @@
+table StreamMetrics
+	lineageTag: StreamMetrics
+
+	measure 'Rows per Minute' = SUM ( StreamMetrics[rows_received] ) + 0
+		formatString: #,0
+		displayFolder: Stream
+		lineageTag: m-StreamMetrics-Rows per Minute
+
+	column minute
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: StreamMetrics-minute
+		summarizeBy: none
+		sourceColumn: minute
+
+	column micro_batches
+		dataType: int64
+		formatString: #,0
+		lineageTag: StreamMetrics-micro_batches
+		summarizeBy: none
+		sourceColumn: micro_batches
+
+	column rows_received
+		dataType: int64
+		formatString: #,0
+		lineageTag: StreamMetrics-rows_received
+		summarizeBy: none
+		sourceColumn: rows_received
+
+	column rows_loaded
+		dataType: int64
+		formatString: #,0
+		lineageTag: StreamMetrics-rows_loaded
+		summarizeBy: none
+		sourceColumn: rows_loaded
+
+	column rows_malformed
+		dataType: int64
+		formatString: #,0
+		lineageTag: StreamMetrics-rows_malformed
+		summarizeBy: none
+		sourceColumn: rows_malformed
+
+	column rows_duplicate
+		dataType: int64
+		formatString: #,0
+		lineageTag: StreamMetrics-rows_duplicate
+		summarizeBy: none
+		sourceColumn: rows_duplicate
+
+	column rows_late_arrival
+		dataType: int64
+		formatString: #,0
+		lineageTag: StreamMetrics-rows_late_arrival
+		summarizeBy: none
+		sourceColumn: rows_late_arrival
+
+	column malformed_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: StreamMetrics-malformed_pct
+		summarizeBy: none
+		sourceColumn: malformed_pct
+
+	column throughput_eps
+		dataType: double
+		formatString: #,0.00
+		lineageTag: StreamMetrics-throughput_eps
+		summarizeBy: none
+		sourceColumn: throughput_eps
+
+	column staging_latency_avg_sec
+		dataType: double
+		formatString: #,0.00
+		lineageTag: StreamMetrics-staging_latency_avg_sec
+		summarizeBy: none
+		sourceColumn: staging_latency_avg_sec
+
+	column staging_latency_max_sec
+		dataType: double
+		formatString: #,0.00
+		lineageTag: StreamMetrics-staging_latency_max_sec
+		summarizeBy: none
+		sourceColumn: staging_latency_max_sec
+
+	column mart_latency_avg_sec
+		dataType: double
+		formatString: #,0.00
+		lineageTag: StreamMetrics-mart_latency_avg_sec
+		summarizeBy: none
+		sourceColumn: mart_latency_avg_sec
+
+	column includes_backfill
+		dataType: string
+		lineageTag: StreamMetrics-includes_backfill
+		summarizeBy: none
+		sourceColumn: includes_backfill
+
+	column failed_batches
+		dataType: int64
+		formatString: #,0
+		lineageTag: StreamMetrics-failed_batches
+		summarizeBy: none
+		sourceColumn: failed_batches
+
+	partition StreamMetrics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "de_stream_metrics.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"micro_batches", Int64.Type}, {"rows_received", Int64.Type}, {"rows_loaded", Int64.Type}, {"rows_malformed", Int64.Type}, {"rows_duplicate", Int64.Type}, {"rows_late_arrival", Int64.Type}, {"malformed_pct", type number}, {"throughput_eps", type number}, {"staging_latency_avg_sec", type number}, {"staging_latency_max_sec", type number}, {"mart_latency_avg_sec", type number}, {"includes_backfill", type text}, {"failed_batches", Int64.Type}}, "en-US"),
+				    DateTimes = Table.TransformColumns(Typed, {{"minute", each if _ = null then null else DateTime.FromText(Text.Start(_, 19), [Format="yyyy-MM-dd HH:mm:ss", Culture="en-US"]), type datetime}}),
+				    Final = DateTimes
+				in
+				    Final
+
