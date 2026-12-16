@@ -15,7 +15,7 @@ We build an automated data warehouse and BI pipeline for a pharmaceutical cold s
 
 | Milestone | Phase | What is in it | Where |
 |---|---|---|---|
-| 1 | Sales and Demand Intelligence (SDI) mart, up to the query layer | Report, Excel, demo video, Airflow pipeline, oversampled data | Root folder (see Milestone 1 details below) |
+| 1 | Sales and Demand Intelligence (SDI) mart, up to the query layer | Report, Excel, demo video, Airflow pipeline, oversampled data | `Milestone1/`, with the pipeline in `ida-sdi-pipeline/` (see Milestone 1 details below) |
 | 2 | SDI mart with BI dashboard and refreshes | Power BI dashboard, demo video, screenshots | `Milestone2/` |
 | 3 | Inventory, Expiry and Replenishment (IER) mart | Report, Excel files, star schemas, pipeline, dashboard, demo video | `Milestone3/` |
 
@@ -83,16 +83,16 @@ The platform unifies 3 siloed operational systems:
 
 | File | Type | Description |
 | :--- | :--- | :--- |
-| **`Milestone.1.SDI.DWH.Report.pdf`** | Report | Project report for Milestone 1. |
-| **`Milestone.1.SDI.DWH.Excel.xlsx`** | Excel Workbook | DWH planning template (`ReadMe`, `Business.Req.XRay`, `OLTP.XRay`, `Transform.OLTP`, `Dim.Tables`, `Fact.Table`, `Star.Schema`, `Bus.Matrix`). |
-| **`Milestone.1.SDI.DWH.Video.mp4`** | Video | Demo of the Milestone 1 work. |
+| **`Milestone1/Milestone.1.SDI.DWH.Report.pdf`** | Report | Project report for Milestone 1. |
+| **`Milestone1/Milestone.1.SDI.DWH.Excel.xlsx`** | Excel Workbook | DWH planning template (`ReadMe`, `Business.Req.XRay`, `OLTP.XRay`, `Transform.OLTP`, `Dim.Tables`, `Fact.Table`, `Star.Schema`, `Bus.Matrix`). |
+| **`Milestone1/Milestone.1.SDI.DWH.Video.mp4`** | Video | Demo of the Milestone 1 work. |
 | **`ida-sdi-pipeline/`** | Airflow pipeline | Data generator, file watcher, ingestion API, Postgres staging, DuckDB star schema and Grafana dashboards. Also used in Milestone 2. |
-| **`oversampled_data/`** | Data | Generated data for refresh 1 and 2, with `data_dictionary.md`. |
-| **`phase1_sdi_duckdb.sql`** | SQL Script | Complete DDL, SCD Type 1 & 2 upsert logic, sequences, validation rules, fact loading, and analytical views. |
-| **`run_etl.py`** | Python Script | Runs the SQL script and builds the DuckDB data mart (`dwh.duckdb`). Supports `--rebuild`. |
-| **`check_etl.py`** | Python Script | Checks financial reconciliation and foreign key integrity, runs the 3 dimensional queries and logs their timing. |
-| **`test_queries/`** | Directory | Standalone scripts for the 3 dimensional queries (`test_query1.py`, `test_query2.py`, `test_query3.py`). |
-| **`screenshots/`** | Directory | Terminal screenshots of the 3 queries running in DuckDB. |
+| **`Milestone1/oversampled_data/`** | Data | Generated data for refresh 1 and 2, with `data_dictionary.md`. |
+| **`Milestone1/phase1_sdi_duckdb.sql`** | SQL Script | Complete DDL, SCD Type 1 & 2 upsert logic, sequences, validation rules, fact loading, and analytical views. |
+| **`Milestone1/run_etl.py`** | Python Script | Runs the SQL script and builds the DuckDB data mart (`dwh.duckdb`). Supports `--rebuild`. |
+| **`Milestone1/check_etl.py`** | Python Script | Checks financial reconciliation and foreign key integrity, runs the 3 dimensional queries and logs their timing. |
+| **`Milestone1/test_queries/`** | Directory | Standalone scripts for the 3 dimensional queries (`test_query1.py`, `test_query2.py`, `test_query3.py`). |
+| **`Milestone1/screenshots/`** | Directory | Terminal screenshots of the 3 queries running in DuckDB. |
 | **`.gitignore`** | Config | Leaves out the 218 MB raw sales CSV, which is over GitHub's 100 MB file limit. |
 
 ---
@@ -124,14 +124,14 @@ All 3 core queries execute with sub-second latency in DuckDB:
 
 #### Live Execution Screenshots:
 
-* **Query 1 (`test_queries/test_query1.py`): Channel Revenue Split & MoM Growth:**
-  ![Query 1](screenshots/query1_channel_performance.jpg)
+* **Query 1 (`Milestone1/test_queries/test_query1.py`): Channel Revenue Split & MoM Growth:**
+  ![Query 1](Milestone1/screenshots/query1_channel_performance.jpg)
 
-* **Query 2 (`test_queries/test_query2.py`): Hospital Forecast vs. Consumption & Shortages:**
-  ![Query 2](screenshots/query2_hospital_shortages.jpg)
+* **Query 2 (`Milestone1/test_queries/test_query2.py`): Hospital Forecast vs. Consumption & Shortages:**
+  ![Query 2](Milestone1/screenshots/query2_hospital_shortages.jpg)
 
-* **Query 3 (`test_queries/test_query3.py`): Multi-Fact Drill-Across Fast vs. Slow Movers:**
-  ![Query 3](screenshots/query3_cold_chain_fast_movers.png)
+* **Query 3 (`Milestone1/test_queries/test_query3.py`): Multi-Fact Drill-Across Fast vs. Slow Movers:**
+  ![Query 3](Milestone1/screenshots/query3_cold_chain_fast_movers.png)
 
 ---
 
@@ -142,12 +142,13 @@ All 3 core queries execute with sub-second latency in DuckDB:
    pip install duckdb openpyxl
    ```
 
-2. **Put the 3 source CSV files in a `data/` folder next to `run_etl.py`, then run the ETL:**
+2. **Put the 3 source CSV files in `Milestone1/data/`, then run the ETL from the `Milestone1` folder:**
    ```bash
+   cd Milestone1
    python run_etl.py --rebuild
    ```
 
-3. **Run the Verification & Query Test Suite:**
+3. **Run the Verification & Query Test Suite (also from `Milestone1`):**
    ```bash
    python check_etl.py
    ```
