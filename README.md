@@ -18,6 +18,7 @@ We build an automated data warehouse and BI pipeline for a pharmaceutical cold s
 | 1 | Sales and Demand Intelligence (SDI) mart, up to the query layer | Report, Excel, demo video, Airflow pipeline, oversampled data | `Milestone1/`, with the pipeline in `ida-sdi-pipeline/` (see Milestone 1 details below) |
 | 2 | SDI mart with BI dashboard and refreshes | Power BI dashboard, demo video, screenshots | `Milestone2/` |
 | 3 | Inventory, Expiry and Replenishment (IER) mart | Report, Excel files, star schemas, pipeline, dashboard, demo video | `Milestone3/` |
+| 4 | End-to-End Traceability and Cold Chain Performance | Report, Excel, star schema, pipeline, Power BI dashboards, demo video | `Milestone4/` |
 
 ## How to run the Phase 1 pipeline
 
