@@ -948,386 +948,248 @@ class Page:
 
 
 # --------------------------------------------------------------------------------------
-# Pages
+# Pages: six pages with one layout (menu, filters, five key numbers, two or three visuals)
 # --------------------------------------------------------------------------------------
 DATE = ("Calendar.Date", "Date range", {"mode": "Between"})
-REGION = ("Warehouse.Region", "Region", {"sync": "Region"})
-WAREHOUSE = ("Warehouse.WarehouseName", "Warehouse", {"sync": "Warehouse"})
-CARRIER = ("Carrier.CarrierName", "Carrier", {"sync": "Carrier"})
-MODE = ("Carrier.TransportMode", "Transport mode", {"sync": "Mode"})
+REGION = ("Warehouse.Region", "Region")
+WAREHOUSE = ("Warehouse.WarehouseName", "Warehouse")
+CARRIER = ("Carrier.CarrierName", "Carrier")
+MODE = ("Carrier.TransportMode", "Transport mode")
+NAV = [("overview", "Overview", "BI"), ("heatmaps", "Live heatmaps", "BI"), ("carriers", "Carrier OTIF", "BI"), ("lots", "Lot traceability", "BI"),
+       ("de_ingest", "Data ingestion", "DE"), ("de_store", "Storage and queries", "DE")]
+THEMES = {"BI": {"bar": NAVY, "btn": NAVY2, "accent": TEAL}, "DE": {"bar": "#1E1B4B", "btn": "#312E81", "accent": "#6366F1"}}
+NAMES = {"StartUTC": "Started (UTC)", "ExcursionType": "Type", "PeakValue": "Peak", "DurationHours": "Hours", "ValueAtRiskUSD": "Value at risk (USD)",
+         "ActionRequired": "Action required", "WarehouseLotID": "Lot", "MedName": "Medicine", "ProductionBatchID": "Batch", "PlantName": "Plant",
+         "CarrierName": "Carrier", "WarehouseName": "Warehouse", "StorageZoneID": "Zone", "ColdChainStatus": "Status",
+         "ValueUnderReviewUSD": "Value (USD)", "ZoneLabel": "Zone", "AssetLabel": "Logger"}
+
+
+RUN_COLOURS = {"11 Dec 13:40 (batch_r0)": NAVY2, "11 Dec 13:43 (batch_tick_29)": TEAL, "11 Dec 13:45 (batch_tick_30)": AMBER}
+
+
+def leave_out(field, value):
+    """Visual-level filter that hides one value of a column."""
+    f = not_blank(field)
+    f["filter"]["Where"][0]["Condition"]["Not"]["Expression"]["In"]["Values"] = [[{"Literal": {"Value": f"'{value}'"}}]]
+    return f
+
+
+class ShortPage(Page):
+    def __init__(self, sid, name, title, subtitle, asof="RefreshInfo.Data As Of"):
+        self.sid = sid
+        self.th = THEMES[next(k for s, _, k in NAV if s == sid)]
+        super().__init__(name, title, subtitle)
+        self.stamp(asof)
+        self.nav()
+
+    def add(self, vtype, x, y, w, h, single, vc, filters=None):
+        """Friendly headings and small finishing touches for every visual."""
+        objs = single.get("objects", {})
+        proj = single.get("projections", {})
+        refs = [q["queryRef"] for role in proj.values() for q in role]
+        if vtype in ("tableEx", "pivotTable"):
+            single["columnProperties"] = {q: {"displayName": NAMES.get(q.split(".", 1)[1], q.split(".", 1)[1])} for q in refs}
+        if vtype == "tableEx" and not any(is_measure(*q.split(".", 1)) for q in refs):
+            objs["total"] = [{"properties": {"totals": B(False)}}]
+        if "legend" in objs:
+            objs["legend"][0]["properties"]["showTitle"] = B(False)
+        if vtype in ("clusteredBarChart", "barChart"):
+            objs["categoryAxis"][0]["properties"]["maxMarginFactor"] = L("45L")
+        if vtype.endswith("Chart") and "Series" not in proj and len(proj.get("Y", [])) == 1 and "dataPoint" in objs:
+            fill = objs["dataPoint"][0]["properties"]["fill"]
+            objs["dataPoint"] = [{"properties": {"defaultColor": fill, "fill": fill}}]
+        super().add(vtype, x, y, w, h, single, vc, filters)
+
+    def box(self, x, y, w, h, colour):
+        self.add("textbox", x, y, w, h, {"objects": {"general": [{"properties": {"paragraphs": [{"textRuns": [{"value": " "}]}]}}]}},
+                 {"background": [{"properties": {"show": B(True), "color": C(colour), "transparency": D(0)}}],
+                  "title": [{"properties": {"show": B(False)}}], "border": [{"properties": {"show": B(False)}}]})
+
+    def header(self):
+        self.box(0, 0, 1280, 58, self.th["bar"])
+        paras = [{"textRuns": [{"value": t, "textStyle": {"fontFamily": f, "fontSize": s, "color": c}}]} for t, f, s, c in
+                 [(self.title, "Segoe UI Semibold", "16pt", "#FFFFFF"), (self.subtitle, "Segoe UI", "9pt", SUB)]]
+        self.add("textbox", 12, 1, 760, 58, {"objects": {"general": [{"properties": {"paragraphs": paras}}]}},
+                 {k: [{"properties": {"show": B(False)}}] for k in ("background", "title", "border")})
+
+    def stamp(self, field):
+        single = {"projections": {"Values": [{"queryRef": field}]}, "prototypeQuery": query([field]),
+                  "objects": {"labels": [{"properties": {"color": C(SUB), "fontSize": D(9), "fontFamily": S("Segoe UI")}}],
+                              "categoryLabels": [{"properties": {"show": B(False)}}]}}
+        self.add("card", 780, 12, 492, 34, single, {k: [{"properties": {"show": B(False)}}] for k in ("background", "title", "border")})
+
+    def button(self, x, y, w, h, label, target, fill, bold):
+        sel = {"id": "default"}
+        single = {"objects": {
+            "icon": [{"properties": {"shapeType": S("blank")}, "selector": sel}],
+            "outline": [{"properties": {"show": B(False)}}],
+            "shape": [{"properties": {"tileShape": S("rectangleRounded"), "rectangleRoundedCurve": L("6L")}}],
+            "text": [{"properties": {"show": B(True)}},
+                     {"properties": {"text": S(label), "fontColor": C("#FFFFFF"), "fontSize": D(10), "bold": B(bold),
+                                     "fontFamily": S("Segoe UI Semibold"), "horizontalAlignment": S("center")}, "selector": sel}],
+            "fill": [{"properties": {"show": B(True)}}, {"properties": {"fillColor": C(fill), "transparency": D(0)}, "selector": sel}]}}
+        self.add("actionButton", x, y, w, h, single, {
+            "visualLink": [{"properties": {"show": B(True), "type": S("PageNavigation"), "navigationSection": S(target)}}],
+            **{k: [{"properties": {"show": B(False)}}] for k in ("background", "border", "title")}})
+
+    def nav(self):
+        """One menu for the whole report: business pages in navy, data engineering pages in violet."""
+        w, gap = 201, 8
+        split = 16 + 4 * (w + gap) - 4
+        self.box(0, 58, split, 34, THEMES["BI"]["btn"])
+        self.box(split, 58, 1280 - split, 34, THEMES["DE"]["btn"])
+        for i, (sid, label, kind) in enumerate(NAV):
+            on = sid == self.sid
+            self.button(16 + i * (w + gap), 62, w, 26, label, sid, THEMES[kind]["accent" if on else "btn"], on)
+
+    def slicers(self, specs, y=98):
+        w = (1248 - 8 * (len(specs) - 1)) / len(specs)
+        for i, s in enumerate(specs):
+            self.slicer(round(16 + i * (w + 8)), y, round(w), s[0], s[1], **{"sync": s[0], "h": 56, **(s[2] if len(s) > 2 else {})})
+
+    def cards(self, specs, y=162, h=80):
+        w = (1248 - 8 * (len(specs) - 1)) / len(specs)
+        for i, s in enumerate(specs):
+            self.card(round(16 + i * (w + 8)), y, round(w), h, s[0], s[1], s[2] if len(s) > 2 else INK, size=22,
+                      units=1 if self.sid.startswith("de_") else 0)
+
+    def wide(self, weights):
+        """Spread the columns of the last table over its full width; weights are relative."""
+        v = self.visuals[-1]
+        cfg = json.loads(v["config"])
+        single = cfg["singleVisual"]
+        refs = [q["queryRef"] for q in single["projections"]["Values"]]
+        unit = (v["width"] - 44) / sum(weights)
+        single["objects"]["columnHeaders"][0]["properties"]["autoSizeColumnWidth"] = B(False)
+        single["objects"]["columnWidth"] = [{"properties": {"value": D(round(unit * k))}, "selector": {"metadata": q}}
+                                            for q, k in zip(refs, weights)]
+        v["config"] = json.dumps(cfg)
+
+    def fit(self, row_w):
+        """Fix the column widths of the last heatmap so every column shows without scrolling."""
+        v = self.visuals[-1]
+        cfg = json.loads(v["config"])
+        single = cfg["singleVisual"]
+        row, col, val = (single["projections"][k][0]["queryRef"] for k in ("Rows", "Columns", "Values"))
+        n = {"LiveHeatmap.HoursAgo": 48, "Calendar.YearQuarter": 14, "Calendar.Year": 4}[col]
+        single["objects"]["columnHeaders"][0]["properties"]["autoSizeColumnWidth"] = B(False)
+        single["objects"]["grid"][0]["properties"]["rowPadding"] = D(0 if n == 48 else 1)
+        if n == 48:
+            single["objects"]["columnHeaders"][0]["properties"]["fontSize"] = D(6)
+        single["objects"]["columnWidth"] = [{"properties": {"value": D(row_w)}, "selector": {"metadata": row}},
+                                            {"properties": {"value": D((v["width"] - 36 - row_w) // n)}, "selector": {"metadata": val}}]
+        v["config"] = json.dumps(cfg)
+
+    def preselect(self, value):
+        """Start the last slicer on one value."""
+        v = self.visuals[-1]
+        cfg = json.loads(v["config"])
+        t, c = cfg["singleVisual"]["projections"]["Values"][0]["queryRef"].split(".", 1)
+        cfg["singleVisual"]["objects"]["general"] = [{"properties": {"filter": {"filter": {
+            "Version": 2, "From": [{"Name": "h", "Entity": t, "Type": 0}],
+            "Where": [{"Condition": {"In": {"Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "h"}}, "Property": c}}],
+                                            "Values": [[{"Literal": {"Value": f"'{value}'"}}]]}}}]}}}}]
+        v["config"] = json.dumps(cfg)
+
+    def section(self, i):
+        return {**super().section(i), "name": self.sid}
 
 
 def build_pages():
     pages = []
 
-    # 1 ---------------------------------------------------------------- overview
-    p = Page("Cold Chain Overview", "Cold Chain Performance: Overview",
-             "Phase 3 traceability & IoT telemetry mart: excursions, value at risk, carrier OTIF and lot status at a glance")
-    p.asof()
-    p.slicers([DATE, REGION, WAREHOUSE, CARRIER, ("Excursions.Severity", "Excursion severity"),
-               ("Excursions.Location", "Location")])
-    p.cards([("Excursions.Excursions", "Excursions detected", NAVY2),
-             ("Excursions.Critical Excursions", "Critical excursions", RED),
-             ("Excursions.Value at Risk (USD)", "Value at risk (USD)", ORANGE),
-             ("ZoneDaily.Zone % Time Out of Range", "Zone time out of range", BLUE),
-             ("Shipments.OTIF %", "Carrier OTIF %", TEAL),
-             ("Lots.Lots Needing QA Review", "Lots needing QA review", PURPLE)])
-    p.chart("columnChart", 16, 242, 620, 228, "Excursions per month by severity",
-            "Calendar.MonthStart", ["Excursions.Excursions"], series="Excursions.Severity",
-            colours=SEVERITY_COLOURS)
-    p.chart("donutChart", 644, 242, 300, 228, "Lot cold chain status", "Lots.ColdChainStatus",
-            ["Lots.Lots Traced"], colours=STATUS_COLOURS, legend=False)
-    p.chart("clusteredBarChart", 952, 242, 312, 228, "Excursions by type and location",
-            "Excursions.ExcursionType", ["Excursions.Excursions"], series="Excursions.Location",
-            colours={"Warehouse zone": BLUE, "In transit": AMBER}, labels=True,
-            order=("Excursions.Excursions", "desc"))
-    p.chart("clusteredBarChart", 16, 478, 400, 230, "Value at risk by region (USD)", "Warehouse.Region",
-            ["Excursions.Value at Risk (USD)"], colours=[ORANGE], legend=False, labels=True,
-            order=("Excursions.Value at Risk (USD)", "desc"), label_units=1000)
-    p.chart("lineChart", 424, 478, 420, 230, "Carrier OTIF % by quarter (target 95%)", "Calendar.YearQuarter",
-            ["Shipments.OTIF %", "Shipments.OTIF Target"], colours=[TEAL, RED])
-    p.chart("hundredPercentStackedBarChart", 852, 478, 412, 230, "Lot status mix by warehouse",
-            "Warehouse.WarehouseName", ["Lots.Lots Traced"], series="Lots.ColdChainStatus",
-            colours=STATUS_COLOURS)
+    p = ShortPage("overview", "Overview", "Cold Chain Performance", "How many excursions, how serious, and how much stock value is exposed?")
+    p.slicers([DATE, REGION, WAREHOUSE, CARRIER, ("Excursions.Severity", "Severity")])
+    p.cards([("Excursions.Excursions", "Excursions"), ("Excursions.Critical Excursions", "Critical excursions", RED),
+             ("Excursions.Value at Risk (USD)", "Value at risk (USD)", RED), ("Shipments.OTIF %", "Carrier OTIF"),
+             ("Lots.Lots Needing QA Review", "Lots needing QA review")])
+    p.chart("columnChart", 16, 250, 740, 236, "Excursions per month by severity", "Calendar.MonthStart", ["Excursions.Excursions"],
+            series="Excursions.Severity", colours=SEVERITY_COLOURS)
+    p.chart("clusteredBarChart", 764, 250, 500, 236, "Value at risk by region (USD)", "Warehouse.Region", ["Excursions.Value at Risk (USD)"],
+            colours=[BLUE], legend=False, labels=True, order=("Excursions.Value at Risk (USD)", "desc"))
+    p.table(16, 494, 1248, 214, "Excursion log, highest value at risk first",
+            ["Excursions.StartUTC", "Excursions.Severity", "Excursions.ExcursionType", "Excursions.Location", "Excursions.Region",
+             "Excursions.PeakValue", "Excursions.DurationHours", "Excursions.ValueAtRiskUSD", "Excursions.ActionRequired"],
+            order=("Excursions.ValueAtRiskUSD", "desc"), colour_rules=[("Excursions.Severity", ("Excursions", "Severity Colour"))])
+    p.wide([1.7, 1, 1.6, 1.5, 1.3, 0.8, 0.8, 1.6, 4])
     pages.append(p)
 
-    # 2 ---------------------------------------------------------------- live monitor
-    p = Page("Live Excursion Monitor", "Live Temperature & Excursion Monitor",
-             "Last 48 hours of sensor time for every active zone and truck logger, open alerts and logger health (micro-batch every minute)",
-             height=940, fit_width=True)
-    p.asof("LiveRefreshInfo.Live As Of")
-    p.slicers([("DeviceStatus.Asset", "Asset type"), REGION, WAREHOUSE, CARRIER,
-               ("DeviceStatus.ConnectionStatus", "Logger connection"), ("DeviceStatus.CurrentStatus", "Current status")])
-    p.cards([("DeviceStatus.Loggers Reporting", "Loggers reporting now", TEAL),
-             ("DeviceStatus.Loggers Not In Range", "Loggers not in range", RED),
-             ("DeviceStatus.Open Excursions (Live)", "Open excursions", ORANGE),
-             ("OpenAlerts.Open Alerts", "Alerts needing action", NAVY2),
-             ("OpenAlerts.Critical Open Alerts", "Critical alerts", RED),
-             ("OpenAlerts.Avg Alert Latency (s)", "Avg alert latency (s)", BLUE),
-             ("DeviceStatus.Value On Board Reporting (USD)", "Value on reporting loggers", PURPLE)])
-    p.heatmap(16, 242, 1248, 400,
-              "Live heatmap, last 48 h (green = in range, purple = shock, cyan = humidity, red = temperature excursion; hover for max temp)",
-              "LiveHeatmap.AssetLabel", "LiveHeatmap.Hour", "LiveHeatmap.Live Max Temp (C)",
-              ("LiveHeatmap", "Live Cell Colour"), show_values=False, font=7)
-    p.table(16, 650, 700, 274, "Open alerts (newest first)",
-            ["OpenAlerts.raised_at", "OpenAlerts.severity", "OpenAlerts.excursion_type", "OpenAlerts.asset_id",
-             "OpenAlerts.warehouse_id", "OpenAlerts.peak_value", "OpenAlerts.allowed_range",
-             "OpenAlerts.value_at_risk_usd", "OpenAlerts.action_required", "OpenAlerts.status"],
-            order=("OpenAlerts.raised_at", "desc"),
-            colour_rules=[("OpenAlerts.severity", ("OpenAlerts", "Alert Severity Colour"))], font=8)
-    p.table(724, 650, 540, 274, "Logger status",
-            ["DeviceStatus.DeviceID", "DeviceStatus.Asset", "DeviceStatus.ConnectionStatus",
-             "DeviceStatus.TemperatureC", "DeviceStatus.AllowedRange", "DeviceStatus.ShockG",
-             "DeviceStatus.BatteryLevelPct", "DeviceStatus.MinutesSinceLastReading", "DeviceStatus.CurrentStatus"],
-            order=("DeviceStatus.MinutesSinceLastReading", "asc"),
-            colour_rules=[("DeviceStatus.CurrentStatus", ("DeviceStatus", "Device Status Colour"))], font=8)
+    p = ShortPage("heatmaps", "Live Heatmaps", "Temperature and Humidity Heatmaps", "Which storage zones and trucks are out of range, now and over time?",
+                  "LiveRefreshInfo.Live As Of")
+    p.slicers([REGION, WAREHOUSE, CARRIER, ("Zone.ZoneType", "Zone type"), ("HeatMetric.Metric", "Zone heatmap shows", {"single": True})])
+    p.preselect("Temperature")
+    p.cards([("DeviceStatus.Loggers Reporting", "Loggers reporting now"), ("DeviceStatus.Loggers Not In Range", "Loggers not in range", RED),
+             ("DeviceStatus.Open Excursions (Live)", "Open excursions"), ("ZoneDaily.Zone % Time Out of Range", "Zone time out of range"),
+             ("TransitHourly.Transit % Time Out of Range", "Truck time out of range")])
+    p.heatmap(16, 250, 1248, 236, "Last 48 hours by hours ago (green in range, red temperature, cyan humidity, purple shock)",
+              "LiveHeatmap.AssetLabel", "LiveHeatmap.HoursAgo", "LiveHeatmap.Live Max Temp (C)", ("LiveHeatmap", "Live Cell Colour"), show_values=False, font=7)
+    p.fit(150)
+    p.heatmap(16, 494, 760, 214, "Storage zones by quarter, % of time out of range", "Zone.ZoneLabel", "Calendar.YearQuarter", "ZoneDaily.Zone Heat Value",
+              ("ZoneDaily", "Zone Heat Colour"), font=7)
+    p.fit(160)
+    p.heatmap(784, 494, 480, 214, "Trucks by year, % of time out of range", "Carrier.CarrierName", "Calendar.Year",
+              "TransitHourly.Transit % Time Out of Range", ("TransitHourly", "Transit Temp Colour"), font=7)
+    p.fit(134)
     pages.append(p)
 
-    # 3 ---------------------------------------------------------------- zone heatmap (history)
-    p = Page("Zone Heatmap (History)", "Warehouse Zone Excursion Heatmap",
-             "Share of monitored time each storage zone spent outside its temperature range (or humidity limit), month by month",
-             height=780, fit_width=True)
-    p.asof()
-    p.slicers([DATE, REGION, WAREHOUSE, ("Zone.ZoneType", "Zone type"), ("Zone.ZoneLabel", "Zone"),
-               ("HeatMetric.Metric", "Heatmap measure", {"single": True, "mode": "Basic"})])
-    p.cards([("ZoneDaily.Zones Monitored", "Zones monitored", NAVY2),
-             ("ZoneDaily.Zone % Time Out of Range", "Time out of temp range", RED),
-             ("ZoneDaily.Zone Hours Out of Range", "Hours out of temp range", ORANGE),
-             ("ZoneDaily.Zone % Humidity Out of Range", "Time over humidity limit", CYAN),
-             ("ZoneDaily.Zone Excursion Days", "Zone-days with an excursion", AMBER),
-             ("ZoneDaily.Zone MKT (C)", "Mean kinetic temp (C)", BLUE),
-             ("ZoneDaily.Zone Degree-Minutes", "Degree-minutes out of range", PURPLE)])
-    p.heatmap(16, 242, 1248, 330, "Zone x month heatmap: % of monitored time out of range (scroll right for later months)",
-              "Zone.ZoneLabel", "Calendar.Month", "ZoneDaily.Zone Heat Value", ("ZoneDaily", "Zone Heat Colour"),
-              show_values=True, font=7)
-    p.chart("lineChart", 16, 580, 620, 186, "Monthly mean kinetic temperature (C): cold vs ambient zones",
-            "Calendar.MonthStart", ["ZoneDaily.Zone MKT (C)"], series="Zone.ZoneType", colours=ZONE_COLOURS)
-    p.chart("clusteredBarChart", 644, 580, 300, 186, "Hours out of range by region", "Warehouse.Region",
-            ["ZoneDaily.Zone Hours Out of Range", "ZoneDaily.Zone Humidity Hours Out of Range"],
-            colours=[RED, CYAN], order=("ZoneDaily.Zone Hours Out of Range", "desc"))
-    p.note(952, 580, 312, 186,
-           "How to read it: each cell is the % of monitored minutes the zone's logger was outside the limits of the "
-           "medicines stored there that month. Green = 0%, yellow < 0.5%, orange < 5%, red >= 5%. Use 'Heatmap "
-           "measure' to switch between temperature and humidity. MKT is combined correctly over any period, never averaged. "
-           "Watch WH004-AMB-02 in Feb 2026: the simulated cooling failure (peak 29.1 C vs 25 C).",
-           colour=INK, bg=WHITE)
+    p = ShortPage("carriers", "Carrier OTIF", "Carrier Delivery and Freight Cost", "Which carriers deliver on time and in full, and what do they cost?")
+    p.slicers([DATE, CARRIER, MODE, REGION, ("Shipments.ColdChainCargo", "Cargo type")])
+    p.cards([("Shipments.Shipments", "Shipments"), ("Shipments.OTIF %", "On time in full (OTIF)"), ("Shipments.On-time %", "On time"),
+             ("Shipments.Freight per Pack (USD)", "Freight per pack"), ("Shipments.Cost per 1000 Pack-Miles (USD)", "Cost per 1,000 pack-miles")])
+    p.chart("lineChart", 16, 250, 500, 236, "OTIF by quarter (target 95%)", "Calendar.YearQuarter", ["Shipments.OTIF %"],
+            colours=[TEAL], legend=False)
+    p.chart("clusteredBarChart", 524, 250, 366, 236, "OTIF by carrier", "Carrier.CarrierName", ["Shipments.OTIF %"],
+            colours=[TEAL], legend=False, labels=True, order=("Shipments.OTIF %", "desc"))
+    p.chart("clusteredBarChart", 898, 250, 366, 236, "Freight cost per pack by carrier (USD)", "Carrier.CarrierName", ["Shipments.Freight per Pack (USD)"],
+            colours=[BLUE], legend=False, labels=True, order=("Shipments.Freight per Pack (USD)", "desc"))
+    p.table(16, 494, 1248, 214, "Lane scorecard, lowest OTIF first",
+            ["Shipments.Lane", "Shipments.Shipments", "Shipments.OTIF %", "Shipments.Avg Delay (days)", "Shipments.Freight per Pack (USD)",
+             "Shipments.Shocks per 100 Shipments"], order=("Shipments.OTIF %", "asc"), colour_rules=[("Shipments.OTIF %", ("Shipments", "OTIF Colour"))])
+    p.wide([4, 1.5, 1.5, 1.8, 2.2, 2.4])
     pages.append(p)
 
-    # 4 ---------------------------------------------------------------- zone heatmap hour of day
-    p = Page("Zone Heatmap (Hour of Day)", "Zone Heatmap by Hour of Day (last 90 days)",
-             "Which zones drift out of range at which time of day: door openings, defrost cycles and shift changes show up here",
-             height=780, fit_width=True)
-    p.asof()
-    p.slicers([DATE, REGION, WAREHOUSE, ("Zone.ZoneType", "Zone type"), ("ZoneHourly.DayName", "Day of week"),
-               ("HeatMetric.Metric", "Heatmap measure", {"single": True, "mode": "Basic"})])
-    p.cards([("ZoneHourly.Hourly % Time Out of Range", "Time out of temp range", RED),
-             ("ZoneHourly.Hourly Hours Out of Range", "Hours out of temp range", ORANGE),
-             ("ZoneHourly.Hourly % Humidity Out of Range", "Time over humidity limit", CYAN),
-             ("ZoneHourly.Hourly MKT (C)", "Mean kinetic temp (C)", BLUE),
-             ("ZoneHourly.Hourly Avg Humidity (%)", "Avg relative humidity (%)", TEAL),
-             ("ZoneHourly.Hourly Door Opens", "Door-open readings", PURPLE)])
-    p.heatmap(16, 242, 1248, 330, "Zone x hour-of-day heatmap: % of monitored time out of range (UTC)",
-              "Zone.ZoneLabel", "ZoneHourly.HourLabel", "ZoneHourly.Hourly Heat Value",
-              ("ZoneHourly", "Hourly Heat Colour"), show_values=True, font=7)
-    p.chart("clusteredColumnChart", 16, 580, 410, 186, "Hours out of range by part of day", "ZoneHourly.DayPart",
-            ["ZoneHourly.Hourly Hours Out of Range", "ZoneHourly.Hourly Humidity Hours Out of Range"],
-            colours=[RED, CYAN], labels=True)
-    p.chart("lineChart", 434, 580, 830, 186, "Average temperature by hour of day (C): cold vs ambient zones",
-            "ZoneHourly.HourLabel", ["ZoneHourly.Hourly Avg Temp (C)"], series="Zone.ZoneType", colours=ZONE_COLOURS)
+    p = ShortPage("lots", "Lot Traceability", "Lot Traceability", "Where did each lot travel, and is its cold chain intact?")
+    p.slicers([DATE, REGION, CARRIER, ("Lots.ColdChainStatus", "Cold chain status"), ("Lots.ProductType", "Product type")])
+    p.cards([("Lots.Lots Traced", "Lots traced"), ("Lots.Lots Intact %", "Lots intact"), ("Lots.Lots Needing QA Review", "Lots needing QA review", RED),
+             ("Lots.Value Under Review (USD)", "Value under review (USD)", RED), ("Lots.Avg Release-to-Stock (days)", "Release to stock (days)")])
+    p.chart("barChart", 16, 250, 740, 236, "Lot status by carrier that delivered it", "Carrier.CarrierName", ["Lots.Lots Traced"],
+            series="Lots.ColdChainStatus", colours=STATUS_COLOURS)
+    p.visuals[-1]["filters"] = json.dumps(json.loads(p.visuals[-1]["filters"]) + [leave_out("Carrier.CarrierName", "Not delivered yet")])
+    p.chart("clusteredBarChart", 764, 250, 500, 236, "Value under review by medicine (USD)", "Lots.MedName", ["Lots.Value Under Review (USD)"],
+            colours=[BLUE], legend=False, labels=True, order=("Lots.Value Under Review (USD)", "desc"))
+    p.table(16, 494, 1248, 214, "Lot journey from batch to storage zone, lots needing review first",
+            ["Lots.WarehouseLotID", "Lots.MedName", "Lots.ProductionBatchID", "Lots.PlantName", "Lots.CarrierName", "Lots.WarehouseName",
+             "Lots.StorageZoneID", "Lots.ColdChainStatus", "Lots.ValueUnderReviewUSD"],
+            order=("Lots.ValueUnderReviewUSD", "desc"), colour_rules=[("Lots.ColdChainStatus", ("Lots", "Lot Status Colour"))])
+    p.wide([1.5, 1.8, 1.7, 2.2, 2, 2.6, 1.5, 1.8, 1.4])
     pages.append(p)
 
-    # 5 ---------------------------------------------------------------- in transit
-    p = Page("In-Transit Heatmap", "In-Transit Vehicle Heatmap",
-             "Truck and air-freight loggers: temperature exposure across the trip and shock events by lane and hour of day",
-             height=780, fit_width=True)
-    p.asof()
-    p.slicers([DATE, CARRIER, MODE, ("TransitHourly.Lane", "Lane (plant -> warehouse)"),
-               ("TransitHourly.ColdChainCargo", "Cargo type"), REGION])
-    p.cards([("TransitHourly.Trips Monitored", "Trips monitored", NAVY2),
-             ("TransitHourly.Transit Hours Monitored", "Trip hours monitored", BLUE),
-             ("TransitHourly.Transit % Time Out of Range", "Time out of temp range", RED),
-             ("TransitHourly.Transit Shock Alerts", "Shock alerts (> 2.5 g)", PURPLE),
-             ("TransitHourly.Shock Alerts per 1000 Trip Hours", "Shocks per 1,000 trip hours", ORANGE),
-             ("TransitHourly.Transit Door Opens", "Door-open readings", AMBER),
-             ("TransitHourly.Transit Avg Temp (C)", "Avg cargo temp (C)", TEAL)])
-    p.heatmap(16, 242, 1248, 200, "Carrier x hours into the trip: % of time out of the cargo's temperature range",
-              "Carrier.CarrierName", "TransitHourly.TripWindow", "TransitHourly.Transit % Time Out of Range",
-              ("TransitHourly", "Transit Temp Colour"), show_values=True, font=8)
-    p.heatmap(16, 450, 820, 316, "Shock alerts by lane and hour of day (UTC)", "TransitHourly.Lane",
-              "TransitHourly.HourLabel", "TransitHourly.Transit Shock Alerts", ("TransitHourly", "Shock Colour"),
-              show_values=True, font=7)
-    p.chart("clusteredBarChart", 844, 450, 420, 316, "Shocks per 1,000 trip hours by carrier", "Carrier.CarrierName",
-            ["TransitHourly.Shock Alerts per 1000 Trip Hours"], colours=CARRIER_COLOURS, legend=False, labels=True,
-            order=("TransitHourly.Shock Alerts per 1000 Trip Hours", "desc"))
+    p = ShortPage("de_ingest", "DE Ingestion", "Data Engineering: Streaming and Batch Ingestion", "Is sensor and file data arriving quickly and cleanly?")
+    p.slicers([("StreamBatchLog.Refresh", "Stream refresh"), ("StreamBatchLog.BatchType", "Stream batch type"),
+               ("LoadLog.Refresh", "File refresh"), ("LoadLog.SourceFile", "Source file")])
+    p.cards([("StreamBatchLog.Stream Rows Received", "Sensor readings received"), ("StreamBatchLog.Stream Throughput (events/s)", "Stream readings per second"),
+             ("StreamBatchLog.Malformed Rows", "Malformed readings dropped", RED), ("LoadLog.Files Loaded", "Files loaded"),
+             ("LoadLog.Rows Loaded", "File rows loaded")])
+    scalar = {"categoryAxis": [{"properties": {"fontSize": D(9), "labelColor": C(MUTED), "showAxisTitle": B(False), "axisType": S("Scalar"),
+                                               "gridlineShow": B(False)}}]}
+    p.chart("lineChart", 16, 250, 620, 236, "Streaming: readings per second in each micro-batch", "StreamBatchLog.BatchSeq",
+            ["StreamBatchLog.Stream Throughput (events/s)"], colours=[BLUE], legend=False, extra_objs=scalar)
+    p.chart("lineChart", 644, 250, 620, 236, "Streaming: seconds to reach staging and the mart", "StreamBatchLog.BatchSeq",
+            ["StreamBatchLog.Avg Staging Latency (s)", "StreamBatchLog.Avg End-to-End Latency to Mart (s)"], colours=[BLUE, ORANGE])
+    p.chart("clusteredColumnChart", 16, 494, 1248, 214, "Batch: seconds to load each source file, by refresh", "LoadLog.SourceFile", ["LoadLog.Load Duration (s)"],
+            series="LoadLog.Refresh", colours={"R0 Original (2023-25)": NAVY2, "R1 Jan-Mar 2026": TEAL, "R2 Apr-Jun 2026": AMBER}, labels=True)
     pages.append(p)
 
-    # 6 ---------------------------------------------------------------- excursion events
-    p = Page("Excursions & Value at Risk", "Excursion Events & Value at Risk",
-             "Every continuous excursion with its severity, the packs and stock value exposed and the QA action it triggers")
-    p.asof()
-    p.slicers([DATE, REGION, CARRIER, ("Excursions.Severity", "Severity"), ("Excursions.ExcursionType", "Excursion type"),
-               ("Excursions.ZoneType", "Where"), ("Excursions.Status", "Ongoing / ended")])
-    p.cards([("Excursions.Excursions", "Excursions", NAVY2),
-             ("Excursions.Critical Excursions", "Critical", RED),
-             ("Excursions.Major Excursions", "Major", ORANGE),
-             ("Excursions.Ongoing Excursions", "Still ongoing", AMBER),
-             ("Excursions.Packs at Risk", "Packs at risk", PURPLE),
-             ("Excursions.Value at Risk (USD)", "Value at risk (USD)", RED),
-             ("Excursions.Avg Excursion Duration (h)", "Avg duration (h)", BLUE)])
-    p.chart("barChart", 16, 242, 410, 222, "Excursions by type and severity", "Excursions.ExcursionType",
-            ["Excursions.Excursions"], series="Excursions.Severity", colours=SEVERITY_COLOURS)
-    p.chart("columnChart", 434, 242, 420, 222, "Excursions by start hour (UTC)", "Excursions.StartHour",
-            ["Excursions.Excursions"], series="Excursions.Severity", colours=SEVERITY_COLOURS, legend=False)
-    p.chart("clusteredColumnChart", 862, 242, 402, 222, "Value at risk by warehouse (USD)", "Warehouse.WarehouseName",
-            ["Excursions.Value at Risk (USD)"], colours=[ORANGE], legend=False, labels=True, label_units=1000,
-            order=("Excursions.Value at Risk (USD)", "desc"))
-    p.table(16, 472, 1248, 236, "Excursion log (highest value at risk first)",
-            ["Excursions.StartUTC", "Excursions.Severity", "Excursions.ExcursionType", "Excursions.Location",
-             "Excursions.Region", "Excursions.Asset", "Excursions.CarrierName", "Excursions.PeakValue",
-             "Excursions.AllowedMin", "Excursions.AllowedMax", "Excursions.DurationHours", "Excursions.PacksAtRisk",
-             "Excursions.ValueAtRiskUSD", "Excursions.ActionRequired"],
-            order=("Excursions.ValueAtRiskUSD", "desc"),
-            colour_rules=[("Excursions.Severity", ("Excursions", "Severity Colour"))], font=8)
-    pages.append(p)
-
-    # 7 ---------------------------------------------------------------- carrier OTIF
-    p = Page("Carrier OTIF & Freight Cost", "Carrier OTIF Delivery Performance & Freight Cost Efficiency",
-             "On-time in-full per shipment, what each carrier costs per pack and per pack-mile, and how hard they handle the cargo")
-    p.asof()
-    p.slicers([DATE, CARRIER, MODE, REGION, ("Shipments.Lane", "Lane"), ("Shipments.ColdChainCargo", "Cargo type")])
-    p.cards([("Shipments.Shipments", "Shipments", NAVY2),
-             ("Shipments.OTIF %", "OTIF %", TEAL),
-             ("Shipments.On-time %", "On-time %", BLUE),
-             ("Shipments.In-full %", "In-full %", CYAN),
-             ("Shipments.Freight Cost (USD)", "Freight cost (USD)", ORANGE),
-             ("Shipments.Freight per Pack (USD)", "Freight per pack", AMBER),
-             ("Shipments.Cost per 1000 Pack-Miles (USD)", "Cost / 1,000 pack-miles", PURPLE),
-             ("Shipments.Shocks per 100 Shipments", "Shocks / 100 shipments", RED)])
-    p.chart("lineChart", 16, 242, 620, 228, "OTIF % by quarter and carrier", "Calendar.YearQuarter",
-            ["Shipments.OTIF %"], series="Carrier.CarrierName", colours=CARRIER_COLOURS)
-    p.chart("lineClusteredColumnComboChart", 644, 242, 620, 228,
-            "Freight per pack (columns) vs OTIF % (line) by carrier", "Carrier.CarrierName",
-            ["Shipments.Freight per Pack (USD)"], y2=["Shipments.OTIF %"], colours=[BLUE, TEAL], labels=True,
-            order=("Shipments.Freight per Pack (USD)", "desc"))
-    p.matrix(16, 478, 760, 230, "Lane scorecard: OTIF % (coloured), shipments and cost per pack",
-             "Shipments.Lane", ["Shipments.Shipments", "Shipments.OTIF %", "Shipments.Avg Delay (days)",
-                                "Shipments.Freight per Pack (USD)", "Shipments.Cost per 1000 Pack-Miles (USD)",
-                                "Shipments.Shocks per 100 Shipments"],
-             colour_rules=[("Shipments.OTIF %", ("Shipments", "OTIF Colour"))], order=("Shipments.OTIF %", "asc"))
-    p.chart("clusteredBarChart", 784, 478, 480, 230, "Why deliveries missed OTIF (main exception)",
-            "Shipments.MainException", ["Shipments.Shipments"], colours=[ORANGE], legend=False, labels=True,
-            order=("Shipments.Shipments", "desc"))
-    pages.append(p)
-
-    # 8 ---------------------------------------------------------------- traceability
-    p = Page("Lot Traceability", "End-to-End Lot Traceability",
-             "Every warehouse lot traced batch -> plant -> carrier -> truck -> storage zone, with its cold chain status at each step")
-    p.asof()
-    p.slicers([("Calendar.Date", "Stocked between", {"mode": "Between"}), REGION, WAREHOUSE, CARRIER,
-               ("Lots.ColdChainStatus", "Cold chain status"), ("Lots.ProductType", "Product type"),
-               ("Lots.TherapeuticClass", "Therapeutic class")])
-    p.cards([("Lots.Lots Traced", "Lots traced", NAVY2),
-             ("Lots.Lots Intact %", "Lots intact", GREEN),
-             ("Lots.Lots Needing QA Review", "Lots needing QA review", ORANGE),
-             ("Lots.Lots in Quarantine Review", "In quarantine review", RED),
-             ("Lots.Value Under Review (USD)", "Value under review (USD)", RED),
-             ("Lots.Packs Expired", "Packs expired", PURPLE),
-             ("Lots.Avg Release-to-Stock (days)", "Release -> stock (days)", BLUE)])
-    p.chart("barChart", 16, 242, 520, 222, "Lot status by carrier that delivered it", "Carrier.CarrierName",
-            ["Lots.Lots Traced"], series="Lots.ColdChainStatus", colours=STATUS_COLOURS)
-    p.chart("clusteredBarChart", 544, 242, 360, 222, "Value under review by medicine (top)", "Lots.MedName",
-            ["Lots.Value Under Review (USD)"], colours=[RED], legend=False, labels=True, label_units=1000,
-            order=("Lots.Value Under Review (USD)", "desc"))
-    p.chart("donutChart", 912, 242, 352, 222, "Lots by product type", "Lots.ProductType", ["Lots.Lots Traced"],
-            colours={"Cold chain (2-8 C)": BLUE, "Ambient (15-25 C)": AMBER}, legend=False)
-    p.table(16, 472, 1248, 236, "Lot journey (lots needing review first)",
-            ["Lots.WarehouseLotID", "Lots.MedName", "Lots.ProductionBatchID", "Lots.PlantName", "Lots.ShipmentID",
-             "Lots.CarrierName", "Lots.DispatchDate", "Lots.WarehouseName", "Lots.StorageZoneID", "Lots.TransitMKTC",
-             "Lots.TransitMaxShockG", "Lots.StorageMinutesOutOfRange", "Lots.ExcursionCount", "Lots.ColdChainStatus",
-             "Lots.ValueUnderReviewUSD"],
-            order=("Lots.ValueUnderReviewUSD", "desc"),
-            colour_rules=[("Lots.ColdChainStatus", ("Lots", "Lot Status Colour"))], font=8)
-    pages.append(p)
-
-    # 9 ---------------------------------------------------------------- DE streaming
-    p = Page("DE: Streaming Ingestion", "DE Dashboard: Streaming Ingestion",
-             "IoT micro-batches from the stream producer into Postgres staging and on to the DuckDB mart: throughput, latency, bad rows")
-    p.asof()
-    p.slicers([("StreamBatchLog.Refresh", "Refresh"), ("StreamBatchLog.BatchType", "Batch type"),
-               ("StreamBatchLog.status", "Status")])
-    p.cards([("StreamBatchLog.Micro-batches", "Micro-batches", NAVY2),
-             ("StreamBatchLog.Stream Rows Received", "Events received", BLUE),
-             ("StreamBatchLog.Stream Throughput (events/s)", "Throughput (events/s)", TEAL),
-             ("StreamBatchLog.Avg Staging Latency (s)", "Avg latency to staging (s)", CYAN),
-             ("StreamBatchLog.Avg End-to-End Latency to Mart (s)", "Avg latency to mart (s)", PURPLE),
-             ("StreamBatchLog.Malformed Rows", "Malformed rows dropped", RED),
-             ("StreamBatchLog.Duplicate Rows", "Duplicates dropped", ORANGE),
-             ("StreamBatchLog.Stream Success Rate %", "Batch success rate", GREEN)])
-    p.chart("lineChart", 16, 242, 820, 228, "Stream throughput (events per second) per micro-batch",
-            "StreamBatchLog.BatchSeq", ["StreamBatchLog.Stream Throughput (events/s)"], colours=[TEAL], legend=False,
-            extra_objs={"categoryAxis": [{"properties": {"fontSize": D(9), "labelColor": C(MUTED),
-                                                         "showAxisTitle": B(True), "axisType": S("Scalar"),
-                                                         "gridlineShow": B(False)}}]})
-    p.chart("clusteredBarChart", 844, 242, 420, 228, "Rows rejected by reason (all sources)", "RejectedRows.reason",
-            ["RejectedRows.Rejected Rows (by reason)"], colours=[RED], legend=False, labels=True,
-            order=("RejectedRows.Rejected Rows (by reason)", "desc"))
-    p.chart("lineChart", 16, 478, 620, 230, "End-to-end latency per micro-batch (s): to staging vs to mart",
-            "StreamBatchLog.BatchSeq", ["StreamBatchLog.Avg Staging Latency (s)",
-                                        "StreamBatchLog.Avg End-to-End Latency to Mart (s)"],
-            colours=[CYAN, PURPLE])
-    p.chart("columnChart", 644, 478, 620, 230, "Malformed and duplicate rows per micro-batch",
-            "StreamBatchLog.BatchSeq", ["StreamBatchLog.Malformed Rows", "StreamBatchLog.Duplicate Rows"],
-            colours=[RED, ORANGE])
-    pages.append(p)
-
-    # 10 --------------------------------------------------------------- DE batch
-    p = Page("DE: Batch Ingestion", "DE Dashboard: Batch Ingestion",
-             "File watcher loads of the 01-04 extracts into Postgres staging, per file and per refresh")
-    p.asof()
-    p.slicers([("LoadLog.Refresh", "Refresh"), ("LoadLog.SourceFile", "Source file"), ("LoadLog.status", "Status")])
-    p.cards([("LoadLog.Files Loaded", "Files loaded", NAVY2),
-             ("LoadLog.Rows Read", "Rows read", BLUE),
-             ("LoadLog.Rows Loaded", "Rows loaded", TEAL),
-             ("LoadLog.Rows Rejected", "Rows rejected", RED),
-             ("LoadLog.Reject Rate %", "Reject rate", ORANGE),
-             ("LoadLog.Batch Success Rate %", "Batch success rate", GREEN),
-             ("LoadLog.Avg Load Duration (s)", "Avg load duration (s)", PURPLE)])
-    p.chart("clusteredBarChart", 16, 242, 620, 228, "Load duration (s) per source file", "LoadLog.SourceFile",
-            ["LoadLog.Load Duration (s)"], series="LoadLog.Refresh",
-            colours={"R0 Original (2023-25)": NAVY2, "R1 Jan-Mar 2026": TEAL, "R2 Apr-Jun 2026": AMBER},
-            labels=True)
-    p.chart("clusteredColumnChart", 644, 242, 620, 228, "Rows loaded per refresh and source file", "LoadLog.Refresh",
-            ["LoadLog.Rows Loaded"], series="LoadLog.SourceFile", labels=True)
-    p.table(16, 478, 820, 230, "File load log",
-            ["LoadLog.started_at", "LoadLog.Refresh", "LoadLog.file_name", "LoadLog.duration_sec", "LoadLog.rows_read",
-             "LoadLog.rows_loaded", "LoadLog.rows_rejected", "LoadLog.rows_duplicate", "LoadLog.status"],
-            order=("LoadLog.started_at", "asc"), font=8)
-    p.chart("clusteredBarChart", 844, 478, 420, 230, "Load speed (rows per second) by source", "LoadLog.SourceFile",
-            ["LoadLog.Load Rows per Second"], colours=[TEAL], legend=False, labels=True,
-            order=("LoadLog.Load Rows per Second", "desc"))
-    pages.append(p)
-
-    # 11 --------------------------------------------------------------- DE storage
-    p = Page("DE: Storage & Staging", "DE Dashboard: Storage & Staging",
-             "Rows and megabytes in Postgres staging, the DuckDB cold chain mart and the Parquet lake, and the dates they cover")
-    p.asof()
-    p.slicers([("StorageMetrics.layer", "Layer"), ("StorageMetrics.ObjectKind", "Object kind"), ("StorageMetrics.SourceDomain", "Source domain")])
-    p.cards([("StorageMetrics.Staging Rows", "Rows in staging", BLUE),
-             ("StorageMetrics.Mart Fact Rows", "Rows in mart facts", TEAL),
-             ("StorageMetrics.Lake Rows", "Rows in Parquet lake", PURPLE),
-             ("StorageMetrics.Postgres Size (MB)", "Postgres size (MB)", BLUE),
-             ("StorageMetrics.DuckDB Size (MB)", "DuckDB size (MB)", TEAL),
-             ("StorageMetrics.Lake Size (MB)", "Lake size (MB)", PURPLE),
-             ("StorageMetrics.Date Coverage (days)", "Date coverage (days)", ORANGE)])
-    p.chart("donutChart", 16, 242, 400, 228, "Rows stored by source domain (latest)", "StorageMetrics.SourceDomain",
-            ["StorageMetrics.Rows Stored"], legend=True, colours={
-                "01 Master": GREY, "02 Manufacturing": ORANGE, "03 Mfr delivery": TEAL,
-                "04 Warehouse": BLUE, "07 IoT sensors": PURPLE},
-            extra_objs={"legend": [{"properties": {"show": B(True), "position": S("Right"), "fontSize": D(8),
-                                                   "labelColor": C(MUTED)}}]})
-    p.chart("clusteredBarChart", 424, 242, 840, 228, "Rows per table (latest capture)", "StorageMetrics.TableKey",
-            ["StorageMetrics.Rows Stored"], series="StorageMetrics.layer", colours=LAYER_COLOURS, labels=True,
-            order=("StorageMetrics.Rows Stored", "desc"))
-    p.chart("clusteredColumnChart", 16, 478, 520, 230, "Footprint (MB) at each capture: grows with every refresh",
-            "StorageMetrics.Capture", ["StorageMetrics.Footprint at Capture (MB)"], series="StorageMetrics.layer",
-            colours=LAYER_COLOURS, labels=True)
-    p.table(544, 478, 720, 230, "Date coverage per table (latest capture)",
-            ["StorageMetrics.layer", "StorageMetrics.TableKey", "StorageMetrics.row_count", "StorageMetrics.size_mb", "StorageMetrics.first_date",
-             "StorageMetrics.last_date", "StorageMetrics.coverage_days", "StorageMetrics.captured_at"],
-            order=("StorageMetrics.row_count", "desc"), font=8,
-            filters=[is_true("StorageMetrics.IsLatest")])
-    pages.append(p)
-
-    # 12 --------------------------------------------------------------- DE queries
-    p = Page("DE: Query Layer", "DE Dashboard: Query Layer Performance",
-             "Timed dashboard queries against the DuckDB mart (benchmarked after every batch load)")
-    p.asof()
-    p.slicers([("QueryLog.Run", "Benchmark run"), ("QueryLog.dashboard", "Dashboard"), ("QueryLog.status", "Status")])
-    p.cards([("QueryLog.Queries Executed", "Queries executed", NAVY2),
-             ("QueryLog.Query Runs", "Benchmark runs", BLUE),
-             ("QueryLog.Avg Query Time (ms)", "Avg execution (ms)", TEAL),
-             ("QueryLog.Max Query Time (ms)", "Slowest query (ms)", ORANGE),
-             ("QueryLog.Queries Under 1s %", "Queries under 1 s", GREEN),
-             ("QueryLog.Query Error Rate %", "Query error rate", RED),
-             ("QueryLog.Rows Returned", "Rows returned", PURPLE)])
-    p.chart("clusteredColumnChart", 16, 242, 1248, 236, "Average execution time (ms) per dashboard widget",
-            "QueryLog.WidgetLabel", ["QueryLog.Avg Query Time (ms)"], colours=[TEAL], legend=False, labels=True,
-            order=("QueryLog.Avg Query Time (ms)", "desc"))
-    p.chart("clusteredColumnChart", 16, 486, 520, 222, "Average execution time (ms) by dashboard and run",
-            "QueryLog.dashboard", ["QueryLog.Avg Query Time (ms)"], series="QueryLog.Run", labels=True)
-    p.table(544, 486, 720, 222, "Query log",
-            ["QueryLog.executed_at", "QueryLog.query_id", "QueryLog.dashboard", "QueryLog.widget",
-             "QueryLog.duration_ms", "QueryLog.rows_returned", "QueryLog.status"],
-            order=("QueryLog.duration_ms", "desc"), font=8)
-    pages.append(p)
-
-    # 13 --------------------------------------------------------------- DE quality / refresh history
-    p = Page("DE: Quality, Alerts & Refreshes", "DE Dashboard: Data Quality, Alerts & Refresh History",
-             "Oversampled data per refresh, transformation step timings, data quality checks and how fast excursion alerts are raised")
-    p.asof()
-    p.slicers([("GenerationLog.Refresh", "Refresh (generated data)"), ("TransformLog.Pipeline", "Pipeline"),
-               ("DQResults.severity", "DQ check severity"), ("AlertLog.RaisedBy", "Alert raised by")])
-    p.cards([("GenerationLog.Rows Generated", "Rows generated", NAVY2),
-             ("TransformLog.Transform Runs", "Pipeline runs", BLUE),
-             ("TransformLog.Rows Transformed", "Rows transformed", TEAL),
-             ("DQResults.DQ Checks Run", "DQ checks run", PURPLE),
-             ("DQResults.DQ Pass Rate %", "DQ pass rate", GREEN),
-             ("AlertLog.Alerts Raised", "Alerts raised", ORANGE),
-             ("AlertLog.Alert Latency Avg (s)", "Avg alert latency (s)", RED)])
-    p.chart("columnChart", 16, 242, 520, 228, "Rows generated per refresh by source file", "GenerationLog.Refresh",
-            ["GenerationLog.Rows Generated"], series="GenerationLog.Source", labels=False,
-            colours={"07 IoT sensors": PURPLE, "04 Warehouse snapshots": BLUE, "03 Mfr delivery": TEAL,
-                     "02 Manufacturing": ORANGE, "01 Master": GREY})
-    p.chart("clusteredBarChart", 544, 242, 720, 228, "Time spent per transformation step (s)", "TransformLog.step_name",
-            ["TransformLog.Transform Duration (s)"], series="TransformLog.Pipeline",
-            colours={"Stream pipeline (every minute)": PURPLE, "Batch pipeline (every 5 min)": TEAL}, labels=True,
-            order=("TransformLog.Transform Duration (s)", "desc"))
-    p.matrix(16, 478, 720, 230, "Data quality checks (all runs)", "DQResults.check_name",
-             ["DQResults.DQ Checks Run", "DQResults.DQ Checks Passed", "DQResults.DQ Checks Failed",
-              "DQResults.DQ Pass Rate %"], order=("DQResults.DQ Checks Run", "desc"))
-    p.chart("barChart", 744, 478, 520, 230, "Excursion alerts by type and severity", "AlertLog.excursion_type",
-            ["AlertLog.Alerts Raised"], series="AlertLog.severity", colours={"Critical": RED, "Major": ORANGE},
-            labels=True)
+    p = ShortPage("de_store", "DE Storage & Queries", "Data Engineering: Storage and Queries", "How much is stored in each layer, and how fast do the dashboard queries run?")
+    p.slicers([("StorageMetrics.layer", "Storage layer"), ("QueryLog.Run", "Benchmark run"), ("QueryLog.dashboard", "Dashboard")])
+    p.cards([("StorageMetrics.Staging Rows", "Rows in staging"), ("StorageMetrics.Mart Fact Rows", "Rows in mart facts"), ("StorageMetrics.Lake Rows", "Rows in Parquet lake"),
+             ("QueryLog.Avg Query Time (ms)", "Average query (ms)"), ("DQResults.DQ Pass Rate %", "Quality checks passed")])
+    p.chart("clusteredColumnChart", 16, 250, 620, 236, "Storage size at each capture (MB)", "StorageMetrics.Capture", ["StorageMetrics.Footprint at Capture (MB)"],
+            series="StorageMetrics.layer", colours=LAYER_COLOURS, labels=True)
+    p.chart("clusteredColumnChart", 644, 250, 620, 236, "Average query time by dashboard and run (ms)", "QueryLog.dashboard", ["QueryLog.Avg Query Time (ms)"],
+            series="QueryLog.Run", colours=RUN_COLOURS, labels=True)
+    p.chart("clusteredColumnChart", 16, 494, 1248, 214, "Average query time per dashboard visual (ms)", "QueryLog.WidgetLabel", ["QueryLog.Avg Query Time (ms)"],
+            colours=[BLUE], legend=False, labels=True, order=("QueryLog.Avg Query Time (ms)", "desc"))
     pages.append(p)
     return pages
 
